@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apply – Open Account | ARKF Credit Union</title>
+<meta name="theme-color" content="#0B5FFF">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#0B5FFF;--ink:#0e1b2b;--bg:linear-gradient(145deg,#f9fbff,#e6edff);--glass:rgba(255,255,255,.55);--glass-border:rgba(255,255,255,.25);}
+[data-theme="dark"]{--ink:#e7f0ff;--bg:linear-gradient(145deg,#0f172a,#1e293b);--glass:rgba(20,30,50,.45);--glass-border:rgba(255,255,255,.08);}
+body{margin:0;font-family:Inter,system-ui;background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;min-height:100vh;}
+.card{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:1rem;box-shadow:0 10px 25px rgba(0,0,0,.1);padding:2rem;max-width:500px;width:92%;animation:fadeIn .8s;}
+h1{text-align:center;color:var(--brand);}
+label{display:block;margin-top:1rem;font-weight:600;}
+input,select{width:100%;padding:.6rem;border-radius:.6rem;border:1px solid var(--glass-border);background:rgba(255,255,255,.8);}
+button{margin-top:1.2rem;width:100%;padding:.7rem;border:none;border-radius:.7rem;background:var(--brand);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(11,95,255,.25);}
+button:hover{transform:translateY(-2px);}
+.progress{height:8px;background:#e2e8f0;border-radius:999px;margin-top:1rem;overflow:hidden;}
+.progress div{height:100%;background:var(--brand);width:0;transition:width .4s;}
+.toggle{width:42px;height:26px;border-radius:999px;background:#e7eefb;border:1px solid #cbd5e1;position:absolute;top:1rem;right:1rem;cursor:pointer;}
+.toggle i{width:18px;height:18px;border-radius:50%;background:#0B5FFF;position:absolute;top:3px;left:3px;transition:.25s;}
+[data-theme="dark"] .toggle i{left:21px;background:#57a1ff;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+<div class="toggle" id="darkToggle"><i></i></div>
+<div class="card">
+  <h1>Open a New Account</h1>
+  <form id="acctForm" novalidate>
+    <label>Full Name</label><input required>
+    <label>Email</label><input type="email" required>
+    <label>Initial Deposit Amount (CAD)</label><input type="number" min="25" required>
+    <label>Account Type</label>
+    <select required>
+      <option value="">Select</option>
+      <option>Savings</option><option>Chequing</option><option>Business</option>
+    </select>
+    <button type="submit">Submit Application</button>
+    <div class="progress"><div id="prog"></div></div>
+  </form>
+  <p id="msg" style="text-align:center;margin-top:1rem;color:#64748b;"></p>
+  <section lang="fr" style="margin-top:1.5rem;">
+    <h2>Ouvrir un compte</h2>
+    <p>Remplissez le formulaire pour devenir membre d’ARKF Credit Union.</p>
+  </section>
+</div>
+<script>
+const form=document.getElementById('acctForm'),bar=document.getElementById('prog'),msg=document.getElementById('msg');
+form.addEventListener('input',()=>{const filled=[...form.elements].filter(e=>e.value).length,total=form.elements.length-1;bar.style.width=(filled/total*100)+'%';});
+form.addEventListener('submit',e=>{e.preventDefault();msg.textContent='✅ Application submitted successfully (Review in progress)';bar.style.width='100%';});
+const t=document.getElementById('darkToggle');t.addEventListener('click',()=>{const r=document.documentElement,m=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',m);localStorage.setItem('arkf-theme',m);});const s=localStorage.getItem('arkf-theme');if(s){document.documentElement.setAttribute('data-theme',s);}
+</script>
+</body>
+</html>

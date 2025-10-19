@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ARKF Credit Union | Credit Score</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0B5FFF" />
+  <style>
+    :root{--ink:#0e1b2b;--muted:#5b6b81;--edge:#e6edf4;--bg:#f9fbff;--brand:#0B5FFF;--card:#ffffff;--chip:#eef4ff;--chipb:#d7e5ff}
+    [data-theme="dark"]{--ink:#e9f1ff;--muted:#9fb0c9;--edge:#203348;--bg:#0c1a2b;--brand:#3a86ff;--card:#112339;--chip:#142940;--chipb:#274766}
+    *{box-sizing:border-box}
+    html,body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--ink)}
+    a{color:inherit;text-decoration:none}
+    .sidebar{width:240px;background:color-mix(in oklab, var(--card) 94%, transparent);border-right:1px solid var(--edge);
+      position:fixed;inset:0 auto 0 0;padding:24px;display:flex;flex-direction:column;gap:24px}
+    .menu{display:grid;gap:10px}
+    .menu a{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:8px;font-weight:600}
+    .menu a:hover{background:color-mix(in oklab, var(--chip) 60%, transparent)}
+    .menu a.active{background:#e8f0ff;color:#0B5FFF}
+    [data-theme="dark"] .menu a.active{background:#132b47;color:#8ec0ff}
+    header{margin-left:240px;padding:12px 24px;background:var(--card);border-bottom:1px solid var(--edge);
+      display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+    .row{display:flex;gap:8px;align-items:center}
+    .ghost{border:1px solid var(--edge);background:transparent;border-radius:999px;padding:8px 12px;font-weight:700}
+    main{margin-left:240px;padding:24px;display:grid;grid-template-columns:2fr 1fr;gap:24px}
+    @media (max-width:1000px){main{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid var(--edge);border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.04)}
+    .card-body{padding:18px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+    .rowline{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--edge);border-radius:10px;padding:10px}
+    .sub{color:var(--muted);font-size:.9rem}
+    .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--edge);border-radius:999px;padding:6px 10px;font-weight:700;background:var(--chip)}
+    canvas{width:100%;height:180px}
+    .gauge{display:grid;place-items:center;height:220px}
+    .btn{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:800}
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div style="width:28px;height:28px;border-radius:6px;background:#0B5FFF;display:grid;place-items:center;color:#fff;font-weight:800">A</div>
+      <span>ARKF Credit Union</span>
+    </div>
+    <nav class="menu" id="sideNav" aria-label="Primary">
+      <a href="transactions.html" data-key="spending">💳 Spending</a>
+      <a href="dashboard.html"    data-key="overview">📊 Overview</a>
+      <a href="cards.html"        data-key="cards">💼 Cards</a>
+      <a href="investing.html"    data-key="investing">📈 Investing</a>
+      <a href="move-money.html"   data-key="move">💸 Move Money</a>
+      <a href="analytics.html"    data-key="analytics">📈 Analytics</a>
+      <a href="statements.html"   data-key="statements">📄 Statements</a>
+      <a href="business.html"     data-key="business">🏢 Business</a>
+      <a href="insurance.html"    data-key="insurance">🛡️ Insurance</a>
+      <a href="credit-score.html" data-key="credit" class="active">🏦 Credit Score</a>
+      <a href="settings.html"     data-key="settings">⚙ Settings</a>
+      <a href="tools.html"        data-key="tools">🧮 Tools</a>
+    </nav>
+  </aside>
+
+  <header>
+    <div class="row">
+      <button class="ghost" id="themeToggle">🌓</button>
+      <span class="pill" id="todayChip">—</span>
+      <button class="ghost" id="simUtil">Simulate utilization −10%</button>
+    </div>
+    <div class="row">
+      <a class="ghost" href="dashboard.html">Overview</a>
+      <a class="ghost" href="transactions.html">Spending</a>
+      <button class="ghost" id="logoutBtn">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid">
+      <div class="card">
+        <div class="card-body">
+          <h3>Your credit score</h3>
+          <p class="sub">Updated monthly. Range: 300–900 (Canada) / 300–850 (US).</p>
+          <div class="gauge">
+            <canvas id="gauge" width="600" height="180" aria-label="Credit score gauge"></canvas>
+            <div style="text-align:center;margin-top:6px">
+              <div style="font-size:2rem;font-weight:800" id="scoreTxt">—</div>
+              <div class="sub" id="ratingTxt">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3>Score factors</h3>
+          <div class="rowline"><span>Payment history</span><strong id="f_pay">—</strong></div>
+          <div class="rowline"><span>Utilization</span><strong id="f_util">—</strong></div>
+          <div class="rowline"><span>Age of credit</span><strong id="f_age">—</strong></div>
+          <div class="rowline"><span>New credit</span><strong id="f_new">—</strong></div>
+          <div class="rowline"><span>Mix</span><strong id="f_mix">—</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="grid">
+      <div class="card">
+        <div class="card-body">
+          <h3>Recommendations</h3>
+          <ul class="sub" id="tips" style="padding-left:18px;margin:8px 0"></ul>
+          <button class="btn" id="refresh">Refresh score</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3>History (12 months)</h3>
+          <canvas id="trend" width="600" height="180" aria-label="Score trend"></canvas>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="auth-guard.js"></script>
+  <script>
+    const token=localStorage.getItem('arkf_token');
+    const root=document.documentElement;
+    root.setAttribute('data-theme', localStorage.getItem('arkf_theme')||'light');
+    const $=(s,r=document)=>r.querySelector(s);
+    const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+
+    $('#themeToggle').addEventListener('click',()=>{const t=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',t);localStorage.setItem('arkf_theme',t);});
+    $('#todayChip').textContent=new Date().toLocaleDateString('en-CA',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    $('#logoutBtn').addEventListener('click',()=>{localStorage.removeItem('arkf_token');localStorage.removeItem('arkf_profile');location.href='/'});
+
+    // Active sidebar
+    (function(){const nav=$('#sideNav');const key='credit';nav.querySelectorAll('a').forEach(a=>{const on=a.dataset.key===key; a.classList.toggle('active',on); if(on)a.setAttribute('aria-current','page');});})();
+
+    // Demo score model
+    let SCORE = 742;
+    let UTIL = 0.21; // 21%
+    const HISTORY = Array.from({length:12},(_,i)=> clamp(710 + Math.round(Math.sin(i/2)*25) + Math.round(Math.random()*8-4), 650, 800));
+
+    function drawGauge(score){
+      const el=$('#gauge'); const ctx=el.getContext('2d');
+      const w=ctx.canvas.width,h=ctx.canvas.height; ctx.clearRect(0,0,w,h);
+      const cx=w/2, cy=h*0.95, r=h*0.9;
+      // arc background
+      ctx.lineWidth=18; ctx.strokeStyle='rgba(0,0,0,.15)'; ctx.beginPath(); ctx.arc(cx,cy,r,Math.PI,2*Math.PI); ctx.stroke();
+      // value arc (brand)
+      const pct=(score-300)/(900-300); // CAD style
+      const end= Math.PI + pct*Math.PI;
+      ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--brand').trim()||'#0B5FFF';
+      ctx.beginPath(); ctx.arc(cx,cy,r,Math.PI,end); ctx.stroke();
+      // tick at score
+      const x=cx + r*Math.cos(end), y=cy + r*Math.sin(end);
+      ctx.fillStyle=ctx.strokeStyle; ctx.beginPath(); ctx.arc(x,y,4,0,2*Math.PI); ctx.fill();
+    }
+
+    function drawTrend(arr){
+      const ctx=$('#trend').getContext('2d'); const w=ctx.canvas.width,h=ctx.canvas.height,p=12;
+      const min=Math.min(...arr)-10, max=Math.max(...arr)+10;
+      ctx.clearRect(0,0,w,h); ctx.beginPath();
+      arr.forEach((v,i)=>{const x=p+i*(w-2*p)/(arr.length-1); const y=h-p - ((v-min)/(max-min))*(h-2*p); i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+      ctx.lineWidth=2; ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--brand').trim()||'#0B5FFF'; ctx.stroke();
+      ctx.lineTo(w-p,h-p); ctx.lineTo(p,h-p); ctx.closePath(); ctx.globalAlpha=.1; ctx.fillStyle=ctx.strokeStyle; ctx.fill(); ctx.globalAlpha=1;
+    }
+
+    function rating(score){
+      if(score>=800) return 'Excellent';
+      if(score>=740) return 'Very Good';
+      if(score>=670) return 'Good';
+      if(score>=580) return 'Fair';
+      return 'Poor';
+    }
+
+    function render(){
+      $('#scoreTxt').textContent=SCORE;
+      $('#ratingTxt').textContent=`${rating(SCORE)} · Utilization ${(UTIL*100).toFixed(0)}%`;
+      $('#f_pay').textContent='On-time (24 mo)';
+      $('#f_util').textContent=(UTIL*100).toFixed(0)+'% of limit';
+      $('#f_age').textContent='5y 7m';
+      $('#f_new').textContent='1 inquiry (12 mo)';
+      $('#f_mix').textContent='Revolving + Installment';
+      $('#tips').innerHTML = `
+        <li>Keep utilization under 30% (you’re at ${(UTIL*100).toFixed(0)}%).</li>
+        <li>Always pay on time (set up autopay).</li>
+        <li>Avoid multiple new accounts in short periods.</li>
+        <li>Keep your oldest card open for account age.</li>`;
+      drawGauge(SCORE);
+      drawTrend(HISTORY);
+    }
+
+    $('#refresh').addEventListener('click', ()=>{
+      // tiny random wiggle to feel alive
+      SCORE = clamp(SCORE + Math.round(Math.random()*6-3), 600, 820);
+      render();
+    });
+
+    $('#simUtil').addEventListener('click', ()=>{
+      UTIL = clamp(UTIL - 0.10, 0, 1);
+      SCORE = clamp(SCORE + 8, 600, 820); // rough illustrative bump
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profile — ARKF Credit Union</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#0B5FFF;--ink:#0e1b2b;--bg:linear-gradient(145deg,#f9fbff,#e6edff);--glass:rgba(255,255,255,.55);--glass-border:rgba(255,255,255,.25);}
+[data-theme=dark]{--ink:#e7f0ff;--bg:linear-gradient(145deg,#0f172a,#1e293b);--glass:rgba(20,30,50,.45);--glass-border:rgba(255,255,255,.08);}
+body{margin:0;font-family:Inter,system-ui;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;}
+.card{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:1rem;box-shadow:0 6px 18px rgba(0,0,0,.1);padding:2rem;max-width:600px;width:95%;}
+h1{text-align:center;color:var(--brand);}
+label{display:block;margin-top:.8rem;font-weight:600;}
+input{width:100%;padding:.6rem;border-radius:.6rem;border:1px solid var(--glass-border);}
+button{width:100%;margin-top:1rem;padding:.7rem;border:none;border-radius:.7rem;background:var(--brand);color:#fff;font-weight:700;}
+.toggle{width:42px;height:26px;border-radius:999px;background:#e7eefb;border:1px solid #cbd5e1;position:absolute;top:1rem;right:1rem;cursor:pointer;}
+.toggle i{width:18px;height:18px;border-radius:50%;background:#0B5FFF;position:absolute;top:3px;left:3px;transition:.25s;}
+[data-theme=dark] .toggle i{left:21px;background:#57a1ff;}
+</style>
+</head>
+<body>
+<div class="toggle" id="darkToggle"><i></i></div>
+<div class="card">
+  <h1>Your Profile</h1>
+  <form id="profForm">
+    <label>Full Name</label><input value="Mo. Farooqui">
+    <label>Email</label><input type="email" value="soundmarketingcanada@gmail.com">
+    <label>Phone</label><input value="647-200-3526">
+    <label>City</label><input value="Pickering">
+    <label>Province</label><input value="ON">
+    <button type="submit">Save Profile</button>
+  </form>
+</div>
+<script>
+profForm.addEventListener('submit',e=>{e.preventDefault();alert('Profile saved ✅');});
+const t=document.getElementById('darkToggle');
+t.onclick=()=>{const r=document.documentElement,m=r.dataset.theme==='dark'?'light':'dark';r

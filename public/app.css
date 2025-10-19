@@ -1,0 +1,111 @@
+/* ========== ARKF UI · shared styles ========== */
+
+/* Variables */
+:root{
+  --nav:#0b1f3a;--ink:#0e1b2b;--muted:#5b6b81;--edge:#e6edf4;--bg:#f9fbff;--brand:#0B5FFF;
+  --card:#ffffff;--panel:#fbfdff;--ok:#17B26A;--warn:#F79009;--bad:#D92D20;
+  --chip:#eef4ff;--chipb:#d7e5ff;
+}
+[data-theme="dark"]{
+  --nav:#0b1f3a;--ink:#e9f1ff;--muted:#9fb0c9;--edge:#203348;--bg:#0c1a2b;--brand:#3a86ff;
+  --card:#112339;--panel:#0f2239;--ok:#39d98a;--warn:#F79009;--bad:#F97066;
+  --chip:#142940;--chipb:#274766;
+}
+
+/* Base */
+*{box-sizing:border-box}
+html,body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto}
+
+/* Sidebar */
+.sidebar{
+  width:240px;background:color-mix(in oklab, var(--card) 94%, transparent);border-right:1px solid var(--edge);
+  position:fixed;top:0;bottom:0;left:0;padding:24px;display:flex;flex-direction:column;gap:24px
+}
+.sidebar .brand{display:flex;align-items:center;gap:10px}
+.sidebar .brand .logo{width:28px;height:28px;border-radius:6px;background:var(--brand);display:grid;place-items:center;color:#fff;font-weight:800}
+.sidebar .brand span{font-weight:800;color:#0b1f3a}
+[data-theme="dark"] .sidebar .brand span{color:#e7f0ff}
+.menu{display:grid;gap:10px}
+.menu a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;font-weight:600;border:1px solid transparent}
+.menu a:hover{background:color-mix(in oklab, var(--chip) 60%, transparent)}
+.menu a.active{background:color-mix(in oklab, var(--chip) 80%, transparent);color:var(--brand);border-color:color-mix(in oklab, var(--brand) 25%, var(--edge) 75%)}
+[data-theme="dark"] .menu a.active{background:#132b47;color:#8ec0ff;border-color:#2a4a6d}
+
+/* Header */
+header{
+  margin-left:240px;padding:12px 24px;background:var(--card);border-bottom:1px solid var(--edge);
+  display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10
+}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.toggle{cursor:pointer;border:1px solid var(--edge);border-radius:999px;padding:6px 10px;background:transparent;color:inherit}
+.ghost{border:1px solid var(--edge);background:transparent;color:inherit;border-radius:999px;padding:8px 12px;font-weight:700}
+
+/* Layout */
+main{margin-left:240px;padding:24px}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.card-body{padding:18px}
+.widget{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:16px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:800px){
+  .grid-2{grid-template-columns:1fr}
+  .sidebar{position:static;width:auto;border-right:none;border-bottom:1px solid var(--edge);flex-direction:row;align-items:center}
+  header,main{margin-left:0}
+}
+
+/* Components */
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--edge);border-radius:999px;padding:6px 10px;font-weight:700;background:#fff}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.ghost-sm{border:1px solid var(--edge);background:transparent;color:inherit;border-radius:10px;padding:8px 10px;font-weight:700;cursor:pointer}
+label{font-weight:700}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--edge);border-radius:10px;background:transparent;color:inherit;font:inherit}
+input[type="number"]{appearance:textfield}
+.ok{display:none;background:rgba(23,178,106,.12);border:1px solid var(--ok);color:#0a5d3c;padding:10px;border-radius:10px;margin-top:10px}
+.err{display:none;background:rgba(217,45,32,.08);border:1px solid var(--bad);color:#7a1f1b;padding:10px;border-radius:10px;margin-top:10px}
+.hint,.sub{font-size:.9rem;color:var(--muted)}
+
+/* Tables */
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:10px;border-bottom:1px solid var(--edge);text-align:left}
+.table thead th{background:#eef5ff;color:#0b2b52}
+[data-theme="dark"] .table thead th{background:#163152;color:#cfe2ff}
+
+/* Lists used for transactions / activity */
+.list{margin-top:12px;border-top:1px solid var(--edge)}
+.item{display:grid;grid-template-columns:36px 1fr auto;gap:10px;padding:10px;border-bottom:1px solid var(--edge)}
+.ico{width:36px;height:36px;border-radius:10px;background:var(--chip);display:grid;place-items:center}
+.name{font-weight:700}
+.meta{color:var(--muted);font-size:.86rem}
+.amt{font-weight:800;align-self:center}
+.pos{color:var(--ok)}
+.neg{color:var(--bad)} /* fixed: was var(--ink) */
+
+/* Tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--edge);padding:0 18px;background:var(--panel);border-radius:12px 12px 0 0}
+.tab{border:1px solid var(--edge);border-bottom:none;border-radius:10px 10px 0 0;padding:10px 12px;font-weight:800;background:#f7faff;cursor:pointer}
+.tab[aria-selected="true"]{background:#fff;color:#0b3b92;border-color:#cfe2ff}
+.pane{display:none}
+.pane.active{display:block}
+
+/* Virtual card visual */
+.virtual{
+  width:100%;height:170px;border-radius:16px;background:linear-gradient(90deg,#9ac7ff,#3667e6 55%,#234aa8);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:34px;letter-spacing:.32em;position:relative
+}
+.virtual::after{content:'VISA';position:absolute;right:14px;bottom:10px;font-size:.9rem;opacity:.9}
+
+/* Command palette */
+.cmd{position:fixed;inset:0;display:none;align-items:flex-start;justify-content:center;background:rgba(0,0,0,.35);backdrop-filter:blur(2px);z-index:999}
+.cmd.show{display:flex}
+.cmd-inner{margin-top:12vh;width:min(720px,92vw);background:var(--card);border:1px solid var(--edge);border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.cmd-head{padding:12px;border-bottom:1px solid var(--edge)}
+.cmd-head input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--edge);background:transparent;color:inherit;font:inherit}
+.cmd-list{max-height:50vh;overflow:auto}
+.cmd-item{padding:12px 14px;border-bottom:1px solid var(--edge);cursor:pointer}
+.cmd-item:hover{background:color-mix(in oklab, var(--chip) 60%, transparent)}
+
+/* Skip link */
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip:focus{left:12px;top:12px;width:auto;height:auto;background:#fff;color:#031b36;border-radius:8px;padding:8px 12px;z-index:9999}

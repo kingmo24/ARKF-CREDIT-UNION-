@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ARKF Credit Union | Cards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0B5FFF" />
+  <style>
+    :root{ --nav:#0b1f3a;--ink:#0e1b2b;--muted:#5b6b81;--edge:#e6edf4;--bg:#0f233a;--brand:#0B5FFF;
+      --panel:#fafcff;--card:#ffffff;--chip:#eef4ff }
+    [data-theme="dark"]{
+      --ink:#e7f0ff;--muted:#a6b8d2;--edge:#21364d;--bg:#0b1d34;--brand:#3a86ff;--panel:#11263f;--card:#0f2239;--chip:#132b47
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--ink)}
+    a{color:inherit;text-decoration:none}
+    header{padding:12px 18px;background:linear-gradient(90deg,rgba(11,31,58,.72),rgba(11,31,58,.35));backdrop-filter:blur(8px);
+      border-bottom:1px solid var(--edge);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+    .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .ghost{border:1px solid var(--edge);background:transparent;color:inherit;border-radius:999px;padding:8px 12px;font-weight:700}
+    .toggle{cursor:pointer;border:1px solid var(--edge);border-radius:999px;padding:6px 10px;background:transparent}
+
+    .wrap{max-width:1080px;margin:0 auto;padding:20px;display:grid;gap:18px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+
+    .cardbox{background:var(--panel);border:1px solid var(--edge);border-radius:16px;overflow:hidden}
+    .cardbox header{background:var(--card);position:unset;border-bottom:1px solid var(--edge)}
+    .box-body{padding:16px;display:grid;gap:12px}
+
+    .vcard{aspect-ratio: 16/10;border-radius:14px;display:grid;place-items:center;position:relative;color:#fff;font-weight:800;font-size:28px;letter-spacing:.28em}
+    .v1{background:linear-gradient(110deg,#549CFF 0%, #3667e6 55%, #234aa8 100%)}
+    .v2{background:linear-gradient(120deg,#121214,#1c1c1f 50%, #0e0e10 100%);border:1px solid rgba(255,255,255,.12)}
+    .vcard .sub{position:absolute;left:14px;bottom:10px;font-size:.9rem;letter-spacing:0.04em;opacity:.95}
+    .vcard:after{content:"VISA";position:absolute;right:16px;bottom:12px;font-size:16px;opacity:.85}
+    .meta{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted)}
+    .btn{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 12px;font-weight:800;cursor:pointer}
+    .ghost-sm{border:1px solid var(--edge);background:transparent;color:inherit;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer}
+    .switch{display:inline-flex;align-items:center;gap:8px}
+    .switch input{width:42px;height:24px;appearance:none;background:#c7d5eb;border-radius:999px;position:relative;outline:none;cursor:pointer}
+    .switch input:checked{background:#8ec0ff}
+    .switch input:before{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
+    .switch input:checked:before{left:21px}
+
+    .slim{color:var(--muted);font-size:.92rem}
+    .value{font-weight:800}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <button id="themeToggle" class="toggle">🌓</button>
+    </div>
+    <div class="row">
+      <a class="ghost" href="dashboard.html">Dashboard</a>
+      <a class="ghost" href="transactions.html">Transactions</a>
+      <button id="logoutBtn" class="ghost">Log out</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="grid">
+      <!-- ARKF DEBIT (Chequing alias) -->
+      <div class="cardbox">
+        <header class="row" style="justify-content:space-between">
+          <div class="row" style="gap:10px">
+            <div class="logo" style="width:28px;height:28px;border-radius:6px;background:#0B5FFF;display:grid;place-items:center;color:#fff;font-weight:800">A</div>
+            <strong>ARKF DEBIT</strong>
+          </div>
+          <label class="switch">
+            <input id="freezeDebit" type="checkbox" />
+            <span class="slim">Freeze</span>
+          </label>
+        </header>
+        <div class="box-body">
+          <div class="vcard v1">A R K F <div class="sub">DEBIT</div></div>
+          <div class="meta">
+            <span class="slim">PAN:</span> <span class="value">**** **** **** 6213</span>
+            <span class="slim">EXP:</span> <span class="value">—</span>
+            <span class="slim">NAME:</span> <span class="value" id="debitName">Member</span>
+          </div>
+          <div class="row" style="gap:8px;flex-wrap:wrap">
+            <a class="ghost-sm" href="transactions.html" title="Filter to Chequing">View Chequing</a>
+            <button class="ghost-sm" id="revealDebit">Reveal (demo)</button>
+          </div>
+          <p id="debitAlert" class="slim"></p>
+        </div>
+      </div>
+
+      <!-- ARKF VISA -->
+      <div class="cardbox">
+        <header class="row" style="justify-content:space-between">
+          <div class="row" style="gap:10px">
+            <div class="logo" style="width:28px;height:28px;border-radius:6px;background:#0B5FFF;display:grid;place-items:center;color:#fff;font-weight:800">A</div>
+            <strong>ARKF VISA</strong>
+          </div>
+          <label class="switch">
+            <input id="freezeVisa" type="checkbox" />
+            <span class="slim">Freeze</span>
+          </label>
+        </header>
+        <div class="box-body">
+          <div class="vcard v2">A R K F <div class="sub">VISA</div></div>
+          <div class="meta">
+            <span class="slim">PAN:</span> <span id="visaPan" class="value">**** **** **** 0491</span>
+            <span class="slim">EXP:</span> <span id="visaExp" class="value">10/27</span>
+            <span class="slim">CVV:</span> <span id="visaCvv" class="value">***</span>
+            <span class="slim">NAME:</span> <span id="visaName" class="value">Member</span>
+          </div>
+          <div class="row" style="gap:8px;flex-wrap:wrap">
+            <button class="ghost-sm" id="revealVisa">Reveal (demo)</button>
+            <button class="ghost-sm" id="copyLast4">Copy last 4</button>
+            <a class="ghost-sm" href="transactions.html" title="Filter to ARKF VISA">View transactions</a>
+          </div>
+          <p id="visaAlert" class="slim"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card controls / limits -->
+    <div class="cardbox">
+      <header><strong>Controls</strong></header>
+      <div class="box-body">
+        <div class="row" style="gap:14px;flex-wrap:wrap">
+          <label>Daily POS limit <input id="posLimit" type="number" min="0" step="10" value="3000"></label>
+          <label>Online limit <input id="onLimit" type="number" min="0" step="10" value="1500"></label>
+          <label>ATM limit <input id="atmLimit" type="number" min="0" step="10" value="800"></label>
+          <button class="btn" id="saveLimits">Save (demo)</button>
+        </div>
+        <p id="saveMsg" class="slim"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔒 Auth -->
+  <script src="auth-guard.js"></script>
+  <script>
+    const root=document.documentElement;
+    const savedTheme=localStorage.getItem('arkf_theme')||'light';
+    root.setAttribute('data-theme', savedTheme);
+    document.getElementById('themeToggle').addEventListener('click', ()=>{
+      const t=root.getAttribute('data-theme')==='dark'?'light':'dark';
+      root.setAttribute('data-theme', t); localStorage.setItem('arkf_theme', t);
+    });
+    document.getElementById('logoutBtn').addEventListener('click', ()=>{localStorage.removeItem('arkf_token');localStorage.removeItem('arkf_profile');location.href='/'});
+
+    const profile = JSON.parse(localStorage.getItem('arkf_profile')||'{}');
+    document.getElementById('debitName').textContent = profile.name || 'Member';
+    document.getElementById('visaName').textContent  = profile.name || 'Member';
+
+    const debitAlert = document.getElementById('debitAlert');
+    const visaAlert  = document.getElementById('visaAlert');
+
+    // Freeze toggles (demo)
+    const freezeState = JSON.parse(localStorage.getItem('arkf_freeze')||'{}'); // {debit:true, visa:false}
+    document.getElementById('freezeDebit').checked = !!freezeState.debit;
+    document.getElementById('freezeVisa').checked  = !!freezeState.visa;
+
+    function persistFreeze(){ localStorage.setItem('arkf_freeze', JSON.stringify(freezeState)); }
+
+    document.getElementById('freezeDebit').addEventListener('change', e=>{
+      freezeState.debit = e.target.checked; debitAlert.textContent = e.target.checked ? 'Debit is frozen (demo)' : 'Debit is active (demo)'; persistFreeze();
+    });
+    document.getElementById('freezeVisa').addEventListener('change', e=>{
+      freezeState.visa = e.target.checked; visaAlert.textContent = e.target.checked ? 'VISA is frozen (demo)' : 'VISA is active (demo)'; persistFreeze();
+    });
+
+    // Reveal (demo)
+    document.getElementById('revealDebit').addEventListener('click', ()=>{
+      debitAlert.textContent = 'Demo only: physical debit PAN is managed by the issuer.';
+    });
+    document.getElementById('revealVisa').addEventListener('click', ()=>{
+      const show = Math.random()>.5 ? '4507 63** **** 0491' : '**** **** **** 0491';
+      document.getElementById('visaPan').textContent = show;
+      document.getElementById('visaCvv').textContent = show.includes('*')?'***':'742';
+      visaAlert.textContent = 'Shown for 8s (demo)'; setTimeout(()=>{ document.getElementById('visaPan').textContent='**** **** **** 0491'; document.getElementById('visaCvv').textContent='***'; visaAlert.textContent=''; },8000);
+    });
+    document.getElementById('copyLast4').addEventListener('click', async ()=>{
+      try{ await navigator.clipboard.writeText('0491'); visaAlert.textContent='Copied last 4 to clipboard'; setTimeout(()=>visaAlert.textContent='',2500);}catch{}
+    });
+
+    // Save limits (demo only)
+    document.getElementById('saveLimits').addEventListener('click', ()=>{
+      const pos = Number(document.getElementById('posLimit').value||0);
+      const onl = Number(document.getElementById('onLimit').value||0);
+      const atm = Number(document.getElementById('atmLimit').value||0);
+      localStorage.setItem('arkf_limits', JSON.stringify({pos,onl,atm}));
+      document.getElementById('saveMsg').textContent = 'Limits saved (demo)';
+      setTimeout(()=> document.getElementById('saveMsg').textContent='', 2500);
+    });
+  </script>
+</body>
+</html>

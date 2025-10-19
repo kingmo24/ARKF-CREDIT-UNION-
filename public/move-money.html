@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ARKF Credit Union | Move Money</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0B5FFF" />
+  <style>
+    :root{
+      --nav:#0b1f3a;--ink:#0e1b2b;--muted:#5b6b81;--edge:#e6edf4;--bg:#f9fbff;--brand:#0B5FFF;
+      --card:#ffffff;--panel:#fbfdff;--ok:#17B26A;--warn:#F79009;--bad:#D92D20;--chip:#eef4ff;--chipb:#d7e5ff;
+    }
+    [data-theme="dark"]{
+      --nav:#0b1f3a;--ink:#e9f1ff;--muted:#9fb0c9;--edge:#203348;--bg:#0c1a2b;--brand:#3a86ff;
+      --card:#112339;--panel:#0f2239;--ok:#39d98a;--warn:#F79009;--bad:#F97066;--chip:#142940;--chipb:#274766;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--ink)}
+    a{color:inherit;text-decoration:none}
+    .skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+    .skip:focus{left:12px;top:12px;width:auto;height:auto;background:#fff;color:#031b36;border-radius:8px;padding:8px 12px;z-index:9999}
+
+    /* Sidebar */
+    .sidebar{width:240px;background:color-mix(in oklab, var(--card) 94%, transparent);border-right:1px solid var(--edge);
+      position:fixed;top:0;bottom:0;left:0;padding:24px;display:flex;flex-direction:column;gap:24px}
+    .sidebar .brand{display:flex;align-items:center;gap:10px}
+    .sidebar .brand span{font-weight:800;color:#0b1f3a}
+    [data-theme="dark"] .sidebar .brand span{color:#e7f0ff}
+    .menu{display:grid;gap:10px}
+    .menu a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;font-weight:600;color:inherit}
+    .menu a:hover{background:color-mix(in oklab, var(--chip) 60%, transparent)}
+    .menu a.active{background:#e8f0ff;color:#0B5FFF}
+    [data-theme="dark"] .menu a.active{background:#132b47;color:#8ec0ff}
+
+    /* Header */
+    header{margin-left:240px;padding:12px 24px;background:var(--card);border-bottom:1px solid var(--edge);
+      display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+    .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .ghost{border:1px solid var(--edge);background:transparent;color:inherit;border-radius:999px;padding:8px 12px;font-weight:700}
+    .toggle{cursor:pointer;border:1px solid var(--edge);border-radius:999px;padding:6px 10px}
+    .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--edge);border-radius:999px;padding:6px 10px;font-weight:700;background:#fff}
+
+    /* Main */
+    main{margin-left:240px;padding:24px;display:grid;grid-template-columns:1.6fr 1fr;gap:24px}
+    @media (max-width:1100px){main{grid-template-columns:1fr}}
+    .card{background:var(--panel);border:1px solid var(--edge);border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+    .card-body{padding:18px}
+    .sub{font-size:.9rem;color:var(--muted)}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:800px){.grid-2{grid-template-columns:1fr}}
+    label{font-weight:700}
+    input, select, textarea{width:100%;padding:12px;border:1px solid var(--edge);border-radius:10px;background:transparent;color:inherit;font:inherit}
+    input[type="number"]{appearance:textfield}
+    .btn{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
+    .btn[disabled]{opacity:.5;cursor:not-allowed}
+    .ghost-sm{border:1px solid var(--edge);background:transparent;color:inherit;border-radius:10px;padding:8px 10px;font-weight:700;cursor:pointer}
+    .ok{display:none;background:rgba(23,178,106,.12);border:1px solid var(--ok);color:#0a5d3c;padding:10px;border-radius:10px;margin-top:10px}
+    .err{display:none;background:rgba(217,45,32,.08);border:1px solid var(--bad);color:#7a1f1b;padding:10px;border-radius:10px;margin-top:10px}
+
+    /* Tabs */
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--edge);padding:0 18px;background:var(--panel);border-radius:12px 12px 0 0}
+    .tab{border:1px solid var(--edge);border-bottom:none;border-radius:10px 10px 0 0;padding:10px 12px;font-weight:800;background:#f7faff;cursor:pointer}
+    .tab[aria-selected="true"]{background:#fff;color:#0b3b92;border-color:#cfe2ff}
+    .pane{display:none}
+    .pane.active{display:block}
+
+    /* Lists / tables */
+    .table{width:100%;border-collapse:collapse}
+    .table th,.table td{padding:10px;border-bottom:1px solid var(--edge);text-align:left}
+    .table thead th{background:#eef5ff;color:#0b2b52}
+
+    /* Right widgets */
+    .widget{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:16px}
+    .hint{font-size:.85rem;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to Main Content</a>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div style="width:28px;height:28px;border-radius:6px;background:#0B5FFF;display:grid;place-items:center;color:#fff;font-weight:800">A</div>
+      <span>ARKF Credit Union</span>
+    </div>
+    <nav class="menu" aria-label="Primary">
+      <a href="transactions.html">💳 Spending</a>
+      <a href="dashboard.html">📊 Overview</a>
+      <a href="move-money.html" class="active">💸 Move Money</a>
+      <a href="#">⚙ Settings</a>
+    </nav>
+  </aside>
+
+  <!-- Header -->
+  <header role="banner">
+    <div class="row">
+      <button class="toggle" id="themeToggle" aria-label="Toggle theme">🌓</button>
+      <span id="today" class="pill">—</span>
+      <span id="memberName" class="pill">Member</span>
+    </div>
+    <div class="row">
+      <a class="ghost" href="transactions.html">Transactions</a>
+      <a class="ghost" href="dashboard.html">Dashboard</a>
+      <button class="ghost" id="logoutBtn">Sign out</button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main id="main">
+    <!-- LEFT: Wizard panes -->
+    <section class="card">
+      <div class="tabs" role="tablist" aria-label="Move Money">
+        <button class="tab" role="tab" aria-selected="true"  aria-controls="p-transfer"     id="t-transfer">Transfer</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-ccpay"        id="t-ccpay">Card Payment</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-etransfer"    id="t-etransfer">Interac e-Transfer</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-bill"         id="t-bill">Pay a Bill</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-international" id="t-international">International</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-xborder"      id="t-xborder">Cross-Border</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-recurring"    id="t-recurring">Recurring</button>
+      </div>
+
+      <div class="card-body">
+        <!-- Transfer -->
+        <div class="pane active" id="p-transfer" role="tabpanel" aria-labelledby="t-transfer">
+          <h3 style="margin:0 0 6px">Transfer between your accounts</h3>
+          <p class="sub">Instant internal movement. Fees $0.00. Limits apply.</p>
+          <form id="formTransfer" class="row" style="align-items:flex-end" novalidate>
+            <div style="flex:1;min-width:240px">
+              <label for="trFrom">From</label>
+              <select id="trFrom" aria-describedby="trFromBal"></select>
+              <div id="trFromBal" class="sub" style="margin-top:6px">Balance: —</div>
+            </div>
+            <div style="flex:1;min-width:240px">
+              <label for="trTo">To</label>
+              <select id="trTo"></select>
+            </div>
+            <div>
+              <label for="trAmt">Amount (CAD)</label>
+              <input id="trAmt" inputmode="decimal" min="0" step="0.01" placeholder="0.00" />
+              <div class="hint" id="trHint">Enter a positive amount.</div>
+            </div>
+            <button class="btn" id="trBtn" type="submit" disabled>Submit transfer</button>
+          </form>
+          <div id="trOk"  class="ok"  role="status" aria-live="polite">Transfer submitted.</div>
+          <div id="trErr" class="err" role="alert"  aria-live="assertive">Could not submit transfer.</div>
+        </div>
+
+        <!-- Card payment -->
+        <div class="pane" id="p-ccpay" role="tabpanel" aria-labelledby="t-ccpay">
+          <h3 style="margin:0 0 6px">Pay your ARKF credit card</h3>
+          <form id="formCC" class="row" style="align-items:flex-end" novalidate>
+            <div style="flex:1;min-width:240px">
+              <label for="ccFrom">From account</label>
+              <select id="ccFrom"></select>
+              <div id="ccDue" class="sub" style="margin-top:6px">Min due — · Statement — · Due —</div>
+            </div>
+            <div>
+              <label for="ccAmt">Amount (CAD)</label>
+              <input id="ccAmt" inputmode="decimal" min="0" step="0.01" placeholder="0.00" />
+              <div class="row">
+                <button type="button" class="ghost-sm" id="ccMinBtn">Min Due</button>
+                <button type="button" class="ghost-sm" id="ccStmtBtn">Statement</button>
+              </div>
+            </div>
+            <button class="btn" id="ccBtn" type="submit" disabled>Submit payment</button>
+          </form>
+          <div id="ccOk"  class="ok"  role="status" aria-live="polite">Payment submitted.</div>
+          <div id="ccErr" class="err" role="alert"  aria-live="assertive">Could not submit payment.</div>
+        </div>
+
+        <!-- Interac e-Transfer -->
+        <div class="pane" id="p-etransfer" role="tabpanel" aria-labelledby="t-etransfer">
+          <h3 style="margin:0 0 6px">Send an Interac e-Transfer</h3>
+          <form id="formEt" class="grid-2" novalidate>
+            <div>
+              <label for="etFrom">From</label>
+              <select id="etFrom"></select>
+            </div>
+            <div>
+              <label for="etAmount">Amount (CAD)</label>
+              <input id="etAmount" inputmode="decimal" min="0" step="0.01" placeholder="0.00" />
+            </div>
+            <div>
+              <label for="etRecipient">Recipient name</label>
+              <input id="etRecipient" placeholder="Jane Doe" />
+            </div>
+            <div>
+              <label for="etContact">Recipient email or mobile</label>
+              <input id="etContact" placeholder="jane@example.com or 416-555-1234" />
+            </div>
+            <div>
+              <label for="etQ">Security question</label>
+              <input id="etQ" placeholder="(recipient must answer)" />
+            </div>
+            <div>
+              <label for="etA">Security answer</label>
+              <input id="etA" placeholder="(avoid obvious answers)" />
+            </div>
+            <button class="btn" id="etBtn" type="submit" disabled>Send e-Transfer</button>
+          </form>
+          <div class="hint" style="margin-top:8px">Tip: Avoid obvious answers (e.g., names, birthdays). Use a phrase only the recipient knows.</div>
+          <div id="etOk"  class="ok"  role="status" aria-live="polite">Interac e-Transfer submitted.</div>
+          <div id="etErr" class="err" role="alert"  aria-live="assertive">Could not send e-Transfer.</div>
+        </div>
+
+        <!-- Bill pay -->
+        <div class="pane" id="p-bill" role="tabpanel" aria-labelledby="t-bill">
+          <h3 style="margin:0 0 6px">Pay a bill</h3>
+          <form id="formBill" class="row" style="align-items:flex-end" novalidate>
+            <div style="flex:1;min-width:220px">
+              <label for="bpFrom">From</label>
+              <select id="bpFrom"></select>
+            </div>
+            <div style="flex:1;min-width:240px">
+              <label for="bpPayee">Payee</label>
+              <select id="bpPayee"></select>
+            </div>
+            <div>
+              <label for="bpAmt">Amount (CAD)</label>
+              <input id="bpAmt" inputmode="decimal" min="0" step="0.01" placeholder="0.00" />
+            </div>
+            <button class="btn" id="bpBtn" type="submit" disabled>Pay bill</button>
+          </form>
+          <div id="bpOk"  class="ok"  role="status" aria-live="polite">Bill payment submitted.</div>
+          <div id="bpErr" class="err" role="alert"  aria-live="assertive">Could not submit bill payment.</div>
+        </div>
+
+        <!-- International -->
+        <div class="pane" id="p-international" role="tabpanel" aria-labelledby="t-international">
+          <h3 style="margin:0 0 6px">International money transfer</h3>
+          <p class="sub">Real-time quote, FX & fees shown before you submit.</p>
+          <form id="formIntl" class="grid-2" novalidate>
+            <div>
+              <label for="imFrom">From</label>
+              <select id="imFrom"></select>
+            </div>
+            <div>
+              <label for="imAmt">Amount (CAD)</label>
+              <input id="imAmt" inputmode="decimal" min="0" step="0.01" placeholder="0.00" />
+            </div>
+            <div>
+              <label for="imCountry">Destination country</label>
+              <select id="imCountry">
+                <option value="">Select…</option>
+                <option value="US">United States</option><option value="IN">India</option><option value="PH">Philippines</option>
+                <option value="GB">United Kingdom</option><option value="FR">France</option><option value="DE">Germany</option>
+                <option value="BD">Bangladesh</option><option value="NG">Nigeria</option><option value="PK">Pakistan</option><option value="MX">Mexico</option>
+              </select>
+            </div>
+            <div>
+              <label for="imCurrency">Payout currency</label>
+              <select id="imCurrency">
+                <option value="">Auto</option><option>USD</option><option>EUR</option><option>GBP</option>
+                <option>INR</option><option>PHP</option><option>BDT</option><option>NGN</option><option>PKR</option><option>MXN</option>
+              </select>
+            </div>
+            <div>
+              <label for="imRecipient">Recipient name</label>
+              <input id="imRecipient" placeholder="Full legal name" />
+            </div>
+            <div>
+              <label for="imAcct">Recipient account / wallet</label>
+              <input id="imAcct" placeholder="IBAN / account / wallet id" />
+            </div>
+            <div class="row">
+              <button type="button" class="ghost-sm" id="imQuote">Get quote</button>
+              <span id="imQuoteOut" class="sub" aria-live="polite">—</span>
+            </div>
+            <button class="btn" id="imBtn" type="submit" disabled>Send international</button>
+          </form>
+          <div id="imOk"  class="ok"  role="status" aria-live="polite">International transfer submitted.</div>
+          <div id="imErr" class="err" role="alert"  aria-live="assertive">Could not submit international transfer.</div>
+        </div>
+
+        <!-- Cross-border -->
+        <div class="pane" id="p-xborder" role="tabpanel" aria-labelledby="t-xborder">
+          <h3 style="margin:0 0 6px">Cross-border CAD ⇄ USD</h3>
+          <form id="formXB" class="row" style="align-items:flex-end" novalidate>
+            <div style="flex:1;min-width:220px">
+              <label for="xbFrom">From</label>
+              <select id="xbFrom"></select>
+            </div>
+            <div style="flex:1;min-width:220px">
+              <label for="xbTo">To</label>
+              <select id="xbTo"></select>
+            </div>
+            <div>
+              <label for="xbAmt">Amount</label>
+              <input id="xbAmt" inputmode="decimal" min="0" step="0.01" placeholder="0.00" />
+            </div>
+            <div>
+              <label for="xbCcy">Currency</label>
+              <select id="xbCcy"><option>CAD</option><option>USD</option></select>
+            </div>
+            <div class="row">
+              <button type="button" class="ghost-sm" id="xbQuote">Get quote</button>
+              <span id="xbQuoteOut" class="sub" aria-live="polite">—</span>
+            </div>
+            <button class="btn" id="xbBtn" type="submit" disabled>Convert & Transfer</button>
+          </form>
+          <div id="xbOk"  class="ok"  role="status" aria-live="polite">Cross-border transfer submitted.</div>
+          <div id="xbErr" class="err" role="alert"  aria-live="assertive">Could not submit cross-border transfer.</div>
+        </div>
+
+        <!-- Recurring -->
+        <div class="pane" id="p-recurring" role="tabpanel" aria-labelledby="t-recurring">
+          <h3 style="margin:0 0 6px">Create recurring transfer</h3>
+          <form id="formRec" class="row" style="align-items:flex-end" novalidate>
+            <div style="flex:1;min-width:200px">
+              <label for="rcFrom">From</label>
+              <select id="rcFrom"></select>
+            </div>
+            <div style="flex:1;min-width:200px">
+              <label for="rcTo">To</label>
+              <select id="rcTo"></select>
+            </div>
+            <div>
+              <label for="rcAmt">Amount (CAD)</label>
+              <input id="rcAmt" inputmode="decimal" min="0" step="0.01" placeholder="0.00" />
+            </div>
+            <div>
+              <label for="rcFreq">Frequency</label>
+              <select id="rcFreq"><option value="WEEKLY">Weekly</option><option value="BIWEEKLY">Every 2 weeks</option><option value="MONTHLY">Monthly</option></select>
+            </div>
+            <div>
+              <label for="rcStart">Start date</label>
+              <input id="rcStart" type="date" />
+            </div>
+            <div>
+              <label for="rcEnd">End date (optional)</label>
+              <input id="rcEnd" type="date" />
+            </div>
+            <button class="btn" id="rcBtn" type="submit" disabled>Save schedule</button>
+          </form>
+
+          <h4 style="margin:14px 0 6px">Your recurring transfers</h4>
+          <table class="table" aria-label="Recurring transfers">
+            <thead><tr><th>From</th><th>To</th><th>Amount</th><th>Frequency</th><th>Next run</th><th>Status</th></tr></thead>
+            <tbody id="rcList"></tbody>
+          </table>
+
+          <div id="rcOk"  class="ok"  role="status" aria-live="polite">Recurring transfer saved.</div>
+          <div id="rcErr" class="err" role="alert"  aria-live="assertive">Could not save recurring transfer.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Helpful widgets -->
+    <aside class="widget">
+      <h4>Tips & Limits</h4>
+      <ul class="sub" style="margin:0;padding-left:18px">
+        <li>e-Transfers over $3,000 may be held for verification.</li>
+        <li>International transfers show FX and fees before submission.</li>
+        <li>You’ll receive a confirmation in Messages for every transfer.</li>
+      </ul>
+      <div class="item" style="margin-top:10px">
+        <h4 style="margin:0 0 6px">Deposit protection</h4>
+        <p class="sub" style="margin:0">Deposits are protected in accordance with applicable provincial insurance once registration is finalized.</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 🔒 Auth guard -->
+  <script src="auth-guard.js"></script>
+
+  <script>
+    const API = "https://arkf-backend-5bw2a4gdta-nn.a.run.app";
+    const token = localStorage.getItem('arkf_token');
+    const $ = s => document.querySelector(s);
+
+    // THEME + header info
+    const root=document.documentElement;
+    const savedTheme=localStorage.getItem('arkf_theme')||'light';
+    root.setAttribute('data-theme', savedTheme);
+    $('#themeToggle').addEventListener('click', ()=>{
+      const t=root.getAttribute('data-theme')==='dark'?'light':'dark';
+      root.setAttribute('data-theme', t);
+      localStorage.setItem('arkf_theme', t);
+    });
+    $('#today').textContent = new Date().toLocaleDateString('en-CA',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    try{ const prof=JSON.parse(localStorage.getItem('arkf_profile')||'{}'); if(prof?.name) $('#memberName').textContent = (prof.name||'').toUpperCase(); }catch{}
+
+    // Deep-linkable tabs (#p-etransfer, etc.)
+    const tabIds = ['transfer','ccpay','etransfer','bill','international','xborder','recurring'];
+    function selectTab(id){
+      document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected', b.id==='t-'+id ? 'true':'false'));
+      document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('active', p.id==='p-'+id));
+      if(history.pushState){ history.replaceState(null, '', '#p-'+id); }
+    }
+    tabIds.forEach(id => $('#t-'+id).addEventListener('click', ()=>selectTab(id)));
+    // On load from hash
+    (function syncFromHash(){
+      const h = (location.hash||'').replace('#p-','');
+      if(tabIds.includes(h)) selectTab(h);
+    })();
+
+    // Utilities
+    const fmt = n => Number(n||0).toLocaleString('en-CA',{style:'currency',currency:'CAD'});
+    const parseAmt = v => Math.max(0, Number(String(v).replace(/[^0-9.]/g,'')) || 0);
+    const setBtnState = (btn, ok) => btn.disabled = !ok;
+    const computeNextRun = (startYmd, freq)=>{
+      const start = new Date(startYmd+'T00:00:00'); if(isNaN(start)) return '—';
+      const now = new Date(); const d = new Date(start);
+      while(d < now){
+        if(freq==='WEEKLY') d.setDate(d.getDate()+7);
+        else if(freq==='BIWEEKLY') d.setDate(d.getDate()+14);
+        else d.setMonth(d.getMonth()+1);
+      }
+      return d.toLocaleDateString('en-CA');
+    };
+
+    // Demo data (fallback)
+    function demo(){
+      const accounts=[
+        { id:'CHK-001', name:'Everyday Chequing', type:'Chequing', balance: 1250.33 },
+        { id:'SAV-001', name:'High-Interest Savings', type:'Savings', balance: 18450.00 },
+        { id:'USD-001', name:'US Dollar Account', type:'Chequing (USD)', balance: 520.00, currency:'USD' },
+        { id:'CC-001',  name:'ARKF Visa Infinite', type:'Credit Card', balance: -812.59, statementBalance:812.59, minDue:35.00, dueDate:'2025-11-07' },
+      ];
+      const payees=[
+        { id:'P-001', name:'Hydro One' }, {id:'P-002', name:'Enbridge Gas'},
+        { id:'P-003', name:'Rogers Communications'}, {id:'P-004', name:'Property Tax'}
+      ];
+      const rec=[
+        { id:'R-001', from:'Everyday Chequing', to:'High-Interest Savings', amount: 150, freq:'MONTHLY', start:'2025-08-01' },
+        { id:'R-002', from:'Everyday Chequing', to:'ARKF Visa Infinite', amount: 50,  freq:'WEEKLY',  start:'2025-09-06' }
+      ];
+      return { accounts, payees, rec };
+    }
+
+    async function fetchInit(){
+      try{
+        const headers = token ? { Authorization:'Bearer '+token } : {};
+        const [accRes, payeeRes, recRes] = await Promise.all([
+          fetch(`${API}/api/accounts`, { headers }),
+          fetch(`${API}/api/billpay/payees`, { headers }),
+          fetch(`${API}/api/transfers/recurring`, { headers })
+        ]);
+        const accounts = (await accRes.json())?.accounts ?? [];
+        const payees   = (await payeeRes.json())?.payees ?? [];
+        const rec      = (await recRes.json())?.recurring ?? [];
+        if(!accounts.length) throw new Error('empty');
+        return { accounts, payees, rec };
+      }catch{ return demo(); }
+    }
+
+    const app = {
+      accounts: [],
+      payees: [],
+      accountById(id){ return this.accounts.find(a=>a.id==id) || {}; },
+      nonCard(){ return this.accounts.filter(a=>!/credit card/i.test(a.type||'')); },
+      cards(){ return this.accounts.filter(a=>/credit card/i.test(a.type||'')); },
+      chequingAndSavings(){ return this.accounts.filter(a=>/chequ|savings/i.test(a.type||'')); }
+    };
+
+    function fill(sel, opts){
+      sel.innerHTML = opts.map(o=>`<option value="${o.value??o.id??o}">${o.label??o.name??o}</option>`).join('');
+    }
+
+    function updateTransferValidity(){
+      const from = $('#trFrom').value;
+      const to   = $('#trTo').value;
+      const amt  = parseAmt($('#trAmt').value);
+      const fromAcc = app.accountById(from);
+      const same = from && to && from===to;
+      const isCardFrom = /credit card/i.test(fromAcc?.type||'');
+      const ok = from && to && !same && !isCardFrom && amt>0 && (fromAcc.balance ?? 0) >= amt;
+      $('#trHint').textContent = same ? 'From and To cannot be the same.' :
+        isCardFrom ? 'Cannot transfer out of a credit card.' :
+        (amt>0 ? ( (fromAcc.balance??0) >= amt ? 'Looks good.' : 'Insufficient funds.') : 'Enter a positive amount.');
+      setBtnState($('#trBtn'), ok);
+    }
+
+    function updateCCValidity(){
+      const from = $('#ccFrom').value;
+      const amt  = parseAmt($('#ccAmt').value);
+      const fromAcc = app.accountById(from);
+      const ok = from && amt>0 && !/credit card/i.test(fromAcc?.type||'') && (fromAcc.balance??0) >= amt;
+      setBtnState($('#ccBtn'), ok);
+    }
+
+    function updateEtValidity(){
+      const ok = $('#etFrom').value &&
+                 parseAmt($('#etAmount').value)>0 &&
+                 $('#etRecipient').value.trim() &&
+                 $('#etContact').value.trim() &&
+                 $('#etQ').value.trim() &&
+                 $('#etA').value.trim();
+      setBtnState($('#etBtn'), ok);
+    }
+
+    function updateBillValidity(){
+      const ok = $('#bpFrom').value && $('#bpPayee').value && parseAmt($('#bpAmt').value)>0;
+      setBtnState($('#bpBtn'), ok);
+    }
+
+    function updateIntlValidity(){
+      const ok = $('#imFrom').value &&
+                 parseAmt($('#imAmt').value)>0 &&
+                 $('#imCountry').value &&
+                 $('#imRecipient').value.trim() &&
+                 $('#imAcct').value.trim();
+      setBtnState($('#imBtn'), ok);
+    }
+
+    function updateXBValidity(){
+      const ok = $('#xbFrom').value && $('#xbTo').value && $('#xbFrom').value!==$('#xbTo').value && parseAmt($('#xbAmt').value)>0;
+      setBtnState($('#xbBtn'), ok);
+    }
+
+    function updateRecValidity(){
+      const ok = $('#rcFrom').value && $('#rcTo').value && $('#rcFrom').value!==$('#rcTo').value &&
+                 parseAmt($('#rcAmt').value)>0 && $('#rcFreq').value && $('#rcStart').value;
+      setBtnState($('#rcBtn'), ok);
+    }
+
+    function headers(){ return token ? { 'Content-Type':'application/json', Authorization:'Bearer '+token } : {'Content-Type':'application/json'}; }
+
+    // Mock FX helpers
+    const ccyByCountry = { US:'USD', GB:'GBP', FR:'EUR', DE:'EUR', IN:'INR', PH:'PHP', BD:'BDT', NG:'NGN', PK:'PKR', MX:'MXN' };
+    function mockFx(ccy){ const rates = { USD:0.73, EUR:0.67, GBP:0.58, INR:61.5, PHP:41.2, BDT:86.5, NGN:980, PKR:200.5, MXN:12.2 }; return rates[ccy] || 0.73; }
+
+    // Bind input listeners for validation + formatting
+    function bindAmtFormat(id, onChange){
+      const el = $(id);
+      el.addEventListener('input', ()=>{ onChange(); });
+      el.addEventListener('blur', ()=>{ const v=parseAmt(el.value); el.value = v ? v.toFixed(2) : ''; onChange(); });
+    }
+
+    (async ()=>{
+      const { accounts, payees, rec } = await fetchInit();
+      app.accounts = accounts; app.payees = payees;
+
+      // Transfer selectors
+      fill($('#trFrom'), app.nonCard().map(a=>({value:a.id,label:`${a.name} — ${a.type}`})));
+      fill($('#trTo'),   app.accounts.map(a=>({value:a.id,label:`${a.name} — ${a.type}`})));
+      $('#trFrom').addEventListener('change', e=>{
+        const a = app.accountById(e.target.value);
+        $('#trFromBal').textContent = 'Balance: '+fmt(a.balance||0);
+        updateTransferValidity();
+      });
+      $('#trTo').addEventListener('change', updateTransferValidity);
+      bindAmtFormat('#trAmt', updateTransferValidity);
+      const f0 = app.nonCard()[0]; if(f0) $('#trFromBal').textContent = 'Balance: '+fmt(f0.balance||0);
+
+      // Card payment
+      fill($('#ccFrom'), app.nonCard().map(a=>({value:a.id,label:`${a.name} — ${a.type}`})));
+      const cc = app.cards()[0];
+      if(cc){
+        $('#ccDue').textContent = `Min due ${fmt(cc.minDue||0)} · Statement ${fmt(Math.abs(cc.statementBalance??Math.abs(cc.balance||0)))} · Due ${new Date(cc.dueDate||Date.now()+14*86400000).toLocaleDateString('en-CA')}`;
+        $('#ccAmt').value = (cc.minDue||0).toFixed(2);
+      }
+      $('#ccFrom').addEventListener('change', updateCCValidity);
+      bindAmtFormat('#ccAmt', updateCCValidity);
+      $('#ccMinBtn').addEventListener('click', ()=>{ if(cc){ $('#ccAmt').value=(cc.minDue||0).toFixed(2); updateCCValidity(); }});
+      $('#ccStmtBtn').addEventListener('click', ()=>{ if(cc){ const v=Math.abs(cc.statementBalance??Math.abs(cc.balance||0)); $('#ccAmt').value=(v||0).toFixed(2); updateCCValidity(); }});
+
+      // e-Transfer
+      fill($('#etFrom'), app.chequingAndSavings().map(a=>({value:a.id,label:`${a.name} — ${a.type}`})));
+      ['#etFrom','#etRecipient','#etContact','#etQ','#etA'].forEach(sel=>$(sel).addEventListener('input', updateEtValidity));
+      bindAmtFormat('#etAmount', updateEtValidity);
+
+      // Bill Pay
+      fill($('#bpFrom'), app.chequingAndSavings().map(a=>({value:a.id,label:`${a.name} — ${a.type}`})));
+      fill($('#bpPayee'), app.payees.map(p=>({value:p.id,label:p.name})));
+      $('#bpFrom').addEventListener('change', updateBillValidity);
+      $('#bpPayee').addEventListener('change', updateBillValidity);
+      bindAmtFormat('#bpAmt', updateBillValidity);
+
+      // International + cross-border
+      fill($('#imFrom'), app.chequingAndSavings().map(a=>({value:a.id,label:`${a.name} — ${a.type}`})));
+      $('#imCountry').addEventListener('change', ()=>{
+        const guess = ccyByCountry[$('#imCountry').value];
+        if(guess && !$('#imCurrency').value){ $('#imCurrency').value = guess; }
+        updateIntlValidity();
+      });
+      ['#imFrom','#imRecipient','#imAcct','#imCurrency'].forEach(sel=>$(sel).addEventListener('input', updateIntlValidity));
+      bindAmtFormat('#imAmt', updateIntlValidity);
+
+      fill($('#xbFrom'), app.accounts.map(a=>({value:a.id,label:`${a.name} — ${a.type}`})));
+      fill($('#xbTo'),   app.accounts.map(a=>({value:a.id,label:`${a.name} — ${a.type}`})));
+      ['#xbFrom','#xbTo','#xbCcy'].forEach(sel=>$(sel).addEventListener('change', updateXBValidity));
+      bindAmtFormat('#xbAmt', updateXBValidity);
+
+      // Recurring
+      fill($('#rcFrom'), app.accounts.map(a=>({value:a.id,label:`${a.name} — ${a.type}`})));
+      fill($('#rcTo'),   app.accounts.map(a=>({value:a.id,label:`${a.name} — ${a.type}`})));
+      $('#rcStart').value = new Date().toISOString().slice(0,10);
+      ['#rcFrom','#rcTo','#rcFreq','#rcStart','#rcEnd'].forEach(sel=>$(sel).addEventListener('change', updateRecValidity));
+      bindAmtFormat('#rcAmt', updateRecValidity);
+
+      const rcTbody = $('#rcList');
+      rcTbody.innerHTML = (rec||[]).map(r=>`
+        <tr>
+          <td>${r.from}</td><td>${r.to}</td><td>${fmt(r.amount)}</td>
+          <td>${r.freq}</td><td>${computeNextRun(r.start, r.freq)}</td><td>Active</td>
+        </tr>`).join('') || `<tr><td colspan="6" class="sub">No recurring transfers yet.</td></tr>`;
+
+      // Initial validity
+      updateTransferValidity(); updateCCValidity(); updateEtValidity(); updateBillValidity(); updateIntlValidity(); updateXBValidity(); updateRecValidity();
+    })();
+
+    // Quotes
+    $('#imQuote').addEventListener('click', ()=>{
+      const amt = parseAmt($('#imAmt').value);
+      const ccy = $('#imCurrency').value || ccyByCountry[$('#imCountry').value] || 'USD';
+      const rate = mockFx(ccy);
+      if(amt>0){
+        const fee = 5;
+        const recv = (amt-fee)*rate;
+        $('#imQuoteOut').textContent = `You send ${fmt(amt)} → Fee $${fee.toFixed(2)} → Recipient receives ~ ${recv.toFixed(2)} ${ccy} @ ${rate.toFixed(4)} ${ccy}/CAD`;
+      } else {
+        $('#imQuoteOut').textContent = 'Enter an amount for a quote.';
+      }
+    });
+
+    $('#xbQuote').addEventListener('click', ()=>{
+      const amt = parseAmt($('#xbAmt').value);
+      const ccy = $('#xbCcy').value || 'CAD';
+      const rate = (ccy==='CAD') ? 1/0.73 : 0.73; // crude CAD/USD
+      if(amt>0){
+        const other = ccy==='CAD' ? 'USD' : 'CAD';
+        $('#xbQuoteOut').textContent = `Indicative FX: 1 ${ccy} ≈ ${rate.toFixed(4)} ${other}`;
+      } else {
+        $('#xbQuoteOut').textContent = 'Enter an amount for a quote.';
+      }
+    });
+
+    // Submit handlers
+    async function postJSON(url, body, okEl, errEl){
+      try{
+        const res = await fetch(url, { method:'POST', headers: headers(), body: JSON.stringify(body) });
+        if(!res.ok) throw 0;
+        okEl.style.display='block'; errEl.style.display='none';
+      }catch{ okEl.style.display='none'; errEl.style.display='block'; }
+    }
+
+    $('#formTransfer').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      if($('#trBtn').disabled) return;
+      const body = { fromId: $('#trFrom').value, toId: $('#trTo').value, amount: parseAmt($('#trAmt').value), currency:'CAD' };
+      await postJSON(`${API}/api/transfers`, body, $('#trOk'), $('#trErr'));
+    });
+
+    $('#formCC').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      if($('#ccBtn').disabled) return;
+      const cc = (app.cards&&app.cards()[0]) || {};
+      const body = { fromId: $('#ccFrom').value, toId: cc.id || 'credit-card', amount: parseAmt($('#ccAmt').value), currency:'CAD', memo:'Credit card payment' };
+      await postJSON(`${API}/api/transfers`, body, $('#ccOk'), $('#ccErr'));
+    });
+
+    $('#formEt').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      if($('#etBtn').disabled) return;
+      const body = {
+        fromId: $('#etFrom').value, amount: parseAmt($('#etAmount').value),
+        recipient: $('#etRecipient').value.trim(), contact: $('#etContact').value.trim(),
+        question: $('#etQ').value.trim(), answer: $('#etA').value.trim()
+      };
+      await postJSON(`${API}/api/etransfer`, body, $('#etOk'), $('#etErr'));
+    });
+
+    $('#formBill').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      if($('#bpBtn').disabled) return;
+      const body = { fromId: $('#bpFrom').value, payeeId: $('#bpPayee').value, amount: parseAmt($('#bpAmt').value) };
+      await postJSON(`${API}/api/billpay/payments`, body, $('#bpOk'), $('#bpErr'));
+    });
+
+    $('#formIntl').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      if($('#imBtn').disabled) return;
+      const body = {
+        fromId: $('#imFrom').value, amount: parseAmt($('#imAmt').value),
+        country: $('#imCountry').value, currency: $('#imCurrency').value || ccyByCountry[$('#imCountry').value] || 'USD',
+        recipient: $('#imRecipient').value.trim(), account: $('#imAcct').value.trim()
+      };
+      await postJSON(`${API}/api/international`, body, $('#imOk'), $('#imErr'));
+    });
+
+    $('#formXB').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      if($('#xbBtn').disabled) return;
+      const body = { fromId: $('#xbFrom').value, toId: $('#xbTo').value, amount: parseAmt($('#xbAmt').value), currency: $('#xbCcy').value };
+      await postJSON(`${API}/api/crossborder`, body, $('#xbOk'), $('#xbErr'));
+    });
+
+    $('#formRec').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      if($('#rcBtn').disabled) return;
+      const body = {
+        fromId: $('#rcFrom').value, toId: $('#rcTo').value, amount: parseAmt($('#rcAmt').value),
+        currency:'CAD', frequency: $('#rcFreq').value, startDate: $('#rcStart').value, endDate: $('#rcEnd').value || null
+      };
+      await postJSON(`${API}/api/transfers/recurring`, body, $('#rcOk'), $('#rcErr'));
+    });
+
+    // Logout
+    $('#logoutBtn').addEventListener('click', ()=>{
+      localStorage.removeItem('arkf_token'); localStorage.removeItem('arkf_profile'); location.href='/';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ARKF Credit Union | Insurance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0B5FFF" />
+  <style>
+    :root{--nav:#0b1f3a;--ink:#0e1b2b;--muted:#5b6b81;--edge:#e6edf4;--bg:#f9fbff;--brand:#0B5FFF;--card:#ffffff;--chip:#eef4ff;--chipb:#d7e5ff}
+    [data-theme="dark"]{--nav:#0b1f3a;--ink:#e9f1ff;--muted:#9fb0c9;--edge:#203348;--bg:#0c1a2b;--brand:#3a86ff;--card:#112339;--chip:#142940;--chipb:#274766}
+    *{box-sizing:border-box}
+    html,body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--ink)}
+    a{color:inherit;text-decoration:none}
+    .sidebar{width:240px;background:color-mix(in oklab, var(--card) 94%, transparent);border-right:1px solid var(--edge);
+      position:fixed;inset:0 auto 0 0;padding:24px;display:flex;flex-direction:column;gap:24px}
+    .menu{display:grid;gap:10px}
+    .menu a{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:8px;font-weight:600}
+    .menu a:hover{background:color-mix(in oklab, var(--chip) 60%, transparent)}
+    .menu a.active{background:#e8f0ff;color:#0B5FFF}
+    [data-theme="dark"] .menu a.active{background:#132b47;color:#8ec0ff}
+    header{margin-left:240px;padding:12px 24px;background:var(--card);border-bottom:1px solid var(--edge);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+    .row{display:flex;gap:8px;align-items:center}
+    .ghost{border:1px solid var(--edge);background:transparent;border-radius:999px;padding:8px 12px;font-weight:700}
+    main{margin-left:240px;padding:24px;display:grid;grid-template-columns:2fr 1fr;gap:24px}
+    @media (max-width:1000px){main{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid var(--edge);border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.04)}
+    .card-body{padding:18px}
+    .sub{color:var(--muted);font-size:.9rem}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+    .rowline{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--edge);border-radius:10px;padding:10px}
+    .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--edge);border-radius:999px;padding:6px 10px;font-weight:700;background:var(--chip)}
+    table{width:100%;border-collapse:collapse}
+    th,td{border-bottom:1px solid var(--edge);padding:8px 6px;text-align:left}
+    th{text-transform:uppercase;font-size:.78rem;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div style="width:28px;height:28px;border-radius:6px;background:#0B5FFF;display:grid;place-items:center;color:#fff;font-weight:800">A</div>
+      <span>ARKF Credit Union</span>
+    </div>
+    <nav class="menu" id="sideNav" aria-label="Primary">
+      <a href="transactions.html" data-key="spending">💳 Spending</a>
+      <a href="dashboard.html"    data-key="overview">📊 Overview</a>
+      <a href="cards.html"        data-key="cards">💼 Cards</a>
+      <a href="investing.html"    data-key="investing">📈 Investing</a>
+      <a href="move-money.html"   data-key="move">💸 Move Money</a>
+      <a href="analytics.html"    data-key="analytics">📈 Analytics</a>
+      <a href="statements.html"   data-key="statements">📄 Statements</a>
+      <a href="business.html"     data-key="business">🏢 Business</a>
+      <a href="insurance.html"    data-key="insurance" class="active">🛡️ Insurance</a>
+      <a href="credit-score.html" data-key="credit">🏦 Credit Score</a>
+      <a href="settings.html"     data-key="settings">⚙ Settings</a>
+      <a href="tools.html"        data-key="tools">🧮 Tools</a>
+    </nav>
+  </aside>
+
+  <header>
+    <div class="row">
+      <button class="ghost" id="themeToggle">🌓</button>
+      <span class="pill" id="todayChip">—</span>
+      <button class="ghost" id="addPolicy">Add policy</button>
+      <button class="ghost" id="fileClaim">File claim</button>
+    </div>
+    <div class="row">
+      <a class="ghost" href="dashboard.html">Overview</a>
+      <a class="ghost" href="transactions.html">Spending</a>
+      <button class="ghost" id="logoutBtn">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid">
+      <div class="card">
+        <div class="card-body">
+          <h3>Active policies</h3>
+          <p class="sub">Coverage, premium, deductibles and renewals.</p>
+          <table id="polTbl">
+            <thead><tr><th>Policy #</th><th>Type</th><th>Coverage</th><th>Premium</th><th>Deductible</th><th>Renews</th><th>Status</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3>Claims</h3>
+          <p class="sub">Recent claims and statuses.</p>
+          <table id="clmTbl">
+            <thead><tr><th>Date</th><th>Policy #</th><th>Description</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <aside class="grid">
+      <div class="card">
+        <div class="card-body">
+          <h3>Coverage summary</h3>
+          <div class="rowline"><span>Home</span><strong id="sumHome">$—</strong></div>
+          <div class="rowline"><span>Auto</span><strong id="sumAuto">$—</strong></div>
+          <div class="rowline"><span>Life</span><strong id="sumLife">$—</strong></div>
+          <div class="rowline"><span>Other</span><strong id="sumOther">$—</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3>Next payments</h3>
+          <div id="dueList" class="sub"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="auth-guard.js"></script>
+  <script>
+    const API="https://arkf-backend-5bw2a4gdta-nn.a.run.app";
+    const token=localStorage.getItem('arkf_token');
+    const root=document.documentElement;
+    root.setAttribute('data-theme', localStorage.getItem('arkf_theme')||'light');
+    const $=(s,r=document)=>r.querySelector(s);
+    const fmt=n=>Number(n||0).toLocaleString('en-CA',{style:'currency',currency:'CAD'});
+
+    $('#themeToggle').addEventListener('click',()=>{
+      const t=root.getAttribute('data-theme')==='dark'?'light':'dark';
+      root.setAttribute('data-theme',t); localStorage.setItem('arkf_theme',t);
+    });
+    $('#todayChip').textContent=new Date().toLocaleDateString('en-CA',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    $('#logoutBtn').addEventListener('click',()=>{localStorage.removeItem('arkf_token');localStorage.removeItem('arkf_profile');location.href='/'});
+
+    // Active sidebar
+    (function(){
+      const nav=$('#sideNav'); const key='insurance';
+      nav.querySelectorAll('a').forEach(a=>{const on=a.dataset.key===key; a.classList.toggle('active',on); if(on)a.setAttribute('aria-current','page');});
+    })();
+
+    function demo(){
+      return {
+        policies:[
+          { id:'HOM-987654', type:'Home', coverage:650000, premium:112.50, ded:1000, renew:'2026-01-12', status:'Active' },
+          { id:'AUT-123456', type:'Auto', coverage:2000000, premium:86.90, ded:500, renew:'2025-12-02', status:'Active' },
+          { id:'LIF-777333', type:'Life', coverage:250000, premium:42.00, ded:0, renew:'2030-05-01', status:'Active' },
+        ],
+        claims:[
+          { date:'2025-08-14', policy:'AUT-123456', desc:'Windshield replacement', amount:487.22, status:'Paid' },
+          { date:'2025-10-03', policy:'HOM-987654', desc:'Water damage assessment', amount:1200.00, status:'In review' }
+        ]
+      }
+    }
+
+    async function fetchInsurance(){
+      try{
+        const headers = token ? { Authorization:'Bearer '+token } : {};
+        const res = await fetch(`${API}/api/insurance`,{headers});
+        const json = await res.json();
+        if(!json?.policies?.length) throw new Error('empty');
+        return json;
+      }catch{ return demo(); }
+    }
+
+    function render(data){
+      const polTB=$('#polTbl tbody'); polTB.innerHTML = data.policies.map(p=>`
+        <tr><td>${p.id}</td><td>${p.type}</td><td>${fmt(p.coverage)}</td><td>${fmt(p.premium)}/mo</td><td>${fmt(p.ded)}</td><td>${p.renew}</td><td>${p.status}</td></tr>
+      `).join('');
+      const clmTB=$('#clmTbl tbody'); clmTB.innerHTML = (data.claims||[]).map(c=>`
+        <tr><td>${new Date(c.date).toLocaleDateString('en-CA')}</td><td>${c.policy}</td><td>${c.desc}</td><td>${fmt(c.amount)}</td><td>${c.status}</td></tr>
+      `).join('') || `<tr><td colspan="5" class="sub">No claims</td></tr>`;
+
+      const sum=(t)=>data.policies.filter(p=>p.type===t).reduce((s,p)=>s+(+p.coverage||0),0);
+      $('#sumHome').textContent=fmt(sum('Home'));
+      $('#sumAuto').textContent=fmt(sum('Auto'));
+      $('#sumLife').textContent=fmt(sum('Life'));
+      const other = data.policies.filter(p=>!['Home','Auto','Life'].includes(p.type)).reduce((s,p)=>s+(+p.coverage||0),0);
+      $('#sumOther').textContent=fmt(other);
+
+      const dues = data.policies.slice().sort((a,b)=> new Date(a.renew)-new Date(b.renew))
+        .map(p=>`<div class="rowline"><span>${p.type} · ${p.id}</span><strong>${new Date(p.renew).toLocaleDateString('en-CA')}</strong></div>`).join('');
+      $('#dueList').innerHTML = dues || '<div class="sub">No upcoming renewals</div>';
+    }
+
+    $('#addPolicy').addEventListener('click', ()=>{
+      const id = prompt('Policy # (e.g., HOM-123456)'); if(!id) return;
+      const type = prompt('Type (Home/Auto/Life/Other)','Home')||'Home';
+      const coverage = Number(prompt('Coverage amount','250000')||0);
+      const premium = Number(prompt('Monthly premium','75')||0);
+      const ded = Number(prompt('Deductible','1000')||0);
+      const renew = prompt('Renewal date (YYYY-MM-DD)', new Date(new Date().setFullYear(new Date().getFullYear()+1)).toISOString().slice(0,10));
+      POLICIES.push({ id, type, coverage, premium, ded, renew, status:'Active' });
+      render({policies:POLICIES, claims:CLAIMS});
+    });
+
+    $('#fileClaim').addEventListener('click', ()=>{
+      const policy = prompt('Policy #'); if(!policy) return;
+      const desc = prompt('Claim description','Incident'); if(!desc) return;
+      const amount = Number(prompt('Amount','250')||0);
+      const date = new Date().toISOString().slice(0,10);
+      CLAIMS.unshift({ date, policy, desc, amount, status:'Submitted' });
+      render({policies:POLICIES, claims:CLAIMS});
+    });
+
+    let POLICIES=[], CLAIMS=[];
+    (async ()=>{
+      const data = await fetchInsurance();
+      POLICIES = data.policies||[]; CLAIMS = data.claims||[];
+      render(data);
+    })();
+  </script>
+</body>
+</html>

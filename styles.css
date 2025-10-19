@@ -1,0 +1,76 @@
+:root{
+  --nav:#0b1f3a;--ink:#0e1b2b;--muted:#5b6b81;--edge:#e6edf4;--bg:#f7faff;--brand:#0B5FFF;
+  --card:#ffffff;--ok:#17B26A;--warn:#F79009;--bad:#D92D20
+}
+*{box-sizing:border-box}
+html,body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--ink)}
+img{max-width:100%;display:block}
+a{color:var(--brand);text-decoration:none}
+button{cursor:pointer}
+.card{background:#fff;border:1px solid var(--edge);border-radius:14px;box-shadow:0 6px 20px rgba(3,27,54,.06)}
+.btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:800}
+.ghost{background:transparent;color:#0b1f3a;border:1px solid #cdd8e7;border-radius:999px;padding:8px 12px;font-weight:700}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:10;background:var(--nav);color:#fff;padding:10px 24px;border-bottom:1px solid rgba(255,255,255,.08)}
+.site-header .row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .name{font-weight:800;letter-spacing:.06em}
+.brand .logo{width:28px;height:28px;border-radius:6px;background:#0B5FFF}
+
+/* landing hero */
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;padding:56px 5%}
+.hero h1{font-size:2.2rem;margin:0 0 10px}
+.hero p{color:#2b3850}
+.hero .pane{padding:20px}
+
+/* modal */
+dialog{border:0;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.2);padding:0}
+dialog .box{padding:22px;min-width:320px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+label{display:block;font-weight:700;margin-top:10px}
+input{width:100%;padding:10px;border:1px solid #dfe6ef;border-radius:8px;font:inherit}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+
+/* dashboard frame */
+.frame{min-height:100vh;background:#0f233a;display:grid;grid-template-rows:auto 1fr}
+.dash-title{color:#fff;font-size:28px;font-weight:700;text-align:center;padding:22px 16px 14px}
+
+/* shell */
+.shell{display:grid;grid-template-columns:220px 1fr;gap:0}
+@media (max-width:960px){.hero{grid-template-columns:1fr}.shell{grid-template-columns:1fr}}
+
+/* sidebar */
+.side{background:#0e2138;color:#cfe0ff;padding:18px;border-right:1px solid rgba(255,255,255,.06)}
+.side .menu{display:grid;gap:8px}
+.side .menu a,.side .menu button{display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:transparent;color:#e7f0ff;font-weight:600}
+.side .menu .active{background:#173458}
+
+/* main */
+.main{background:#10233b;padding:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px}
+.center,.right{padding:18px}
+
+/* virtual card & balance */
+.virtual{margin:8px auto 14px;width:min(420px,92%);aspect-ratio: 16/10;border-radius:16px;display:grid;place-items:center;position:relative;
+  background:linear-gradient(90deg,#9ac7ff 0%, #3667e6 50%, #234aa8 100%);color:#fff;font-weight:800;font-size:36px;letter-spacing:.35em}
+.virtual:after{content:"VISA";position:absolute;right:16px;bottom:12px;font-size:16px;opacity:.85;letter-spacing:.1em}
+.balance{text-align:center;margin:8px 0 16px}
+.balance .label{color:#6f8096}
+.balance .val{font-size:40px;font-weight:800;color:#0b1f3a}
+
+/* tx list */
+.tx-list{margin-top:6px;border-top:1px solid var(--edge);background:#fff;border-radius:12px;overflow:hidden}
+.tx-item{display:grid;grid-template-columns:36px 1fr auto;gap:10px;padding:12px;border-bottom:1px solid var(--edge)}
+.tx-ico{width:36px;height:36px;border-radius:10px;background:#eaf2ff;display:grid;place-items:center;font-weight:800;color:#0b3b92}
+.tx-desc{display:flex;flex-direction:column}
+.tx-desc .name{font-weight:700;color:#0c2440}
+.tx-desc .meta{color:#6a7b90;font-size:.86rem}
+.tx-amt{font-weight:800;align-self:center}
+.neg{color:#0c2440}.pos{color:#0c7c3a}
+
+/* widgets */
+.widget{background:#ffffff;border:1px solid var(--edge);border-radius:12px;padding:16px}
+.widget h4{margin:0 0 8px;color:#0b1f3a}
+.cash-earned{font-size:30px;font-weight:800}
+.sub{font-size:.86rem;color:#667791}

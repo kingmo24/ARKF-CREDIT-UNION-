@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Brand Tokens (ARKF Neobank) ---------- */
+:root {
+  --brand-50:#ebf2ff;
+  --brand-100:#cfe0ff;
+  --brand-200:#9fc1ff;
+  --brand-300:#5ca3ff;
+  --brand-400:#3187ff;
+  --brand-500:#0B5FFF;
+  --brand-600:#004ae0;
+  --brand-700:#0034a3;
+  --brand-800:#001f66;
+
+  --accent-emerald:#2ecc71;
+  --accent-rose:#ff4d6d;
+  --accent-gold:#ffd166;
+
+  --ink-100:#f8fafc;
+  --ink-200:#e2e8f0;
+  --ink-400:#94a3b8;
+  --ink-600:#475569;
+  --ink-700:#334155;
+  --ink-900:#0f172a;
+
+  --edge:#e7ecf2;
+  --card:#ffffff;
+  --elev:0 2px 12px rgba(15,23,42,0.08);
+  --elev-strong:0 8px 24px rgba(15,23,42,0.1);
+
+  --bg-grad:linear-gradient(180deg,#E9F0E6 0%,#F5EEDF 100%);
+}
+
+/* ---------- Base Reset ---------- */
+html, body {
+  height: 100%;
+  color: var(--ink-900);
+  background: var(--bg-grad);
+  font-family: "Inter", "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Dark mode foundation */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --card:#0f172a;
+    --edge:#1e293b;
+    --ink-900:#f1f5f9;
+    --bg-grad:linear-gradient(180deg,#0f172a 0%,#1e293b 100%);
+  }
+}
+
+/* ---------- Layout Utilities ---------- */
+.container-max { @apply max-w-7xl mx-auto px-4 md:px-8; }
+.h1 { @apply text-3xl md:text-4xl font-semibold tracking-tight; }
+.h2 { @apply text-2xl font-semibold tracking-tight; }
+.sub { @apply text-sm text-slate-600; }
+.kpi { @apply text-4xl md:text-5xl font-bold; }
+
+/* ---------- Cards ---------- */
+.card {
+  @apply rounded-2xl border backdrop-blur-sm transition;
+  border-color: var(--edge);
+  background: color-mix(in srgb, var(--card) 90%, transparent);
+  box-shadow: var(--elev);
+}
+.card:hover { box-shadow: var(--elev-strong); }
+.card-pad { @apply p-5 md:p-6; }
+.card-title { @apply text-sm font-medium text-slate-600; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition active:scale-[0.98];
+  background: var(--brand-500);
+  color: white;
+  box-shadow: 0 2px 8px rgba(11,95,255,0.25);
+}
+.btn:hover { filter: brightness(1.08); }
+.btn-outline {
+  @apply border text-sm font-medium px-4 py-2 rounded-lg;
+  border-color: var(--brand-400);
+  color: var(--brand-500);
+  background: transparent;
+}
+.btn-outline:hover { background: var(--brand-50); }
+
+/* ---------- Tables ---------- */
+.table { @apply min-w-full text-sm; }
+.table thead th { @apply text-left p-3 font-semibold text-slate-600 bg-slate-50; }
+.table tbody td { @apply p-3 border-t; border-color: var(--edge); }
+
+/* ---------- Scrollbars ---------- */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--ink-700) 30%, transparent);
+  border: 3px solid transparent;
+  border-radius: 20px;
+  background-clip: padding-box;
+}
+
+/* ---------- 3D / Perspective helpers ---------- */
+.perspective { perspective: 1000px; }
+.backface-hidden { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+
+/* ---------- Header Gradient ---------- */
+.header-grad {
+  background-image: linear-gradient(135deg,#0B5FFF 0%,#5CC4FF 70%);
+  background-size: cover;
+  background-position: center;
+}
+
+/* ---------- Animations ---------- */
+@keyframes pulse-balance {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.02); }
+}
+.animate-pulse-balance { animation: pulse-balance 1.5s ease-in-out infinite; }
+
+/* ---------- Links ---------- */
+a { color: var(--brand-500); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Footers ---------- */
+footer { @apply text-center text-xs mt-8 mb-4 text-slate-500; }
+

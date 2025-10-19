@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ARKF Credit Union | Business</title>
+  <link rel="stylesheet" href="app.css">
+  <style>
+    table{width:100%;border-collapse:collapse}
+    th,td{border-bottom:1px solid var(--edge);padding:8px 6px;text-align:left}
+    th{text-transform:uppercase;font-size:.78rem;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+    .rowline{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--edge);border-radius:10px;padding:10px}
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div style="width:28px;height:28px;border-radius:6px;background:#0B5FFF;display:grid;place-items:center;color:#fff;font-weight:800">A</div>
+      <span>ARKF Credit Union</span>
+    </div>
+    <nav class="menu" aria-label="Primary">
+      <a href="business.html" class="active">🏢 Business</a>
+      <a href="dashboard.html">📊 Overview</a>
+      <a href="transactions.html">💳 Spending</a>
+      <a href="analytics.html">📈 Analytics</a>
+      <a href="statements.html">📄 Statements</a>
+    </nav>
+  </aside>
+  <header>
+    <div class="row">
+      <button class="toggle" id="themeToggle">🌓</button>
+      <span class="chip" id="todayChip">—</span>
+    </div>
+    <div class="row">
+      <button class="ghost" id="newInv">New invoice</button>
+      <button class="ghost" id="markPaid">Mark selected paid</button>
+    </div>
+  </header>
+  <main>
+    <section>
+      <div class="grid">
+        <div class="card">
+          <div class="card-body">
+            <h3>Invoices</h3>
+            <table id="invTbl"><thead><tr><th></th><th>#</th><th>Client</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody></tbody></table>
+            <div class="rowline" style="margin-top:10px">
+              <span>AR (Unpaid total)</span>
+              <strong id="arTotal">$—</strong>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h3>Tax set-aside ledger (GST/HST)</h3>
+            <table id="taxTbl"><thead><tr><th>Date</th><th>Revenue</th><th>Tax (13%)</th></tr></thead><tbody></tbody></table>
+            <div class="rowline" style="margin-top:10px">
+              <span>Total tax reserved</span>
+              <strong id="taxTotal">$—</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Theme / date chip
+    const root=document.documentElement;
+    const savedTheme=localStorage.getItem('arkf_theme')||'light';
+    root.setAttribute('data-theme',savedTheme);
+    document.getElementById('themeToggle').onclick=()=>{
+      const t=root.getAttribute('data-theme')==='dark'?'light':'dark';
+      root.setAttribute('data-theme',t); localStorage.setItem('arkf_theme',t);
+    };
+    document.getElementById('todayChip').textContent =
+      new Date().toLocaleDateString('en-CA',{weekday:'long', year:'numeric', month:'long', day:'numeric'});
+    const fmt=n=>Number(n||0).toLocaleString('en-CA',{style:'currency',currency:'CAD'});
+
+    // Persist invoices in localStorage so the page "really works"
+    const KEY='arkf_business_invoices';
+    const seed=[
+      { id:'INV-1001', client:'Acme Co',  date:'2025-10-01', amount:1200, status:'Unpaid' },
+      { id:'INV-1002', client:'Globex',   date:'2025-10-06', amount: 850, status:'Unpaid' },
+      { id:'INV-1003', client:'Soylent',  date:'2025-10-07', amount: 430, status:'Paid'   },
+      { id:'INV-1004', client:'Initech',  date:'2025-10-09', amount:2600, status:'Unpaid' },
+    ];
+    let invoices = JSON.parse(localStorage.getItem(KEY) || 'null') || seed;
+
+    const tbody=document.querySelector('#invTbl tbody');
+    function draw(){
+      tbody.innerHTML = invoices.map((i,idx)=>`
+        <tr>
+          <td><input type="checkbox" data-i="${idx}"></td>
+          <td>${i.id}</td><td>${i.client}</td><td>${i.date}</td>
+          <td>${fmt(i.amount)}</td><td>${i.status}</td>
+        </tr>`).join('');
+      const ar = invoices.filter(i=>i.status==='Unpaid').reduce((s,i)=>s+i.amount,0);
+      document.getElementById('arTotal').textContent = fmt(ar);
+    }
+    function save(){ localStorage.setItem(KEY, JSON.stringify(invoices)); }
+
+    document.getElementById('newInv').addEventListener('click', ()=>{
+      const client = prompt('Client name'); const amount = Number(prompt('Amount CAD','500')||0);
+      if(!client||!(amount>0)) return;
+      const id = 'INV-'+Math.floor(1000+Math.random()*9000);
+      const d = new Date().toISOString().slice(0,10);
+      invoices.unshift({ id, client, date:d, amount, status:'Unpaid' }); save(); draw(); renderTax();
+    });
+
+    document.getElementById('markPaid').addEventListener('click', ()=>{
+      document.querySelectorAll('#invTbl tbody input[type=checkbox]:checked').forEach(ch=>{
+        const i = invoices[Number(ch.dataset.i)]; if(i) i.status='Paid';
+      });
+      save(); draw(); renderTax();
+    });
+
+    function renderTax(){
+      const tb=document.querySelector('#taxTbl tbody'); tb.innerHTML='';
+      let total=0;
+      invoices.filter(i=>i.status!=='Cancelled').forEach(i=>{
+        const tax = i.amount*0.13; total+=tax;
+        const tr=document.createElement('tr');
+        tr.innerHTML = `<td>${i.date}</td><td>${fmt(i.amount)}</td><td>${fmt(tax)}</td>`;
+        tb.appendChild(tr);
+      });
+      document.getElementById('taxTotal').textContent = fmt(total);
+    }
+
+    draw(); renderTax();
+  </script>
+</body>
+</html>

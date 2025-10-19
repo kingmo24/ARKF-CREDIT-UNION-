@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rates & Fees — ARKF Credit Union</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#0B5FFF;--ink:#0e1b2b;--bg:linear-gradient(145deg,#f9fbff,#e6edff);--glass:rgba(255,255,255,.55);--glass-border:rgba(255,255,255,.25);}
+[data-theme=dark]{--ink:#e7f0ff;--bg:linear-gradient(145deg,#0f172a,#1e293b);--glass:rgba(20,30,50,.45);--glass-border:rgba(255,255,255,.08);}
+body{margin:0;font-family:Inter,system-ui;background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;min-height:100vh;}
+.card{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:1rem;box-shadow:0 6px 18px rgba(0,0,0,.1);padding:2rem;max-width:680px;width:95%;}
+table{width:100%;border-collapse:collapse;margin-top:1rem;}
+th,td{padding:.7rem;border-bottom:1px solid var(--glass-border);}
+th{color:var(--brand);}
+h1{text-align:center;color:var(--brand);}
+p{font-size:.9rem;color:#64748b;}
+.toggle{width:42px;height:26px;border-radius:999px;background:#e7eefb;border:1px solid #cbd5e1;position:absolute;top:1rem;right:1rem;cursor:pointer;}
+.toggle i{width:18px;height:18px;border-radius:50%;background:#0B5FFF;position:absolute;top:3px;left:3px;transition:.25s;}
+[data-theme=dark] .toggle i{left:21px;background:#57a1ff;}
+</style>
+</head>
+<body>
+<div class="toggle" id="darkToggle"><i></i></div>
+<div class="card">
+  <h1>Rates & Fees</h1>
+  <table>
+    <thead><tr><th>Product</th><th>Rate / Fee</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>High-Interest Savings</td><td>2.15 % APY</td><td>No minimum balance</td></tr>
+      <tr><td>5-Year Fixed Mortgage</td><td>5.39 %</td><td>On approved credit</td></tr>
+      <tr><td>Chequing Account</td><td>$0 / month</td><td>Unlimited e-Transfers®</td></tr>
+    </tbody>
+  </table>
+  <p>Rates subject to change without notice. All offers O.A.C.</p>
+  <section lang="fr"><p>Les taux et frais peuvent changer sans préavis.</p></section>
+</div>
+<script>
+const t=document.getElementById('darkToggle');
+t.onclick=()=>{const r=document.documentElement,m=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=m;localStorage.setItem('arkf-theme',m);};
+const s=localStorage.getItem('arkf-theme');if(s)document.documentElement.dataset.theme=s;
+</script>
+</body>
+</html>

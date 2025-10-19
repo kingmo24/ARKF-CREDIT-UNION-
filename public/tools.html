@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ARKF Credit Union | Tools & Calculators</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0B5FFF" />
+  <style>
+    :root{ --nav:#0b1f3a;--ink:#0e1b2b;--muted:#5b6b81;--edge:#e6edf4;--bg:#0f233a;--brand:#0B5FFF; --panel:#fafcff;--card:#ffffff;--ok:#17B26A; --warn:#f59e0b; --bad:#ef4444 }
+    [data-theme="dark"]{ --ink:#e7f0ff;--muted:#a6b8d2;--edge:#21364d;--bg:#0b1d34;--brand:#3a86ff;--panel:#11263f;--card:#0f2239 }
+    *{box-sizing:border-box}
+    html,body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--ink)}
+    a{color:inherit;text-decoration:none}
+    .site-header{background:var(--nav);color:#fff;padding:10px 24px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .site-header .row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand .logo{width:28px;height:28px;border-radius:6px;background:#0B5FFF;display:grid;place-items:center;color:#fff;font-weight:800}
+    .brand .name{font-weight:800;letter-spacing:.06em}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:8px 12px;font-weight:700}
+    .toggle{cursor:pointer;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 10px;background:transparent;color:#fff}
+
+    .wrap{max-width:1180px;margin:0 auto;padding:20px}
+    .grid{display:grid;grid-template-columns:260px 1fr;gap:18px}
+    @media (max-width:1100px){.grid{grid-template-columns:1fr}}
+
+    .side{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:16px}
+    .side .menu{display:grid;gap:10px}
+    .side .menu a{padding:10px 12px;border:1px solid var(--edge);border-radius:10px}
+    .side .menu a.active{background:color-mix(in oklab, var(--brand) 10%, var(--card) 90%);border-color:color-mix(in oklab, var(--brand) 30%, var(--edge) 70%)}
+
+    .main{display:grid;gap:16px}
+    .card{background:var(--panel);border:1px solid var(--edge);border-radius:14px;box-shadow:0 8px 20px rgba(3,27,54,.18)}
+    .card h3{margin:0 0 6px}
+    .pad{padding:16px}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .help{color:var(--muted);font-size:.9rem}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    @media (max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+
+    label{font-weight:600;font-size:.9rem}
+    .input{display:flex;flex-direction:column;gap:6px}
+    .input input,.input select,.input textarea{border:1px solid var(--edge);border-radius:10px;padding:10px;background:var(--card);color:var(--ink)}
+    .btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:999px;padding:10px 14px;font-weight:800;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--edge)}
+    .stat{font-weight:800;font-size:1.2rem}
+    .bad{color:var(--bad)} .ok{color:var(--ok)} .warn{color:var(--warn)}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace}
+    canvas{width:100%;height:180px}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:8px;border-bottom:1px solid var(--edge);text-align:right}
+    th:first-child,td:first-child{text-align:left}
+    .scroll{max-height:300px;overflow:auto;border:1px solid var(--edge);border-radius:10px}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="row">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">A</div>
+        <div class="name">ARKF CREDIT UNION</div>
+      </div>
+      <div class="row">
+        <button id="themeToggle" class="toggle">🌓</button>
+        <a class="ghost" href="dashboard.html">Dashboard</a>
+        <a class="ghost" href="transactions.html">Transactions</a>
+        <a class="ghost" href="move-money.html">Move Money</a>
+        <button id="logoutBtn" class="ghost">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="grid">
+      <aside class="side">
+        <nav class="menu" id="sideNav" aria-label="Primary">
+          <a href="transactions.html" data-key="spending">💳 Spending</a>
+          <a href="dashboard.html" data-key="overview">📊 Overview</a>
+          <a href="cards.html" data-key="cards">💼 Cards</a>
+          <a href="investing.html" data-key="investing">📈 Investing</a>
+          <a href="move-money.html" data-key="move">💸 Move Money</a>
+          <a href="settings.html" data-key="settings">⚙ Settings</a>
+          <a href="tools.html" data-key="tools" class="active">🧮 Tools</a>
+        </nav>
+      </aside>
+
+      <section class="main">
+        <!-- Loan / Mortgage Payment Calculator -->
+        <article class="card pad" id="loanCalc">
+          <h3>Loan & Mortgage Payment Calculator</h3>
+          <p class="help">Compute periodic payment, total interest, and payoff schedule. Supports any payment frequency.</p>
+          <div class="grid3">
+            <div class="input"><label>Loan amount (Principal)</label><input id="loan_principal" type="number" step="0.01" value="445000"></div>
+            <div class="input"><label>Annual interest rate (%)</label><input id="loan_rate" type="number" step="0.01" value="15"></div>
+            <div class="input"><label>Term (years)</label><input id="loan_years" type="number" step="1" value="10"></div>
+            <div class="input"><label>Payments per year</label>
+              <select id="loan_ppy">
+                <option value="12">Monthly (12)</option>
+                <option value="26">Bi-weekly (26)</option>
+                <option value="24">Semi-monthly (24)</option>
+                <option value="52">Weekly (52)</option>
+              </select>
+            </div>
+            <div class="input"><label>Amortization years (optional)</label><input id="loan_amort_years" type="number" step="1" placeholder="= Term if blank"></div>
+            <div class="input"><label>Extra payment per period (optional)</label><input id="loan_extra" type="number" step="0.01" value="0"></div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn" onclick="calcLoan()">Calculate</button>
+            <button class="btn ghost" onclick="downloadAmortCSV()">Download CSV</button>
+          </div>
+          <div class="row" style="margin-top:12px;gap:20px">
+            <div>Payment: <span class="stat mono" id="loan_payment">—</span></div>
+            <div>Total interest: <span class="stat mono warn" id="loan_interest">—</span></div>
+            <div>Payoff in: <span class="stat mono" id="loan_periods">—</span> periods</div>
+            <div>Saved vs. no-extra: <span class="stat mono ok" id="loan_saved">—</span></div>
+          </div>
+          <div class="scroll" style="margin-top:12px">
+            <table>
+              <thead><tr><th>Period</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Balance</th></tr></thead>
+              <tbody id="amort_tbody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Savings Growth Calculator -->
+        <article class="card pad" id="savingsCalc">
+          <h3>Savings Growth (Compound Interest)</h3>
+          <p class="help">Project future value with monthly contributions and compounding.</p>
+          <div class="grid3">
+            <div class="input"><label>Starting amount</label><input id="sav_start" type="number" step="0.01" value="5000"></div>
+            <div class="input"><label>Monthly contribution</label><input id="sav_monthly" type="number" step="0.01" value="300"></div>
+            <div class="input"><label>Annual return (%)</label><input id="sav_rate" type="number" step="0.01" value="6"></div>
+            <div class="input"><label>Years</label><input id="sav_years" type="number" step="1" value="10"></div>
+            <div class="input"><label>Inflation (%)</label><input id="sav_infl" type="number" step="0.01" value="2"></div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn" onclick="calcSavings()">Calculate</button>
+            <button class="btn ghost" onclick="downloadSavingsCSV()">Download CSV</button>
+          </div>
+          <div class="row" style="margin-top:12px;gap:20px">
+            <div>Future value: <span class="stat mono ok" id="sav_fv">—</span></div>
+            <div>Contributed: <span class="stat mono" id="sav_contrib">—</span></div>
+            <div>Real (inflation-adjusted): <span class="stat mono" id="sav_real">—</span></div>
+          </div>
+          <canvas id="sav_chart" width="800" height="180" aria-label="Savings growth chart"></canvas>
+        </article>
+
+        <!-- Investment CAGR -->
+        <article class="card pad" id="cagrCalc">
+          <h3>Investment CAGR</h3>
+          <p class="help">Compute Compound Annual Growth Rate for an investment.</p>
+          <div class="grid2">
+            <div class="input"><label>Beginning value</label><input id="cagr_begin" type="number" step="0.01" value="10000"></div>
+            <div class="input"><label>Ending value</label><input id="cagr_end" type="number" step="0.01" value="18000"></div>
+            <div class="input"><label>Years</label><input id="cagr_years" type="number" step="0.01" value="3"></div>
+            <div class="input"><label>Contributions/Withdrawals (net, total)</label><input id="cagr_net" type="number" step="0.01" value="0"></div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn" onclick="calcCAGR()">Calculate</button>
+          </div>
+          <div class="row" style="margin-top:12px;gap:20px">
+            <div>CAGR: <span class="stat mono" id="cagr">—</span></div>
+          </div>
+        </article>
+
+        <!-- Quick Utilities -->
+        <article class="card pad" id="quickUtils">
+          <h3>Quick Utilities</h3>
+          <div class="grid3">
+            <div class="input"><label>Tip Calculator — Bill</label><input id="tip_bill" type="number" step="0.01" value="120"></div>
+            <div class="input"><label>Tip %</label><input id="tip_pct" type="number" step="0.1" value="15"></div>
+            <div class="input"><label>People</label><input id="tip_people" type="number" step="1" value="2"></div>
+          </div>
+          <div class="row" style="margin-top:10px"><button class="btn" onclick="calcTip()">Calculate Tip</button></div>
+          <div class="row" style="margin-top:8px;gap:20px">
+            <div>Tip: <span class="stat mono" id="tip_amt">—</span></div>
+            <div>Total: <span class="stat mono" id="tip_total">—</span></div>
+            <div>Per person: <span class="stat mono" id="tip_split">—</span></div>
+          </div>
+        </article>
+
+        <!-- Mortgage Affordability (Canada GDS/TDS) with Stress Test Toggle -->
+        <article class="card pad" id="affordCalc">
+          <h3>Mortgage Affordability (Canada — GDS/TDS + Stress‑Test)</h3>
+          <p class="help">Simplified guideline: GDS 39%, TDS 44%. Stress‑test uses the greater of contract rate or contract+2%. (Benchmark may vary; this tool uses a toggle for contract+2%.)</p>
+          <div class="grid3">
+            <div class="input"><label>Gross annual income ($)</label><input id="af_income" type="number" step="0.01" value="90000"></div>
+            <div class="input"><label>Contract rate (APR %)</label><input id="af_rate" type="number" step="0.01" value="5.19"></div>
+            <div class="input"><label>Apply stress‑test?</label>
+              <select id="af_stress"><option value="on" selected>On (contract + 2%)</option><option value="off">Off (use contract)</option></select>
+            </div>
+            <div class="input"><label>Amortization (years)</label><input id="af_amort" type="number" step="1" value="25"></div>
+            <div class="input"><label>Property tax ($/yr)</label><input id="af_tax" type="number" step="0.01" value="3600"></div>
+            <div class="input"><label>Heat ($/mo)</label><input id="af_heat" type="number" step="0.01" value="120"></div>
+            <div class="input"><label>Condo fees ($/mo, 50% counted)</label><input id="af_condo" type="number" step="0.01" value="0"></div>
+            <div class="input"><label>Other debt payments ($/mo)</label><input id="af_debts" type="number" step="0.01" value="0"></div>
+            <div class="input"><label>Down payment ($)</label><input id="af_down" type="number" step="0.01" value="120000"></div>
+            <div class="input"><label>Payments per year</label>
+              <select id="af_ppy"><option value="12" selected>Monthly (12)</option><option value="26">Bi-weekly (26)</option><option value="52">Weekly (52)</option></select>
+            </div>
+          </div>
+          <div class="row" style="margin-top:10px"><button class="btn" onclick="calcAfford()">Estimate</button></div>
+          <div class="row" style="margin-top:12px;gap:20px">
+            <div>Qualifying rate: <span class="stat mono" id="af_qr">—</span></div>
+            <div>Max Payment: <span class="stat mono" id="af_pay">—</span></div>
+            <div>Max Mortgage: <span class="stat mono" id="af_mort">—</span></div>
+            <div>Est. Max Purchase Price: <span class="stat mono ok" id="af_price">—</span></div>
+          </div>
+        </article>
+
+        <!-- TFSA vs RRSP with RRSP Refund Reinvestment Option -->
+        <article class="card pad" id="tfsaRrsp">
+          <h3>TFSA vs. RRSP — After‑Tax Future Value (with RRSP Refund Reinvestment)</h3>
+          <div class="grid3">
+            <div class="input"><label>Pre‑tax contribution today ($)</label><input id="tr_amt" type="number" step="0.01" value="10000"></div>
+            <div class="input"><label>Marginal tax rate today (%)</label><input id="tr_now" type="number" step="0.1" value="35"></div>
+            <div class="input"><label>Tax rate in retirement (%)</label><input id="tr_ret" type="number" step="0.1" value="25"></div>
+            <div class="input"><label>Annual return (%)</label><input id="tr_rate" type="number" step="0.01" value="6"></div>
+            <div class="input"><label>Years invested</label><input id="tr_years" type="number" step="1" value="20"></div>
+            <div class="input"><label>Reinvest RRSP refund?</label>
+              <select id="tr_reinv"><option value="none">No</option><option value="rrsp" selected>Yes — into RRSP</option><option value="tfsa">Yes — into TFSA</option></select>
+            </div>
+          </div>
+          <div class="row" style="margin-top:10px"><button class="btn" onclick="calcTR()">Compare</button></div>
+          <div class="row" style="margin-top:12px;gap:20px">
+            <div>TFSA FV: <span class="stat mono ok" id="tr_tfsa">—</span></div>
+            <div>RRSP FV (after tax): <span class="stat mono" id="tr_rrsp">—</span></div>
+            <div>Winner: <span class="stat mono" id="tr_win">—</span></div>
+          </div>
+        </article>
+
+        <!-- Debt Avalanche with Snowball Roll-up -->
+        <article class="card pad" id="debtAvalanche">
+          <h3>Debt Avalanche (with Snowball Roll‑Up of Freed Minimums)</h3>
+          <p class="help">Enter one debt per line: <strong>Name|Balance|APR%|Min Payment</strong>. Extra payment is applied to the highest APR first. When a debt is paid, its minimum rolls into your extra payment.</p>
+          <div class="input"><textarea id="da_input" rows="6" placeholder="Visa|4500|19.99|90\nLOC|12000|9.5|200\nCar|8000|6.9|250"></textarea></div>
+          <div class="grid3">
+            <div class="input"><label>Extra monthly payment ($)</label><input id="da_extra" type="number" step="0.01" value="300"></div>
+            <div class="input"><label>Day of month (for interest calc)</label><input id="da_dom" type="number" step="1" value="1"></div>
+            <div class="input"><label>Max months (cap)</label><input id="da_cap" type="number" step="1" value="600"></div>
+          </div>
+          <div class="row" style="margin-top:10px"><button class="btn" onclick="runAvalanche()">Run Plan</button><button class="btn ghost" onclick="downloadAvalancheCSV()">Download CSV</button></div>
+          <div class="row" style="margin-top:12px;gap:20px">
+            <div>Months to debt‑free: <span class="stat mono ok" id="da_months">—</span></div>
+            <div>Total interest: <span class="stat mono warn" id="da_interest">—</span></div>
+          </div>
+          <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Month</th><th>Debt</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Remaining</th></tr></thead><tbody id="da_tbody"></tbody></table></div>
+        </article>
+
+        <!-- College Savings / RESP Planner -->
+        <article class="card pad" id="respPlanner">
+          <h3>College Savings / RESP Planner (CESG simplified)</h3>
+          <p class="help">Assumes basic CESG: 20% on first $2,500 contributed per year (max $500/yr, lifetime $7,200). This is a simplification.</p>
+          <div class="grid3">
+            <div class="input"><label>Child age now</label><input id="rp_age" type="number" step="1" value="4"></div>
+            <div class="input"><label>Target age to start school</label><input id="rp_start_age" type="number" step="1" value="18"></div>
+            <div class="input"><label>Monthly contribution</label><input id="rp_monthly" type="number" step="0.01" value="200"></div>
+            <div class="input"><label>Annual return (%)</label><input id="rp_rate" type="number" step="0.01" value="5"></div>
+            <div class="input"><label>Existing RESP balance</label><input id="rp_start" type="number" step="0.01" value="0"></div>
+          </div>
+          <div class="row" style="margin-top:10px"><button class="btn" onclick="calcRESP()">Project</button></div>
+          <div class="row" style="margin-top:12px;gap:20px">
+            <div>At start of school: <span class="stat mono ok" id="rp_fv">—</span></div>
+            <div>Total contributions: <span class="stat mono" id="rp_contrib">—</span></div>
+            <div>CESG total: <span class="stat mono warn" id="rp_cesg">—</span></div>
+          </div>
+        </article>
+
+        <!-- Retirement Drawdown (SWR & Longevity) -->
+        <article class="card pad" id="drawdown">
+          <h3>Retirement Drawdown — Safe Withdrawal & Longevity</h3>
+          <div class="grid3">
+            <div class="input"><label>Portfolio today</label><input id="rd_port" type="number" step="0.01" value="750000"></div>
+            <div class="input"><label>Expected nominal return (%)</label><input id="rd_ret" type="number" step="0.01" value="6"></div>
+            <div class="input"><label>Inflation (%)</label><input id="rd_infl" type="number" step="0.01" value="2"></div>
+            <div class="input"><label>Initial withdrawal rate (% of portfolio)</label><input id="rd_swr" type="number" step="0.01" value="4"></div>
+            <div class="input"><label>Horizon (years)</label><input id="rd_years" type="number" step="1" value="30"></div>
+            <div class="input"><label>Other income ($/yr, after tax)</label><input id="rd_other" type="number" step="0.01" value="0"></div>
+          </div>
+          <div class="row" style="margin-top:10px"><button class="btn" onclick="calcDrawdown()">Simulate</button></div>
+          <div class="row" style="margin-top:12px;gap:20px">
+            <div>Initial withdrawal: <span class="stat mono" id="rd_init">—</span></div>
+            <div>Ending balance (nominal): <span class="stat mono" id="rd_end">—</span></div>
+            <div>Depleted year (if any): <span class="stat mono bad" id="rd_zero">—</span></div>
+          </div>
+          <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Year</th><th>Start</th><th>Withdrawal</th><th>Other Income</th><th>End</th></tr></thead><tbody id="rd_tbody"></tbody></table></div>
+        </article>
+
+        <!-- Tax‑Equivalent Yield (TEY) -->
+        <article class="card pad" id="tey">
+          <h3>Tax‑Equivalent Yield — GIC/Interest vs Eligible Dividends</h3>
+          <p class="help">Enter your marginal tax rates. This compares <em>after‑tax</em> yields and computes the pre‑tax interest rate required to equal a dividend yield.</p>
+          <div class="grid3">
+            <div class="input"><label>Interest/GIC yield (%)</label><input id="ty_int" type="number" step="0.01" value="5"></div>
+            <div class="input"><label>Eligible dividend yield (%)</label><input id="ty_div" type="number" step="0.01" value="4"></div>
+            <div class="input"><label>Marginal tax on interest (%)</label><input id="ty_ti" type="number" step="0.1" value="35"></div>
+            <div class="input"><label>Effective tax on eligible dividends (%)</label><input id="ty_td" type="number" step="0.1" value="20"></div>
+          </div>
+          <div class="row" style="margin-top:10px"><button class="btn" onclick="calcTEY()">Compare</button></div>
+          <div class="row" style="margin-top:12px;gap:20px">
+            <div>Interest after‑tax: <span class="stat mono" id="ty_int_at">—</span></div>
+            <div>Dividend after‑tax: <span class="stat mono" id="ty_div_at">—</span></div>
+            <div>Tax‑equiv. interest rate: <span class="stat mono ok" id="ty_equiv">—</span></div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id)=>document.getElementById(id);
+    const fmt = (n)=> Number(n||0).toLocaleString('en-CA',{style:'currency',currency:'CAD'});
+    const pct = (n)=> (Number(n||0).toFixed(2)+'%');
+
+    // Theme toggle
+    (function(){
+      const root=document.documentElement;
+      const saved=localStorage.getItem('arkf_theme')||'light';
+      root.setAttribute('data-theme', saved);
+      document.getElementById('themeToggle').addEventListener('click',()=>{
+        const t = root.getAttribute('data-theme')==='dark'?'light':'dark';
+        root.setAttribute('data-theme',t); localStorage.setItem('arkf_theme',t);
+      });
+    })();
+
+    // Auth / signout
+    document.getElementById('logoutBtn').addEventListener('click', ()=>{
+      localStorage.removeItem('arkf_token'); localStorage.removeItem('arkf_profile'); location.href='/';
+    });
+
+    // Auto highlight nav
+    (function(){
+      const path = (location.pathname.split('/').pop()||'').toLowerCase();
+      document.querySelectorAll('#sideNav a').forEach(a=>{
+        const href=(a.getAttribute('href')||'').toLowerCase();
+        if(href===path) a.classList.add('active');
+      });
+    })();
+
+    // ===== Core helpers =====
+    function pmt(ratePerPeriod, nper, pv){ if(ratePerPeriod===0) return -(pv/nper); const r = ratePerPeriod; return -(pv * r * Math.pow(1+r,nper) / (Math.pow(1+r,nper)-1)); }
+    function invpmt(ratePerPeriod, nper, pmtVal){ if(ratePerPeriod===0) return -(pmtVal*nper); const r=ratePerPeriod; return -pmtVal * (1 - Math.pow(1+r,-nper)) / r; }
+
+    // ===== Loan / Mortgage =====
+    function buildAmort(principal, apr, years, ppy, extra){
+      const r = apr/100/ppy; const n = Math.round(years*ppy);
+      const basePay = pmt(r, n, principal);
+      let bal = principal; let schedule=[]; let k=0; let totalInt=0;
+      while(bal>0 && k< n+600){
+        const interest = bal*r; let pay = -basePay + Number(extra||0);
+        if(pay>bal+interest) pay = bal+interest; const princ = pay - interest; bal = Math.max(0, bal - princ); totalInt += interest;
+        schedule.push({p:k+1, pay, interest, princ, bal}); k++; if(bal<=0) break;
+      }
+      return {payment: -basePay, totalInterest: totalInt, periods: schedule.length, schedule};
+    }
+    function calcLoan(){
+      const P = Number($("loan_principal").value||0);
+      const rate = Number($("loan_rate").value||0);
+      const years = Number($("loan_years").value||0);
+      const ppy = Number($("loan_ppy").value||12);
+      const extra = Number($("loan_extra").value||0);
+      const amortYears = Number($("loan_amort_years").value||years);
+      const baseline = buildAmort(P, rate, amortYears, ppy, 0);
+      const withExtra = buildAmort(P, rate, amortYears, ppy, extra);
+      $("loan_payment").textContent = fmt(withExtra.payment);
+      $("loan_interest").textContent = fmt(withExtra.totalInterest);
+      $("loan_periods").textContent = withExtra.periods;
+      $("loan_saved").textContent = fmt(Math.max(0, baseline.totalInterest - withExtra.totalInterest));
+      const tb = $("amort_tbody"); tb.innerHTML = withExtra.schedule.slice(0,1000).map(r=>`<tr><td>${r.p}</td><td>${fmt(r.pay)}</td><td>${fmt(r.interest)}</td><td>${fmt(r.princ)}</td><td>${fmt(r.bal)}</td></tr>`).join("");
+      window.__amort = withExtra.schedule;
+    }
+    function downloadAmortCSV(){ const rows = window.__amort||[]; const header = 'Period,Payment,Interest,Principal,Balance\n'; const body = rows.map(r=>[r.p,r.pay,r.interest,r.princ,r.bal].join(',')).join('\n'); const blob = new Blob([header+body],{type:'text/csv'}); const url = URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='amortization.csv'; a.click(); URL.revokeObjectURL(url); }
+
+    // ===== Savings =====
+    function drawLine(canvas, data){ const ctx = canvas.getContext('2d'); const w = canvas.width, h = canvas.height, pad=16; const max = Math.max(1, ...data); ctx.clearRect(0,0,w,h); ctx.beginPath(); data.forEach((v,i)=>{ const x = pad + (i*(w-2*pad)/(data.length-1||1)); const y = h-pad - (v/max)*(h-2*pad); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }); ctx.lineWidth = 2; ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--brand').trim() || '#0B5FFF'; ctx.stroke(); ctx.lineTo(w-pad,h-pad);ctx.lineTo(pad,h-pad);ctx.closePath();ctx.globalAlpha=.1;ctx.fillStyle=ctx.strokeStyle;ctx.fill();ctx.globalAlpha=1; }
+    function calcSavings(){ const start = Number($("sav_start").value||0); const monthly = Number($("sav_monthly").value||0); const rate = Number($("sav_rate").value||0)/100/12; const years = Number($("sav_years").value||0); const infl = Number($("sav_infl").value||0)/100; const n = years*12; let bal = start; let points=[]; let contrib = start; for(let i=0;i<n;i++){ bal = bal*(1+rate) + monthly; contrib += monthly; points.push(bal); } const fv = bal; const real = fv / Math.pow(1+infl, years); $("sav_fv").textContent = fmt(fv); $("sav_contrib").textContent = fmt(contrib); $("sav_real").textContent = fmt(real); drawLine($("sav_chart"), points); window.__sav = points; }
+
+    // ===== CAGR =====
+    function calcCAGR(){ const B = Number($("cagr_begin").value||0); const E = Number($("cagr_end").value||0); const Y = Number($("cagr_years").value||0); const net = Number($("cagr_net").value||0); const adjBegin = Math.max(1e-9, B + net); const cagr = Math.pow(E/adjBegin, 1/Math.max(1e-9,Y)) - 1; $("cagr").textContent = pct(cagr*100); }
+
+    // ===== Tip =====
+    function calcTip(){ const bill = Number($("tip_bill").value||0); const t = Number($("tip_pct").value||0)/100; const ppl = Math.max(1, Number($("tip_people").value||1)); const tip = bill*t; const total = bill+tip; const split = total/ppl; $("tip_amt").textContent = fmt(tip); $("tip_total").textContent = fmt(total); $("tip_split").textContent = fmt(split); }
+
+    // ===== Affordability (Canada GDS/TDS + Stress‑test) =====
+    function calcAfford(){
+      const income = Number($("af_income").value||0); // annual
+      const contract = Number($("af_rate").value||0)/100; const stressOn = $("af_stress").value==='on';
+      const rate = stressOn ? (contract + 0.02) : contract; // contract + 2%
+      const ppy = Number($("af_ppy").value||12); const amortY = Number($("af_amort").value||25);
+      const nper = amortY*ppy; const r = rate/ppy;
+      const taxY = Number($("af_tax").value||0); const heat = Number($("af_heat").value||0);
+      const condo = Number($("af_condo").value||0)*0.5; const debts = Number($("af_debts").value||0);
+      const down = Number($("af_down").value||0);
+      const grossMo = income/12; const fixed = (taxY/12) + heat + condo;
+      const gdsCap = 0.39*grossMo - fixed; const tdsCap = 0.44*grossMo - (fixed + debts);
+      const pay = Math.max(0, Math.min(gdsCap, tdsCap));
+      const mort = Math.max(0, invpmt(r, nper, pay)); const price = mort + down;
+      $("af_qr").textContent = (rate*100).toFixed(2) + '%';
+      $("af_pay").textContent = fmt(pay); $("af_mort").textContent = fmt(mort); $("af_price").textContent = fmt(price);
+    }
+
+    // ===== TFSA vs RRSP with RRSP refund reinvestment =====
+    function calcTR(){
+      const C = Number($("tr_amt").value||0);
+      const tNow = Number($("tr_now").value||0)/100; const tRet = Number($("tr_ret").value||0)/100;
+      const r = Number($("tr_rate").value||0)/100; const y = Number($("tr_years").value||0);
+      const reinv = $("tr_reinv").value; const growth = Math.pow(1+r, y);
+      // TFSA uses after-tax dollars
+      let tfsa = (C*(1 - tNow)) * growth;
+      // RRSP grows pre-tax, taxed on withdrawal
+      let rrspGross = C * growth; // base
+      if(reinv==='rrsp') rrspGross += (C*tNow) * growth; // reinvest refund into RRSP
+      if(reinv==='tfsa') tfsa += (C*tNow) * growth; // refund to TFSA
+      const rrspAfter = rrspGross * (1 - tRet);
+      $("tr_tfsa").textContent = fmt(tfsa); $("tr_rrsp").textContent = fmt(rrspAfter);
+      $("tr_win").textContent = rrspAfter>tfsa ? 'RRSP' : (tfsa>rrspAfter ? 'TFSA' : 'Tie');
+    }
+
+    // ===== Debt Avalanche with snowball roll‑up =====
+    function parseDebts(text){
+      return text.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{
+        const [name, bal, apr, min] = l.split('|').map(s=>s.trim());
+        return {name, bal: Number(bal||0), apr: Number(apr||0)/100, min: Number(min||0)};
+      }).filter(d=>d.bal>0);
+    }
+    function runAvalanche(){
+      let debts = parseDebts($("da_input").value);
+      const extra0 = Number($("da_extra").value||0); const cap = Number($("da_cap").value||600);
+      let month=0, totalInt=0, tbody=''; let extra=extra0;
+      // pay until all zero
+      while(debts.some(d=>d.bal>0) && month<cap){
+        month++;
+        // order by APR desc, then balance
+        debts.sort((a,b)=> b.apr - a.apr || b.bal - a.bal);
+        // compute monthly interest
+        debts.forEach(d=> d.int = d.bal * (d.apr/12));
+        // base mins
+        let payments = debts.map(d=>({name:d.name, pay: Math.min(d.bal + d.int, d.min)}));
+        let pool = extra; // extra applied to highest APR first
+        for(let i=0;i<debts.length && pool>0;i++){
+          const d=debts[i]; const idx=i; const base = payments[idx].pay;
+          const need = Math.max(0, (d.bal + d.int) - base);
+          const add = Math.min(pool, need); payments[idx].pay += add; pool-=add;
+        }
+        // apply payments, track payoffs
+        for(let i=0;i<debts.length;i++){
+          const d=debts[i]; const pay=payments[i].pay; const interest=d.int; const princ=Math.max(0, pay - interest);
+          d.bal = Math.max(0, d.bal - princ); totalInt += interest;
+          tbody += `<tr><td>${month}</td><td>${d.name}</td><td>${fmt(pay)}</td><td>${fmt(interest)}</td><td>${fmt(princ)}</td><td>${fmt(d.bal)}</td></tr>`;
+        }
+        // roll-up: if any debt hit 0 this month, add its min to extra next month and remove it
+        let freed=0; debts = debts.filter(d=>{ if(d.bal<=0){ freed += d.min; return false;} return true; }); extra += freed;
+      }
+      $("da_months").textContent = month; $("da_interest").textContent = fmt(totalInt); $("da_tbody").innerHTML = tbody;
+      window.__da_csv = tbody;
+    }
+    function downloadAvalancheCSV(){
+      const table = document.getElementById('da_tbody');
+      const rows = Array.from(table.querySelectorAll('tr')).map(tr=>Array.from(tr.children).map(td=>td.textContent.replace(/,/g,'')).join(','));
+      const header='Month,Debt,Payment,Interest,Principal,Remaining\n';
+      const blob = new Blob([header+rows.join('\n')],{type:'text/csv'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='debt_avalanche.csv'; a.click(); URL.revokeObjectURL(url);
+    }
+
+    // ===== RESP planner =====
+    function calcRESP(){
+      const age=Number($("rp_age").value||0); const startAge=Number($("rp_start_age").value||18);
+      const months = Math.max(0,(startAge-age)*12);
+      const monthly=Number($("rp_monthly").value||0); const r=Number($("rp_rate").value||0)/100/12; let bal=Number($("rp_start").value||0);
+      let contrib=0, cesg=0; let yearContrib=0; let year=0;
+      for(let m=1;m<=months;m++){
+        // contribution
+        bal = bal*(1+r) + monthly; contrib += monthly; yearContrib += monthly;
+        // CESG up to $500/yr, 20% of first $2,500 contributed
+        const monthCESG = Math.min(0.2*monthly, Math.max(0, 500 - 0.2*Math.min(yearContrib, 2500)));
+        bal += monthCESG; cesg += monthCESG;
+        if(m%12===0){ year++; yearContrib=0; if(cesg>7200) { const over=cesg-7200; bal-=over; cesg=7200; break; }
+        }
+      }
+      $("rp_fv").textContent = fmt(bal); $("rp_contrib").textContent = fmt(contrib); $("rp_cesg").textContent = fmt(Math.min(cesg,7200));
+    }
+
+    // ===== Retirement drawdown =====
+    function calcDrawdown(){
+      let port=Number($("rd_port").value||0); const ret=Number($("rd_ret").value||0)/100; const infl=Number($("rd_infl").value||0)/100;
+      const swr=Number($("rd_swr").value||0)/100; const yrs=Number($("rd_years").value||0); const other=Number($("rd_other").value||0);
+      let w0 = port * swr; $("rd_init").textContent = fmt(w0);
+      let tbody=''; let depleted='—';
+      for(let y=1;y<=yrs;y++){
+        const w = w0 * Math.pow(1+infl, y-1); // inflation-adjusted withdrawals
+        const start=port; port = (port - w + other) * (1+ret); if(port<0 && depleted==='—') depleted = y;
+        tbody += `<tr><td>${y}</td><td>${fmt(start)}</td><td>${fmt(w)}</td><td>${fmt(other)}</td><td>${fmt(Math.max(0,port))}</td></tr>`;
+        if(port<=0) { port=0; // continue table with zeros if needed
+        }
+      }
+      $("rd_end").textContent = fmt(port); $("rd_zero").textContent = depleted;
+      $("rd_tbody").innerHTML = tbody;
+    }
+
+    // ===== TEY =====
+    function calcTEY(){
+      const yi = Number($("ty_int").value||0)/100; const yd = Number($("ty_div").value||0)/100;
+      const ti = Number($("ty_ti").value||0)/100; const td = Number($("ty_td").value||0)/100;
+      const intAT = yi * (1 - ti); const divAT = yd * (1 - td);
+      const equiv = divAT>0 ? (divAT / (1 - ti)) : 0; // what interest rate gives same after-tax
+      $("ty_int_at").textContent = pct(intAT*100); $("ty_div_at").textContent = pct(divAT*100); $("ty_equiv").textContent = pct(equiv*100);
+    }
+
+    // Defaults run
+    calcLoan(); calcSavings(); calcCAGR(); calcTip(); calcAfford(); calcTR(); calcRESP(); calcDrawdown(); calcTEY();
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Public entry points -->
+  <url><loc>/index.html</loc></url>
+  <url><loc>/login.html</loc></url>
+  <url><loc>/member.html</loc></url>
+
+  <!-- App pages -->
+  <url><loc>/dashboard.html</loc></url>
+  <url><loc>/transactions.html</loc></url>
+  <url><loc>/analytics.html</loc></url>
+  <url><loc>/statements.html</loc></url>
+  <url><loc>/business.html</loc></url>
+  <url><loc>/insurance.html</loc></url>
+  <url><loc>/credit-score.html</loc></url>
+  <url><loc>/cards.html</loc></url>
+  <url><loc>/investing.html</loc></url>
+  <url><loc>/move-money.html</loc></url>
+  <url><loc>/budgets.html</loc></url>
+  <url><loc>/tools.html</loc></url>
+  <url><loc>/settings.html</loc></url>
+
+  <!-- New pages -->
+  <url><loc>/profile.html</loc></url>
+  <url><loc>/security.html</loc></url>
+  <url><loc>/notifications.html</loc></url>
+  <url><loc>/beneficiaries.html</loc></url>
+  <url><loc>/scheduled.html</loc></url>
+  <url><loc>/messages.html</loc></url>
+  <url><loc>/disputes.html</loc></url>
+  <url><loc>/documents.html</loc></url>
+  <url><loc>/rates-fees.html</loc></url>
+  <url><loc>/branches.html</loc></url>
+  <url><loc>/apply-account.html</loc></url>
+  <url><loc>/apply-loan.html</loc></url>
+  <url><loc>/mortgage-preapproval.html</loc></url>
+  <url><loc>/referrals.html</loc></url>
+  <url><loc>/tax-forms.html</loc></url>
+  <url><loc>/export.html</loc></url>
+
+  <!-- Public policy pages -->
+  <url><loc>/about.html</loc></url>
+  <url><loc>/faq.html</loc></url>
+  <url><loc>/accessibility.html</loc></url>
+  <url><loc>/privacy.html</loc></url>
+  <url><loc>/terms.html</loc></url>
+</urlset>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beneficiaries — ARKF Credit Union</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#0B5FFF;--ink:#0e1b2b;--bg:linear-gradient(145deg,#f9fbff,#e6edff);--glass:rgba(255,255,255,.55);--glass-border:rgba(255,255,255,.25);}
+[data-theme=dark]{--ink:#e7f0ff;--bg:linear-gradient(145deg,#0f172a,#1e293b);--glass:rgba(20,30,50,.45);--glass-border:rgba(255,255,255,.08);}
+body{margin:0;font-family:Inter,system-ui;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;}
+.card{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:1rem;box-shadow:0 6px 18px rgba(0,0,0,.1);padding:2rem;max-width:600px;width:95%;}
+h1{text-align:center;color:var(--brand);}
+label{display:block;margin-top:.8rem;font-weight:600;}
+input{width:100%;padding:.6rem;border-radius:.6rem;border:1px solid var(--glass-border);}
+button{width:100%;margin-top:1rem;padding:.7rem;border:none;border-radius:.7rem;background:var(--brand);color:#fff;font-weight:700;}
+.toggle{width:42px;height:26px;border-radius:999px;background:#e7eefb;border:1px solid #cbd5e1;position:absolute;top:1rem;right:1rem;cursor:pointer;}
+.toggle i{width:18px;height:18px;border-radius:50%;background:#0B5FFF;position:absolute;top:3px;left:3px;transition:.25s;}
+[data-theme=dark] .toggle i{left:21px;background:#57a1ff;}
+ul{margin-top:1rem;padding-left:1.2rem;}
+</style>
+</head>
+<body>
+<div class="toggle" id="darkToggle"><i></i></div>
+<div class="card">
+  <h1>Manage Beneficiaries</h1>
+  <form id="benForm">
+    <label>Name</label><input required>
+    <label>Relationship</label><input>
+    <label>Allocation %</label><input type="number" min="0" max="100" value="100">
+    <button type="submit">Add Beneficiary</button>
+  </form>
+  <ul id="list"><li>Jane Doe — 100 %</li></ul>
+</div>
+<script>
+benForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=e.target[0].value||'New Beneficiary';
+  const p=e.target[2].value||'0';
+  const li=document.createElement('li');
+  li.textContent=`${n} — ${p}%`;
+  list.appendChild(li);
+  e.target.reset();
+});
+const t=document.getElementById('darkToggle');
+t.onclick=()=>{const r=document.documentElement,m=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=m;localStorage.setItem('arkf-theme',m);};
+const s=localStorage.getItem('arkf-theme');if(s)document.documentElement.dataset.theme=s;
+</script>
+</body>
+</html>

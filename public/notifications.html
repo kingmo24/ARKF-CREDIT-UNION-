@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notifications — ARKF Credit Union</title>
+<meta name="theme-color" content="#0B5FFF">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#0B5FFF;--ink:#0e1b2b;--bg:linear-gradient(145deg,#f9fbff,#e6edff);--glass:rgba(255,255,255,.55);--glass-border:rgba(255,255,255,.25);}
+[data-theme="dark"]{--ink:#e7f0ff;--bg:linear-gradient(145deg,#0f172a,#1e293b);--glass:rgba(20,30,50,.45);--glass-border:rgba(255,255,255,.08);}
+body{margin:0;font-family:Inter,system-ui;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;}
+.card{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:1rem;box-shadow:0 6px 18px rgba(0,0,0,.1);padding:2rem;max-width:480px;width:92%;}
+h1{text-align:center;color:var(--brand);}
+ul{list-style:none;padding:0;}
+li{padding:.6rem 0;border-bottom:1px solid var(--glass-border);}
+li span{margin-right:.5rem;}
+.toggle{width:42px;height:26px;border-radius:999px;background:#e7eefb;border:1px solid #cbd5e1;position:absolute;top:1rem;right:1rem;cursor:pointer;}
+.toggle i{width:18px;height:18px;border-radius:50%;background:#0B5FFF;position:absolute;top:3px;left:3px;transition:.25s;}
+[data-theme="dark"] .toggle i{left:21px;background:#57a1ff;}
+</style>
+</head>
+<body>
+<div class="toggle" id="darkToggle"><i></i></div>
+<div class="card">
+  <h1>Notifications</h1>
+  <ul id="list">
+    <li><span>💰</span>Deposit $500 received — Oct 10</li>
+    <li><span>🧾</span>New statement available — Oct 8</li>
+    <li><span>🔒</span>Password updated — Oct 6</li>
+  </ul>
+  <button style="width:100%;margin-top:1rem;padding:.7rem;border:none;border-radius:.7rem;background:var(--brand);color:#fff;font-weight:700;cursor:pointer;" onclick="clearAll()">Clear All</button>
+</div>
+<script>
+function clearAll(){document.getElementById('list').innerHTML='<li>✅ All caught up — no new notifications.</li>';}
+const t=document.getElementById('darkToggle');
+t.addEventListener('click',()=>{const r=document.documentElement,m=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',m);localStorage.setItem('arkf-theme',m);});
+const s=localStorage.getItem('arkf-theme');if(s)document.documentElement.setAttribute('data-theme',s);
+</script>
+</body>
+</html>

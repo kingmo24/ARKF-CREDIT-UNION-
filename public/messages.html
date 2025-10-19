@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Messages — ARKF Credit Union</title>
+<meta name="theme-color" content="#0B5FFF">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#0B5FFF;--ink:#0e1b2b;--bg:linear-gradient(145deg,#f9fbff,#e6edff);--glass:rgba(255,255,255,.55);--glass-border:rgba(255,255,255,.25);}
+[data-theme="dark"]{--ink:#e7f0ff;--bg:linear-gradient(145deg,#0f172a,#1e293b);--glass:rgba(20,30,50,.45);--glass-border:rgba(255,255,255,.08);}
+body{margin:0;font-family:Inter,system-ui;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;}
+.wrap{display:grid;grid-template-columns:260px 1fr;max-width:960px;width:95%;height:70vh;gap:1rem;}
+.sidebar,.panel{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:1rem;box-shadow:0 6px 18px rgba(0,0,0,.1);}
+.sidebar{padding:1rem;overflow:auto;}
+.panel{padding:1rem;display:flex;flex-direction:column;}
+h1{text-align:center;color:var(--brand);}
+.msg{padding:.5rem;border-bottom:1px solid var(--glass-border);cursor:pointer;}
+.msg:hover{background:rgba(11,95,255,.1);}
+.preview{flex:1;padding:1rem;overflow:auto;}
+.toggle{width:42px;height:26px;border-radius:999px;background:#e7eefb;border:1px solid #cbd5e1;position:absolute;top:1rem;right:1rem;cursor:pointer;}
+.toggle i{width:18px;height:18px;border-radius:50%;background:#0B5FFF;position:absolute;top:3px;left:3px;transition:.25s;}
+[data-theme="dark"] .toggle i{left:21px;background:#57a1ff;}
+</style>
+</head>
+<body>
+<div class="toggle" id="darkToggle"><i></i></div>
+<div class="wrap">
+  <div class="sidebar">
+    <h1>Inbox</h1>
+    <div class="msg" onclick="openMsg('Welcome','Welcome to ARKF Credit Union! Your account is active.')">🏦 Welcome — ARKF Support</div>
+    <div class="msg" onclick="openMsg('Security','A new sign-in was detected from Pickering, ON.')">🛡 Security Alert</div>
+    <div class="msg" onclick="openMsg('Reminder','Your statement for September is ready.')">📄 Monthly Statement</div>
+  </div>
+  <div class="panel">
+    <h2 id="subject">Select a Message</h2>
+    <div class="preview" id="body">Click any message to view its content.</div>
+  </div>
+</div>
+<script>
+function openMsg(s,b){document.getElementById('subject').textContent=s;document.getElementById('body').textContent=b;}
+const t=document.getElementById('darkToggle');
+t.addEventListener('click',()=>{const r=document.documentElement,m=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',m);localStorage.setItem('arkf-theme',m);});
+const s=localStorage.getItem('arkf-theme');if(s)document.documentElement.setAttribute('data-theme',s);
+</script>
+</body>
+</html>

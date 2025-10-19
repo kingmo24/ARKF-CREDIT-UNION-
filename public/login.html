@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ARKF Credit Union | Sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0B5FFF" />
+  <style>
+    :root{ --bg:#0f233a;--card:#0e2138;--edge:#203348;--ink:#e7f0ff;--muted:#a6b8d2;--brand:#3a86ff;--ok:#17B26A;--bad:#F97066; }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--ink)}
+    a{color:inherit;text-decoration:none}
+    .wrap{min-height:100dvh;display:grid;place-items:center;padding:24px}
+    .card{width:min(720px,92vw);background:var(--card);border:1px solid var(--edge);border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.35);overflow:hidden}
+    header{padding:16px 18px;border-bottom:1px solid var(--edge);display:flex;align-items:center;gap:10px}
+    header .logo{width:28px;height:28px;border-radius:6px;background:#0B5FFF;display:grid;place-items:center;color:#fff;font-weight:800}
+    header .name{font-weight:800;letter-spacing:.06em}
+    main{display:grid;grid-template-columns:1.1fr .9fr;gap:0}
+    @media (max-width:900px){main{grid-template-columns:1fr}}
+    .pane{padding:20px}
+    .pane h1{margin:0 0 8px;font-size:1.6rem}
+    .muted{color:var(--muted);font-size:.95rem}
+    form{display:grid;gap:12px;margin-top:12px}
+    label{font-weight:700}
+    input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--edge);background:#0b1d31;color:var(--ink);font:inherit}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .btn{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer}
+    .ghost{border:1px solid var(--edge);background:transparent;color:var(--ink);border-radius:10px;padding:12px 16px;font-weight:800}
+    .err{display:none;background:rgba(249,112,102,.1);border:1px solid var(--bad);color:#ffdada;padding:10px;border-radius:10px}
+    .ok{display:none;background:rgba(23,178,106,.12);border:1px solid var(--ok);color:#bff0d6;padding:10px;border-radius:10px}
+    .sideCard{display:grid;gap:10px;height:100%}
+    .vcard{margin-top:6px;border-radius:14px;aspect-ratio:16/10;display:grid;place-items:center;background:linear-gradient(90deg,#9ac7ff,#3667e6);font-weight:800;letter-spacing:.4em;color:#fff}
+    .foot{padding:12px 18px;border-top:1px solid var(--edge);text-align:center;color:#var(--muted);font-size:.9rem}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <div class="logo" aria-hidden="true">A</div>
+        <div class="name">ARKF CREDIT UNION</div>
+        <div style="margin-left:auto"><a class="ghost" href="/">Back to site</a></div>
+      </header>
+
+      <!-- Load the guard first so its validator is available here -->
+      <script src="auth-guard.js"></script>
+
+      <main>
+        <!-- Left: form -->
+        <section class="pane">
+          <h1>Sign in to your account</h1>
+          <p class="muted">Use your ARKF username and password.</p>
+
+          <div id="ok" class="ok" role="status" aria-live="polite">Signed in — redirecting…</div>
+          <div id="err" class="err" role="alert">Couldn’t sign in. Check your credentials and try again.</div>
+
+          <form id="loginForm" novalidate>
+            <div>
+              <label for="username">Username</label>
+              <input id="username" name="username" autocomplete="username" required placeholder="jane.doe" />
+            </div>
+            <div>
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••" />
+            </div>
+            <div class="row">
+              <button class="btn" type="submit">Sign in</button>
+              <button class="ghost" type="button" id="devSign">Dev sign-in</button>
+            </div>
+            <p class="muted">By signing in, you agree to our terms and privacy policy.</p>
+          </form>
+        </section>
+
+        <!-- Right: visual / quick facts -->
+        <aside class="pane" style="border-left:1px solid var(--edge)">
+          <div class="sideCard">
+            <div class="vcard" role="img" aria-label="ARKF Virtual Card">A R K F</div>
+            <div>
+              <h3 style="margin:0 0 6px">Why ARKF?</h3>
+              <ul class="muted" style="margin:0;padding-left:18px">
+                <li>Member-owned, Canada-focused</li>
+                <li>Transparent disclosures & APR</li>
+                <li>Human support</li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <div class="foot">© 2025 ARKF Credit Union</div>
+    </div>
+  </div>
+
+  <script>
+    const API = "https://arkf-backend-5bw2a4gdta-nn.a.run.app";
+    const $ = sel => document.querySelector(sel);
+    const err = $('#err'), ok = $('#ok');
+
+    // Purge clearly invalid tokens so login page doesn't flap
+    (function purgeInvalid(){
+      try {
+        const ok = (typeof window.arkfHasValidToken === 'function') && window.arkfHasValidToken();
+        if (!ok && localStorage.getItem('arkf_token')) {
+          localStorage.removeItem('arkf_token');
+        }
+      } catch {}
+    })();
+
+    // If already signed in with a *valid* token, bounce to dashboard (or intended page)
+    (function safeAutoredirect(){
+      try {
+        const okTok = (typeof window.arkfHasValidToken === 'function') && window.arkfHasValidToken();
+        if (okTok) {
+          const target = sessionStorage.getItem('arkf_after_login') || 'dashboard.html';
+          sessionStorage.removeItem('arkf_after_login');
+          location.replace(target);
+        }
+      } catch {}
+    })();
+
+    function show(el){el && (el.style.display='block')}
+    function hide(el){el && (el.style.display='none')}
+
+    function redirectAfterLogin(){
+      const target = sessionStorage.getItem('arkf_after_login') || 'dashboard.html';
+      sessionStorage.removeItem('arkf_after_login');
+      location.replace(target);
+    }
+
+    // Real sign-in
+    document.getElementById('loginForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      hide(err); hide(ok);
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      if(!username || !password){ show(err); return; }
+
+      try{
+        const res = await fetch(`${API}/api/auth/login`, {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ username, password })
+        });
+        const json = await res.json().catch(()=> ({}));
+
+        // Accept token from token/accessToken fields
+        const token =
+          (typeof json.token === 'string' && json.token) ||
+          (typeof json.accessToken === 'string' && json.accessToken) || '';
+
+        // Strict: require real-length bearer (>=24)
+        if (!res.ok || token.length < 24) {
+          throw new Error(json?.error || 'Login failed');
+        }
+
+        // Store token as raw string (preferred)
+        localStorage.setItem('arkf_token', token);
+
+        // Optional profile
+        if(json.profile) localStorage.setItem('arkf_profile', JSON.stringify(json.profile));
+
+        show(ok);
+        setTimeout(redirectAfterLogin, 600);
+      }catch(e){
+        console.error(e);
+        show(err);
+      }
+    });
+
+    // Dev sign-in (short-lived, valid per guard)
+    document.getElementById('devSign').addEventListener('click', ()=>{
+      const fake = { t:'dev-'+Math.random().toString(36).slice(2), exp: Date.now() + 2*60*60*1000 }; // 2h
+      localStorage.setItem('arkf_token', JSON.stringify(fake));
+      localStorage.setItem('arkf_profile', JSON.stringify({ name:'Demo User', id:'DEV-001' }));
+      show(ok);
+      setTimeout(redirectAfterLogin, 400);
+    });
+  </script>
+</body>
+</html>

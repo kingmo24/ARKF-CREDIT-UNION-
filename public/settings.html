@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>ARKF Credit Union — Settings</title>
+  <meta name="theme-color" content="#0B5FFF"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <!-- Guard -->
+  <script src="auth-guard.js"></script>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">A</div>
+      <span>ARKF Credit Union</span>
+    </div>
+    <nav class="menu">
+      <a href="transactions.html">💳 Spending</a>
+      <a href="dashboard.html">📊 Overview</a>
+      <a href="cards.html">💼 Cards</a>
+      <a href="investing.html">📈 Investing</a>
+      <a href="move-money.html">💸 Move Money</a>
+      <a href="settings.html" class="active">⚙ Settings</a>
+    </nav>
+  </aside>
+
+  <!-- Header -->
+  <header>
+    <div class="row">
+      <button id="themeToggle" class="toggle">🌓</button>
+      <span class="sub">Manage profile, security, and preferences</span>
+    </div>
+    <div class="row">
+      <a class="ghost" href="dashboard.html">Dashboard</a>
+      <button id="logoutBtn" class="ghost">Log out</button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main>
+    <div class="grid-2">
+      <!-- Left column -->
+      <section class="card">
+        <div class="card-body">
+          <h2 style="margin-top:0">Profile</h2>
+          <div class="grid-2" style="gap:12px">
+            <label>Full name
+              <input id="s_name" placeholder="Your name">
+            </label>
+            <label>Email
+              <input id="s_email" type="email" placeholder="you@email.com">
+            </label>
+            <label>Phone
+              <input id="s_phone" inputmode="tel" placeholder="+1 (555) 000-0000">
+            </label>
+            <label>Mailing address
+              <input id="s_addr" placeholder="123 Example St, Toronto, ON">
+            </label>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button id="saveProfile" class="btn">Save profile</button>
+            <span id="ok1" class="ok">Saved.</span>
+            <span id="err1" class="err">Couldn’t save.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right column -->
+      <aside class="card">
+        <div class="card-body">
+          <h2 style="margin-top:0">Security</h2>
+          <label>Current password
+            <input id="pwd_old" type="password" placeholder="••••••••">
+          </label>
+          <label>New password
+            <input id="pwd_new" type="password" placeholder="At least 8 characters">
+          </label>
+          <label>Confirm new password
+            <input id="pwd_new2" type="password" placeholder="Repeat new password">
+          </label>
+          <div class="row" style="margin-top:10px">
+            <button id="changePwd" class="ghost-sm">Change password</button>
+            <span id="ok2" class="ok">Password updated (demo).</span>
+            <span id="err2" class="err">Passwords don’t match.</span>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--edge);margin:14px 0">
+          <h2 style="margin:0 0 8px">Two-factor authentication</h2>
+          <label>
+            <select id="s_2fa">
+              <option value="off">Off</option>
+              <option value="sms">SMS codes</option>
+              <option value="app">Authenticator app</option>
+            </select>
+          </label>
+          <div class="row" style="margin-top:8px">
+            <button id="save2fa" class="ghost-sm">Save 2FA</button>
+            <span id="ok3" class="ok">2FA preference saved.</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Preferences -->
+      <section class="card">
+        <div class="card-body">
+          <h2 style="margin-top:0">Notifications</h2>
+          <div class="grid-2" style="gap:8px">
+            <label><input id="n_tx" type="checkbox"> Email me on each card transaction</label>
+            <label><input id="n_eft" type="checkbox"> Push when e-Transfer arrives</label>
+            <label><input id="n_goal" type="checkbox"> Goal progress reminders</label>
+            <label><input id="n_rate" type="checkbox"> Rate changes (savings & GIC)</label>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button id="saveNotif" class="ghost-sm">Save notifications</button>
+            <span id="ok4" class="ok">Notification settings saved.</span>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--edge);margin:14px 0">
+          <h2 style="margin:0 0 8px">Privacy</h2>
+          <label><input id="p_analytics" type="checkbox"> Allow anonymous analytics to improve ARKF</label>
+          <div class="row" style="margin-top:10px">
+            <button id="savePrivacy" class="ghost-sm">Save privacy</button>
+            <span id="ok5" class="ok">Privacy saved.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Theme -->
+      <aside class="card">
+        <div class="card-body">
+          <h2 style="margin-top:0">Appearance</h2>
+          <p class="sub">Use the top-right toggle to switch light/dark. Your choice is remembered on this device.</p>
+          <div class="row" style="margin-top:8px">
+            <button id="forceLight" class="ghost-sm">Light</button>
+            <button id="forceDark" class="ghost-sm">Dark</button>
+            <button id="forceSystem" class="ghost-sm">System</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initThemeToggle, hookLogout, activateNav } from './app.js';
+
+    const storeKey = 'arkf_settings';
+
+    initThemeToggle('themeToggle');
+    hookLogout('logoutBtn');
+    activateNav();
+
+    const $ = (s,r=document)=>r.querySelector(s);
+    const ok = id => { const el=$(id); el.style.display='inline-block'; setTimeout(()=>el.style.display='none',1200); };
+
+    // Load existing
+    (function load(){
+      try{
+        const s = JSON.parse(localStorage.getItem(storeKey) || '{}');
+        $('#s_name').value = s.name||'';
+        $('#s_email').value = s.email||'';
+        $('#s_phone').value = s.phone||'';
+        $('#s_addr').value = s.addr||'';
+        $('#s_2fa').value = s.twofa||'off';
+        $('#n_tx').checked = !!s.n_tx;
+        $('#n_eft').checked = !!s.n_eft;
+        $('#n_goal').checked = !!s.n_goal;
+        $('#n_rate').checked = !!s.n_rate;
+        $('#p_analytics').checked = !!s.p_analytics;
+      }catch{}
+    })();
+
+    // Save profile
+    $('#saveProfile').addEventListener('click', ()=>{
+      try{
+        const s = JSON.parse(localStorage.getItem(storeKey)||'{}');
+        Object.assign(s, {
+          name: $('#s_name').value.trim(),
+          email: $('#s_email').value.trim(),
+          phone: $('#s_phone').value.trim(),
+          addr: $('#s_addr').value.trim()
+        });
+        localStorage.setItem(storeKey, JSON.stringify(s));
+        ok('#ok1');
+      }catch{ $('#err1').style.display='inline-block'; }
+    });
+
+    // Change password (demo)
+    $('#changePwd').addEventListener('click', ()=>{
+      const a=$('#pwd_old').value, b=$('#pwd_new').value, c=$('#pwd_new2').value;
+      if(!b || b!==c){ $('#err2').style.display='inline-block'; setTimeout(()=>$('#err2').style.display='none',1200); return; }
+      $('#pwd_old').value = $('#pwd_new').value = $('#pwd_new2').value = '';
+      ok('#ok2');
+    });
+
+    // 2FA
+    $('#save2fa').addEventListener('click', ()=>{
+      const s = JSON.parse(localStorage.getItem(storeKey)||'{}');
+      s.twofa = $('#s_2fa').value;
+      localStorage.setItem(storeKey, JSON.stringify(s));
+      ok('#ok3');
+    });
+
+    // Notifications
+    $('#saveNotif').addEventListener('click', ()=>{
+      const s = JSON.parse(localStorage.getItem(storeKey)||'{}');
+      s.n_tx   = $('#n_tx').checked;
+      s.n_eft  = $('#n_eft').checked;
+      s.n_goal = $('#n_goal').checked;
+      s.n_rate = $('#n_rate').checked;
+      localStorage.setItem(storeKey, JSON.stringify(s));
+      ok('#ok4');
+    });
+
+    // Privacy
+    $('#savePrivacy').addEventListener('click', ()=>{
+      const s = JSON.parse(localStorage.getItem(storeKey)||'{}');
+      s.p_analytics = $('#p_analytics').checked;
+      localStorage.setItem(storeKey, JSON.stringify(s));
+      ok('#ok5');
+    });
+
+    // Appearance quick set
+    const root=document.documentElement;
+    $('#forceLight').addEventListener('click', ()=>{ root.setAttribute('data-theme','light'); localStorage.setItem('arkf_theme','light'); });
+    $('#forceDark').addEventListener('click',  ()=>{ root.setAttribute('data-theme','dark');  localStorage.setItem('arkf_theme','dark');  });
+    $('#forceSystem').addEventListener('click',()=>{ localStorage.removeItem('arkf_theme'); location.reload(); });
+  </script>
+</body>
+</html>

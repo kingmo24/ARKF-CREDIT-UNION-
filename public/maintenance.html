@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maintenance — ARKF Credit Union</title>
+<meta name="theme-color" content="#0B5FFF">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#0B5FFF;--ink:#0e1b2b;--bg:linear-gradient(145deg,#f9fbff 0%,#e6edff 100%);--glass:rgba(255,255,255,0.55);--glass-border:rgba(255,255,255,0.25);}
+[data-theme="dark"]{--ink:#e7f0ff;--bg:linear-gradient(145deg,#0f172a 0%,#1e293b 100%);--glass:rgba(20,30,50,0.45);--glass-border:rgba(255,255,255,0.08);}
+body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);font-family:Inter,system-ui;color:var(--ink);text-align:center;}
+.card{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:1rem;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:2.5rem 3rem;max-width:480px;}
+h1{color:var(--brand);margin:0;font-size:2rem;}
+p{color:#64748b;margin:1rem 0;}
+.time{font-weight:700;color:var(--brand);}
+.toggle{width:42px;height:26px;border-radius:999px;background:#e7eefb;border:1px solid #cbd5e1;position:absolute;top:1rem;right:1rem;cursor:pointer;}
+.toggle i{width:18px;height:18px;border-radius:50%;background:#0B5FFF;position:absolute;top:3px;left:3px;transition:.25s;}
+[data-theme="dark"] .toggle i{left:21px;background:#57a1ff;}
+footer{font-size:.85rem;color:#94a3b8;margin-top:2rem;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loader{width:50px;height:50px;border:4px solid rgba(11,95,255,0.2);border-top-color:var(--brand);border-radius:50%;margin:0 auto 1rem;animation:spin 1.4s linear infinite;}
+</style>
+</head>
+<body>
+<div class="toggle" id="darkToggle"><i></i></div>
+<div class="card">
+  <div class="loader"></div>
+  <h1>🔧 Scheduled Maintenance</h1>
+  <p>Our systems are currently undergoing upgrades to enhance security, reliability, and compliance performance.</p>
+  <p>Please check back at <span class="time">08:00 AM EST</span>.  
+     Thank you for your patience.</p>
+
+  <section lang="fr" style="margin-top:2rem;">
+    <h2>Maintenance planifiée</h2>
+    <p>Nos systèmes sont en cours de mise à jour.  
+       Veuillez revenir à <strong>08 h 00 (HE)</strong>. Merci de votre patience.</p>
+  </section>
+</div>
+<footer>© 2025 ARKF Credit Union — FSRA & FINTRAC Maintenance Notice</footer>
+<script>
+const t=document.getElementById('darkToggle');
+t.addEventListener('click',()=>{const r=document.documentElement;const m=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',m);localStorage.setItem('arkf-theme',m);});
+const s=localStorage.getItem('arkf-theme');if(s){document.documentElement.setAttribute('data-theme',s);}
+</script>
+</body>
+</html>

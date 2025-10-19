@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 — Not Found | ARKF Credit Union</title>
+<meta name="theme-color" content="#0B5FFF">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#0B5FFF;--ink:#0e1b2b;--bg:linear-gradient(135deg,#f9fbff,#e6edff);--glass:rgba(255,255,255,0.55);--glass-border:rgba(255,255,255,0.25);}
+[data-theme="dark"]{--ink:#e7f0ff;--bg:linear-gradient(135deg,#0f172a,#1e293b);--glass:rgba(20,30,50,0.45);--glass-border:rgba(255,255,255,0.08);}
+body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:var(--bg);color:var(--ink);font-family:Inter,system-ui;}
+h1{font-size:6rem;margin:0;color:var(--brand);animation:pulse 2.5s infinite;}
+h2{margin-top:0;color:var(--ink);}
+p{max-width:480px;margin-top:.5rem;color:#64748b;}
+a{display:inline-block;margin-top:1rem;padding:.6rem 1.2rem;border-radius:.7rem;background:var(--brand);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 3px 10px rgba(11,95,255,0.25);transition:all .2s;}
+a:hover{transform:translateY(-2px);box-shadow:0 6px 15px rgba(11,95,255,0.35);}
+.card{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:1rem;padding:2rem 3rem;}
+.toggle{width:42px;height:26px;border-radius:999px;background:#e7eefb;border:1px solid #cbd5e1;position:absolute;top:1rem;right:1rem;cursor:pointer;}
+.toggle i{width:18px;height:18px;border-radius:50%;background:#0B5FFF;position:absolute;top:3px;left:3px;transition:.25s;}
+[data-theme="dark"] .toggle i{left:21px;background:#57a1ff;}
+footer{font-size:.85rem;color:#94a3b8;margin-top:2rem;}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.05);opacity:.85;}}
+</style>
+</head>
+<body>
+<div class="toggle" id="darkToggle"><i></i></div>
+<div class="card">
+  <h1>404</h1>
+  <h2>Page Not Found</h2>
+  <p>We’re sorry, the page you’re looking for doesn’t exist or has been moved.  
+     Please verify the URL or return to your dashboard.</p>
+  <a href="index.html">🏠 Back to Home</a>
+
+  <section lang="fr" style="margin-top:2rem;">
+    <h2>Page non trouvée</h2>
+    <p>Désolé, la page demandée est introuvable. Retournez à la page d’accueil.</p>
+  </section>
+</div>
+<footer>© 2025 ARKF Credit Union — FSRA & FINTRAC Compliant</footer>
+<script>
+const t=document.getElementById('darkToggle');
+t.addEventListener('click',()=>{const r=document.documentElement;const m=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',m);localStorage.setItem('arkf-theme',m);});
+const s=localStorage.getItem('arkf-theme');if(s){document.documentElement.setAttribute('data-theme',s);}
+</script>
+</body>
+</html>

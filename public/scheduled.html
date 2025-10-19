@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scheduled Transfers — ARKF Credit Union</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#0B5FFF;--ink:#0e1b2b;--bg:linear-gradient(145deg,#f9fbff,#e6edff);--glass:rgba(255,255,255,.55);--glass-border:rgba(255,255,255,.25);}
+[data-theme=dark]{--ink:#e7f0ff;--bg:linear-gradient(145deg,#0f172a,#1e293b);--glass:rgba(20,30,50,.45);--glass-border:rgba(255,255,255,.08);}
+body{margin:0;font-family:Inter,system-ui;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;}
+.card{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:1rem;box-shadow:0 6px 18px rgba(0,0,0,.1);padding:2rem;max-width:680px;width:95%;}
+h1{text-align:center;color:var(--brand);}
+table{width:100%;border-collapse:collapse;margin-top:1rem;}
+th,td{padding:.6rem;text-align:left;border-bottom:1px solid var(--glass-border);}
+th{color:var(--brand);}
+a.btn{padding:.3rem .8rem;border-radius:.6rem;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;}
+.toggle{width:42px;height:26px;border-radius:999px;background:#e7eefb;border:1px solid #cbd5e1;position:absolute;top:1rem;right:1rem;cursor:pointer;}
+.toggle i{width:18px;height:18px;border-radius:50%;background:#0B5FFF;position:absolute;top:3px;left:3px;transition:.25s;}
+[data-theme=dark] .toggle i{left:21px;background:#57a1ff;}
+</style>
+</head>
+<body>
+<div class="toggle" id="darkToggle"><i></i></div>
+<div class="card">
+  <h1>Scheduled Transfers</h1>
+  <table>
+    <thead><tr><th>Date</th><th>From</th><th>To</th><th>Amount</th><th>Frequency</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>Oct 25 2025</td><td>Chequing</td><td>TFSA</td><td>$200</td><td>Monthly</td><td><a href="#" class="btn">Edit</a></td></tr>
+    </tbody>
+  </table>
+  <button style="margin-top:1rem;width:100%;padding:.7rem;border:none;border-radius:.7rem;background:var(--brand);color:#fff;font-weight:700;">Add Transfer</button>
+</div>
+<script>
+const t=document.getElementById('darkToggle');
+t.onclick=()=>{const r=document.documentElement,m=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=m;localStorage.setItem('arkf-theme',m);};
+const s=localStorage.getItem('arkf-theme');if(s)document.documentElement.dataset.theme=s;
+</script>
+</body>
+</html>

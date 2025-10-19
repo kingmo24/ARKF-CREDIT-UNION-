@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ARKF Credit Union | Investing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0B5FFF" />
+  <style>
+    :root{ --nav:#0b1f3a;--ink:#0e1b2b;--muted:#5b6b81;--edge:#e6edf4;--bg:#0f233a;--brand:#0B5FFF;--panel:#fafcff;--card:#ffffff;--ok:#17B26A;--bad:#D92D20 }
+    [data-theme="dark"]{ --ink:#e7f0ff;--muted:#a6b8d2;--edge:#21364d;--bg:#0b1d34;--brand:#3a86ff;--panel:#11263f;--card:#0f2239 }
+    *{box-sizing:border-box}
+    html,body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--ink)}
+    a{color:inherit;text-decoration:none}
+    /* Sidebar */
+    .sidebar{width:240px;background:color-mix(in oklab, var(--card) 94%, transparent);border-right:1px solid var(--edge);
+      position:fixed;top:0;bottom:0;left:0;padding:24px;display:flex;flex-direction:column;gap:24px}
+    .sidebar .brand{display:flex;align-items:center;gap:10px}
+    .sidebar .brand .logo{width:28px;height:28px;border-radius:6px;background:#0B5FFF;display:grid;place-items:center;color:#fff;font-weight:800}
+    .sidebar .brand span{font-weight:800}
+    .menu{display:grid;gap:10px}
+    .menu a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;font-weight:600}
+    .menu a:hover{background:color-mix(in oklab, var(--panel) 60%, transparent)}
+    .menu a.active{background:#e8f0ff;color:#0B5FFF}
+    [data-theme="dark"] .menu a.active{background:#132b47;color:#8ec0ff}
+    /* Header */
+    header{margin-left:240px;padding:12px 24px;background:var(--card);border-bottom:1px solid var(--edge);
+      display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+    .ghost{border:1px solid var(--edge);background:transparent;color:inherit;border-radius:999px;padding:8px 12px;font-weight:700}
+    .row{display:flex;gap:8px;align-items:center}
+    .toggle{cursor:pointer;border:1px solid var(--edge);border-radius:999px;padding:6px 10px}
+    /* Main */
+    main{margin-left:240px;padding:24px;display:grid;grid-template-columns:2fr 1fr;gap:24px}
+    @media (max-width:1100px){main{grid-template-columns:1fr}}
+    .card{background:var(--panel);border:1px solid var(--edge);border-radius:12px}
+    .card-body{padding:18px}
+    .section-title{margin:0 0 8px}
+    .sub{color:var(--muted);font-size:.9rem}
+    .pill{border:1px solid var(--edge);border-radius:999px;padding:8px 12px;background:var(--card);cursor:pointer}
+    .pill.active{background-color:color-mix(in oklab, var(--brand) 10%, var(--card) 90%); border-color:color-mix(in oklab, var(--brand) 40%, var(--edge) 60%)}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px;border-bottom:1px solid var(--edge);text-align:left}
+    thead th{background:#eef5ff}
+    [data-theme="dark"] thead th{background:#142946}
+    .chip{display:inline-block;border:1px solid var(--edge);border-radius:999px;padding:4px 8px;font-weight:700;background:var(--card)}
+    .pos{color:var(--ok);font-weight:800}
+    .neg{color:var(--bad);font-weight:800}
+    .btn{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
+    .ghost-sm{border:1px solid var(--edge);background:transparent;color:inherit;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer}
+    .grid{display:grid;gap:12px}
+    .two{grid-template-columns:1fr 1fr}
+    .three{grid-template-columns:1fr 1fr 1fr}
+    @media (max-width:900px){.two,.three{grid-template-columns:1fr}}
+    canvas{width:100%;height:160px}
+    /* Drawer */
+    .drawer{position:fixed;inset:0 0 0 auto;width:420px;max-width:95vw;background:var(--card);color:inherit;z-index:1200;border-left:1px solid var(--edge);
+      transform:translateX(100%);transition:transform .28s ease;box-shadow:-6px 0 24px rgba(0,0,0,.35)}
+    .drawer.open{transform:translateX(0)}
+    .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--edge)}
+    .drawer-body{padding:16px;display:grid;gap:12px;max-height:calc(100dvh - 56px);overflow:auto}
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(2px);z-index:1100;opacity:0;pointer-events:none;transition:opacity .25s}
+    .overlay.show{opacity:1;pointer-events:auto}
+    input,select{width:100%;padding:10px;border:1px solid var(--edge);border-radius:10px;background:var(--card);color:inherit;font:inherit}
+    .kv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .kv div{border:1px solid var(--edge);border-radius:10px;padding:10px;background:var(--panel)}
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">A</div>
+      <span>ARKF Credit Union</span>
+    </div>
+    <nav class="menu">
+      <a href="transactions.html">💳 Spending</a>
+      <a href="dashboard.html">📊 Overview</a>
+      <a href="investing.html" class="active">📈 Investing</a>
+      <a href="#">⚙ Settings</a>
+    </nav>
+  </aside>
+
+  <header>
+    <div class="row">
+      <button class="toggle" id="themeToggle">🌓</button>
+    </div>
+    <div class="row">
+      <a class="ghost" href="dashboard.html">Dashboard</a>
+      <button class="ghost" id="logoutBtn">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Left -->
+    <section class="card">
+      <div class="card-body">
+        <div class="row" id="acctTabs" style="gap:8px;margin-bottom:10px">
+          <button class="pill active" data-acct="INV-401">Investing (Cash)</button>
+          <button class="pill" data-acct="INV-402">Investing (TFSA)</button>
+          <button class="ghost-sm" id="openTransfer" title="Transfer between ARKF accounts">Transfer</button>
+        </div>
+
+        <div class="grid two">
+          <div>
+            <h3 class="section-title">Holdings</h3>
+            <table>
+              <thead><tr><th>Ticker</th><th>Name</th><th>Qty</th><th>Price</th><th>P&L</th><th></th></tr></thead>
+              <tbody id="tblHoldings"></tbody>
+            </table>
+          </div>
+          <div>
+            <h3 class="section-title">Performance (90 days)</h3>
+            <canvas id="perf"></canvas>
+            <p class="sub" id="perfNote">—</p>
+          </div>
+        </div>
+
+        <div class="grid two" style="margin-top:12px">
+          <div>
+            <h3 class="section-title">Activity</h3>
+            <table>
+              <thead><tr><th>Date</th><th>Description</th><th>Amount</th></tr></thead>
+              <tbody id="tblActivity"></tbody>
+            </table>
+          </div>
+          <div>
+            <h3 class="section-title">Watchlist</h3>
+            <div class="row" style="gap:8px;margin-bottom:6px">
+              <input id="wlSymbol" placeholder="Add ticker (e.g., VEQT)" />
+              <button class="ghost-sm" id="addWatch">Add</button>
+            </div>
+            <table>
+              <thead><tr><th>Ticker</th><th>Name</th><th>Last</th><th>Day</th><th></th></tr></thead>
+              <tbody id="tblWatch"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right -->
+    <aside class="grid" style="gap:16px">
+      <div class="card">
+        <div class="card-body">
+          <h3 class="section-title">Order Ticket</h3>
+          <div class="grid">
+            <select id="ordType">
+              <option value="buy">Buy</option>
+              <option value="sell">Sell</option>
+            </select>
+            <input id="ordSymbol" placeholder="Symbol (e.g., VEQT)" />
+            <input id="ordQty" type="number" min="0" step="1" placeholder="Quantity" />
+            <select id="ordAccount">
+              <option value="INV-401">Investing (Cash)</option>
+              <option value="INV-402">Investing (TFSA)</option>
+            </select>
+            <select id="ordTif">
+              <option value="DAY">DAY</option>
+              <option value="GTC">GTC</option>
+            </select>
+            <button class="btn" id="ordSubmit">Preview Order</button>
+            <p class="sub" id="ordNote">Demo only. Confirmations & risk disclosures shown before real trades.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3 class="section-title">Funding</h3>
+          <div class="grid">
+            <button class="ghost-sm" id="fundEft">Add funds (EFT)</button>
+            <button class="ghost-sm" id="fundTransfer">Transfer from Chequing</button>
+          </div>
+          <p class="sub">Transfers subject to holds. Investment risk disclosure applies.</p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Drawer: Order Preview / Position Details (shared UI) -->
+  <div id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <strong id="dwTitle">Order Preview</strong>
+      <button class="ghost-sm" id="dwClose">Close</button>
+    </div>
+    <div class="drawer-body" id="dwBody"></div>
+  </div>
+  <div id="overlay" class="overlay"></div>
+
+  <!-- Drawer: Transfers (re-usable) -->
+  <div id="xferDrawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <strong>Transfer Funds</strong>
+      <button class="ghost-sm" id="xferClose">Close</button>
+    </div>
+    <div class="drawer-body">
+      <label>From
+        <select id="xferFrom"></select>
+      </label>
+      <label>To
+        <select id="xferTo"></select>
+      </label>
+      <label>Amount (CAD)
+        <input id="xferAmt" type="number" min="0" step="0.01" placeholder="0.00"/>
+      </label>
+      <label>Memos (optional)
+        <input id="xferMemo" placeholder="e.g., Move to TFSA" />
+      </label>
+      <button class="btn" id="xferSubmit">Submit Transfer</button>
+      <div id="xferOut" class="sub"></div>
+    </div>
+  </div>
+  <div id="xferOverlay" class="overlay"></div>
+
+  <script src="auth-guard.js"></script>
+  <script src="transfers-shim.js"></script>
+  <script>
+    const API = "https://arkf-backend-5bw2a4gdta-nn.a.run.app";
+    const token = localStorage.getItem('arkf_token');
+    const h = token ? {'Authorization':'Bearer '+token,'Content-Type':'application/json'} : {'Content-Type':'application/json'};
+
+    // THEME
+    const root=document.documentElement;
+    const savedTheme=localStorage.getItem('arkf_theme')||'light';
+    root.setAttribute('data-theme', savedTheme);
+    document.getElementById('themeToggle').addEventListener('click', ()=>{
+      const t=root.getAttribute('data-theme')==='dark'?'light':'dark';
+      root.setAttribute('data-theme', t); localStorage.setItem('arkf_theme', t);
+    });
+
+    function $(s, r=document){ return r.querySelector(s); }
+
+    // Demo dataset
+    function demo(){
+      const holdings={
+        'INV-401':[
+          {symbol:'VEQT',name:'Vanguard All-Eq',qty:42, price:37.25, day:+0.12, pl:+186.2, cost:36.2, dayHigh:37.40, dayLow:36.90, wk52H:39.5, wk52L:30.2},
+          {symbol:'ZAG', name:'BMO Bond',        qty:80, price:14.82, day:-0.02, pl:-22.4, cost:15.1,  dayHigh:14.90, dayLow:14.70, wk52H:16.8, wk52L:13.2},
+          {symbol:'CASH',name:'Cash',            qty:1,  price:2100.00, day:0.00, pl:0,     cost:0}
+        ],
+        'INV-402':[
+          {symbol:'XEQT',name:'iShares All-Eq',  qty:30, price:34.90, day:+0.10, pl:+121.1, cost:33.5, dayHigh:35.00, dayLow:34.50, wk52H:38.9, wk52L:29.7},
+          {symbol:'XGRO',name:'iShares Growth',  qty:15, price:31.22, day:-0.04, pl:-14.07, cost:31.7, dayHigh:31.40, dayLow:30.90, wk52H:34.5, wk52L:27.8},
+          {symbol:'CASH',name:'Cash',            qty:1,  price:800.00,  day:0.00, pl:0,     cost:0}
+        ]
+      };
+      const activity={
+        'INV-401':[
+          {date:'2025-10-14T10:12:00', desc:'Dividend - VEQT', amount:+22.14},
+          {date:'2025-10-03T09:01:00', desc:'Buy VEQT @ 37.13', amount:-371.30}
+        ],
+        'INV-402':[
+          {date:'2025-10-13T14:20:00', desc:'Buy XEQT @ 34.90', amount:-349.00},
+          {date:'2025-10-04T12:45:00', desc:'Dividend - XGRO', amount:+7.22}
+        ]
+      };
+      const perf={
+        'INV-401': Array.from({length:90},(_,i)=> 10000 + Math.sin(i/9)*120 + i*3 ),
+        'INV-402': Array.from({length:90},(_,i)=>  8900 + Math.cos(i/8)*100 + i*2.5 )
+      };
+      const watch=[{symbol:'VEQT',name:'Vanguard All-Eq',last:37.25,day:+0.12},{symbol:'XEQT',name:'iShares All-Eq',last:34.90,day:+0.10}];
+      const accounts=[
+        { id:'CHK-001', name:'Everyday Chequing', type:'Chequing', balance: 3250.11 },
+        { id:'SAV-002', name:'High-Interest Savings', type:'Savings', balance: 18450.00 },
+        { id:'INV-401', name:'Investing (Cash)', type:'Investing', balance: 2100.00 },
+        { id:'INV-402', name:'Investing (TFSA)', type:'Investing', balance: 800.00 },
+        { id:'MTG-900', name:'Mortgage', type:'Mortgage', balance: -420000.00 }
+      ];
+      return {holdings,activity,perf,watch,accounts};
+    }
+
+    async function fetchAll(){
+      try{
+        const [hRes,aRes,pRes,wRes,accRes]=await Promise.all([
+          fetch(`${API}/api/investing/holdings`, {headers:h}),
+          fetch(`${API}/api/investing/activity`, {headers:h}),
+          fetch(`${API}/api/investing/performance?range=90d`, {headers:h}),
+          fetch(`${API}/api/investing/watchlist`, {headers:h}),
+          fetch(`${API}/api/accounts`, {headers:h})
+        ]);
+        const holdings = (await hRes.json())?.holdings;
+        const activity = (await aRes.json())?.activity;
+        const perf = (await pRes.json())?.series;
+        const watch = (await wRes.json())?.watchlist;
+        const accounts = (await accRes.json())?.accounts;
+        if(!holdings || !accounts) throw new Error('empty');
+        return {holdings,activity,perf,watch,accounts};
+      }catch{ return demo(); }
+    }
+
+    const state={ acct:'INV-401', data:null };
+
+    function fmt(n){return Number(n||0).toLocaleString('en-CA',{style:'currency',currency:'CAD'})}
+
+    function renderHoldings(){
+      const rows=(state.data.holdings[state.acct]||[]).map(h=>`
+        <tr>
+          <td><span class="chip">${h.symbol}</span></td>
+          <td>${h.name}</td>
+          <td>${h.qty}</td>
+          <td>${h.price.toFixed(2)}</td>
+          <td class="${h.pl>=0?'pos':'neg'}">${h.pl>=0?'+':''}${h.pl.toFixed(2)}</td>
+          <td class="row" style="gap:8px">
+            <button class="ghost-sm" onclick="openTicket('${h.symbol}')">Trade</button>
+            <button class="ghost-sm" onclick="openDetails('${h.symbol}')">Details</button>
+          </td>
+        </tr>
+      `).join('');
+      $('#tblHoldings').innerHTML = rows || '<tr><td colspan="6">No holdings</td></tr>';
+    }
+
+    function renderActivity(){
+      const rows=(state.data.activity[state.acct]||[]).map(a=>`
+        <tr>
+          <td>${new Date(a.date).toLocaleString('en-CA')}</td>
+          <td>${a.desc}</td>
+          <td class="${a.amount>=0?'pos':'neg'}">${a.amount>=0?'+':''}${a.amount.toFixed(2)}</td>
+        </tr>
+      `).join('');
+      $('#tblActivity').innerHTML = rows || '<tr><td colspan="3">No activity</td></tr>';
+    }
+
+    function renderPerf(){
+      const ctx = $('#perf').getContext('2d');
+      const w=ctx.canvas.width, h=ctx.canvas.height, pad=12;
+      const series = state.data.perf[state.acct] || [];
+      const max=Math.max(...series,1), min=Math.min(...series,0);
+      ctx.clearRect(0,0,w,h);
+      ctx.beginPath();
+      series.forEach((v,i)=>{
+        const x = pad + (i*(w-2*pad)/(series.length-1||1));
+        const y = h-pad - ((v-min)/(max-min||1))*(h-2*pad);
+        i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+      });
+      ctx.lineWidth=2;
+      ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--brand').trim()||'#0B5FFF';
+      ctx.stroke();
+      ctx.lineTo(w-pad,h-pad);ctx.lineTo(pad,h-pad);ctx.closePath();
+      ctx.globalAlpha=.1;ctx.fillStyle=ctx.strokeStyle;ctx.fill();ctx.globalAlpha=1;
+      $('#perfNote').textContent = `Series points: ${series.length}`;
+    }
+
+    function renderWatch(){
+      const rows=(state.data.watch||[]).map(w=>`
+        <tr>
+          <td><span class="chip">${w.symbol}</span></td>
+          <td>${w.name}</td>
+          <td>${w.last.toFixed(2)}</td>
+          <td class="${w.day>=0?'pos':'neg'}">${w.day>=0?'+':''}${w.day.toFixed(2)}</td>
+          <td><button class="ghost-sm" onclick="openDetails('${w.symbol}')">Details</button></td>
+        </tr>
+      `).join('');
+      $('#tblWatch').innerHTML = rows || '<tr><td colspan="5">No symbols</td></tr>';
+    }
+
+    function setAcct(id){
+      state.acct=id;
+      document.querySelectorAll('#acctTabs .pill').forEach(b=> b.classList.toggle('active', b.dataset.acct===id));
+      renderHoldings(); renderActivity(); renderPerf();
+    }
+
+    // Shared Drawer helpers
+    const drawer = $('#drawer'), overlay=$('#overlay');
+    function openDrawer(){ drawer.classList.add('open'); overlay.classList.add('show'); drawer.setAttribute('aria-hidden','false'); }
+    function closeDrawer(){ drawer.classList.remove('open'); overlay.classList.remove('show'); drawer.setAttribute('aria-hidden','true'); }
+    $('#dwClose').addEventListener('click', closeDrawer); overlay.addEventListener('click', closeDrawer);
+
+    function openTicket(symbol){
+      $('#ordType').value = 'buy';
+      $('#ordSymbol').value = symbol || '';
+      $('#ordQty').value = '';
+      $('#ordAccount').value = state.acct;
+      $('#ordTif').value = 'DAY';
+      $('#ordNote').textContent = 'Demo only. This will not place a real order.';
+      $('#dwTitle').textContent = 'Order Ticket';
+      $('#dwBody').innerHTML = `
+        <div class="grid">
+          <label>Side<select id="pvSide"><option value="BUY">BUY</option><option value="SELL">SELL</option></select></label>
+          <label>Symbol<input id="pvSym" value="${symbol||''}" /></label>
+          <label>Qty<input id="pvQty" type="number" min="1" step="1" value="1" /></label>
+          <label>Account<select id="pvAcct"><option value="INV-401">Investing (Cash)</option><option value="INV-402">Investing (TFSA)</option></select></label>
+          <label>TIF<select id="pvTif"><option>DAY</option><option>GTC</option></select></label>
+          <button class="btn" id="pvPlace">Place (demo)</button>
+        </div>`;
+      $('#pvAcct').value = state.acct;
+      openDrawer();
+      $('#pvPlace').onclick = ()=> { alert('Order placed (demo)'); closeDrawer(); };
+    }
+
+    function openDetails(symbol){
+      // Find the instrument in current account or watchlist
+      const list=[...(state.data.holdings[state.acct]||[]), ...(state.data.watch||[])];
+      const it=list.find(x=>x.symbol===symbol) || {symbol, name:'—', price:0, day:0, qty:0, cost:0, dayHigh:0, dayLow:0, wk52H:0, wk52L:0};
+      $('#dwTitle').textContent = `${it.symbol} · Details`;
+      $('#dwBody').innerHTML = `
+        <div class="kv">
+          <div><strong>Last</strong><br>${it.price?.toFixed?it.price.toFixed(2):'—'}</div>
+          <div><strong>Day</strong><br><span class="${(it.day||0)>=0?'pos':'neg'}">${(it.day||0)>=0?'+':''}${(it.day||0).toFixed(2)}</span></div>
+          <div><strong>Day High</strong><br>${(it.dayHigh??0).toFixed(2)}</div>
+          <div><strong>Day Low</strong><br>${(it.dayLow??0).toFixed(2)}</div>
+          <div><strong>52w High</strong><br>${(it.wk52H??0).toFixed(2)}</div>
+          <div><strong>52w Low</strong><br>${(it.wk52L??0).toFixed(2)}</div>
+          <div><strong>Qty</strong><br>${it.qty??0}</div>
+          <div><strong>Cost/Unit</strong><br>${(it.cost??0).toFixed(2)}</div>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button class="btn" onclick="openTicket('${it.symbol}')">Trade</button>
+          <button class="ghost-sm" onclick="arkfOpenTransfer()">Transfer</button>
+        </div>
+        <p class="sub">Prices are delayed demo quotes for UI validation.</p>
+      `;
+      openDrawer();
+    }
+
+    // Watchlist + order events
+    document.getElementById('logoutBtn').addEventListener('click', ()=>{localStorage.removeItem('arkf_token');localStorage.removeItem('arkf_profile');location.href='/'});
+    document.getElementById('addWatch').addEventListener('click', ()=>{
+      const s=($('#wlSymbol').value||'').trim().toUpperCase(); if(!s) return;
+      state.data.watch = [{symbol:s,name:s,last:10+Math.random()*50,day:(Math.random()-.5).toFixed(2)*1}, ...(state.data.watch||[])];
+      $('#wlSymbol').value=''; renderWatch();
+    });
+    document.getElementById('ordSubmit').addEventListener('click', ()=>{
+      const side=$('#ordType').value.toUpperCase();
+      const sym=($('#ordSymbol').value||'').toUpperCase();
+      const qty=parseInt($('#ordQty').value||'0',10);
+      const acct=$('#ordAccount').value;
+      const tif=$('#ordTif').value;
+      if(!sym||qty<=0) return alert('Enter symbol and quantity');
+      $('#dwTitle').textContent='Preview Order';
+      $('#dwBody').innerHTML=`
+        <p><strong>${side}</strong> ${qty} ${sym} in <strong>${acct}</strong> (TIF ${tif})</p>
+        <p class="sub">Commissions, ECN fees, and taxes may apply. Read and accept the risk disclosure before placing trades.</p>
+        <div class="row"><button class="btn" id="pvConfirm">Confirm (demo)</button><button class="ghost-sm" id="pvCancel">Cancel</button></div>`;
+      openDrawer();
+      $('#pvConfirm').onclick = ()=>{ alert('Order placed (demo)'); closeDrawer(); };
+      $('#pvCancel').onclick = closeDrawer;
+    });
+
+    // Transfers (re-usable drawer)
+    const xfer = arkfTransfersBootstrap({
+      accountsProvider: async () => {
+        // Use API accounts if available, else demo
+        try{
+          const res = await fetch(`${API}/api/accounts`, {headers:h});
+          const a = (await res.json())?.accounts;
+          if(!a?.length) throw new Error('no accounts');
+          return a;
+        }catch{
+          return demo().accounts;
+        }
+      },
+      onSuccess: (receipt) => {
+        // You could refresh local UI here or call backend again
+        document.getElementById('xferOut').textContent = `Transfer complete · Ref ${receipt.ref}`;
+      }
+    });
+
+    // Buttons that open the transfer drawer
+    document.getElementById('openTransfer').addEventListener('click', arkfOpenTransfer);
+    document.getElementById('fundTransfer').addEventListener('click', arkfOpenTransfer);
+
+    (async ()=>{
+      const data = await fetchAll();
+      state.data = data;
+      renderHoldings(); renderActivity(); renderPerf(); renderWatch();
+      document.querySelectorAll('#acctTabs .pill').forEach(b=> b.addEventListener('click', ()=> setAcct(b.dataset.acct)));
+    })();
+  </script>
+</body>
+</html>

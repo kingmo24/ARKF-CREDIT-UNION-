@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ARKF Credit Union | Overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0B5FFF" />
+  <style>
+    :root{
+      --nav:#0b1f3a;--ink:#0e1b2b;--muted:#5b6b81;--edge:#e6edf4;--bg:#f9fbff;--brand:#0B5FFF;
+      --card:#ffffff;--ok:#17B26A;--warn:#F79009;--bad:#D92D20;--chip:#eef4ff;--chipb:#d7e5ff;
+    }
+    [data-theme="dark"]{
+      --nav:#0b1f3a;--ink:#e9f1ff;--muted:#9fb0c9;--edge:#203348;--bg:#0c1a2b;--brand:#3a86ff;
+      --card:#112339;--ok:#39d98a;--warn:#F79009;--bad:#F97066;--chip:#142940;--chipb:#274766;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--ink)}
+    a{color:inherit;text-decoration:none}
+
+    /* Sidebar */
+    .sidebar{width:240px;background:color-mix(in oklab, var(--card) 94%, transparent);border-right:1px solid var(--edge);
+      position:fixed;top:0;bottom:0;left:0;padding:24px;display:flex;flex-direction:column;gap:24px}
+    .sidebar .brand{display:flex;align-items:center;gap:10px}
+    .sidebar .brand span{font-weight:800;color:#0b1f3a}
+    [data-theme="dark"] .sidebar .brand span{color:#e7f0ff}
+    .menu{display:grid;gap:10px}
+    .menu a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;font-weight:600;color:inherit}
+    .menu a:hover{background:color-mix(in oklab, var(--chip) 60%, transparent)}
+    .menu a.active{background:#e8f0ff;color:#0B5FFF}
+    [data-theme="dark"] .menu a.active{background:#132b47;color:#8ec0ff}
+
+    /* Header */
+    header{margin-left:240px;padding:12px 24px;background:var(--card);border-bottom:1px solid var(--edge);
+      display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+    .ghost{border:1px solid var(--edge);background:transparent;color:inherit;border-radius:999px;padding:8px 12px;font-weight:700;transition:.15s ease}
+    .ghost:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.06)}
+    .row{display:flex;gap:8px;align-items:center}
+    .toggle{cursor:pointer;border:1px solid var(--edge);border-radius:999px;padding:6px 10px}
+    .hamburger{display:none}
+
+    /* Main */
+    main{margin-left:240px;padding:24px;display:grid;grid-template-columns:2fr 1fr;gap:24px}
+    @media (max-width:1100px){main{grid-template-columns:1fr}}
+    @media (max-width:960px){
+      .sidebar{transform:translateX(-100%);transition:transform .25s ease}
+      .sidebar.show{transform:translateX(0)}
+      header,main{margin-left:0}
+      .hamburger{display:inline-flex}
+    }
+
+    .card{background:var(--card);border:1px solid var(--edge);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+    .card-body{padding:18px}
+    .card h3{margin:0 0 6px}
+    .sub{color:var(--muted);font-size:.9rem}
+
+    /* KPI grid */
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    @media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+    .kpi{background:linear-gradient(180deg, color-mix(in oklab, var(--chip) 55%, transparent), transparent);
+         border:1px solid var(--edge);border-radius:12px;padding:14px;transition:.15s ease}
+    .kpi:hover{transform:translateY(-1px)}
+    .kpi .label{color:var(--muted);font-size:.86rem}
+    .kpi .val{font-weight:800;font-size:1.6rem}
+
+    /* Sections & table */
+    .section{display:grid;gap:12px}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:900px){.two{grid-template-columns:1fr}}
+    .list{display:grid;gap:10px}
+    .rowline{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--edge);border-radius:10px;padding:10px}
+    .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--edge);border-radius:999px;padding:6px 10px;font-weight:700;background:var(--chip)}
+    table{width:100%;border-collapse:collapse}
+    th,td{border-bottom:1px solid var(--edge);padding:8px 6px;text-align:left}
+    th{text-transform:uppercase;font-size:.78rem;color:var(--muted)}
+
+    /* Charts */
+    canvas{width:100%;height:120px}
+
+    /* Progress */
+    .progress{position:relative;height:10px;background:color-mix(in oklab, var(--chip) 60%, transparent);border-radius:999px;overflow:hidden}
+    .progress > i{position:absolute;left:0;top:0;bottom:0;background:var(--brand)}
+
+    /* All Pages Launcher */
+    #pageGrid{display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:10px}
+    @media (max-width:1200px){#pageGrid{grid-template-columns:repeat(3,minmax(160px,1fr))}}
+    @media (max-width:840px){#pageGrid{grid-template-columns:repeat(2,minmax(160px,1fr))}}
+    @media (max-width:520px){#pageGrid{grid-template-columns:1fr}}
+    .page-btn{border:1px solid var(--edge);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;
+      background:color-mix(in oklab, var(--chip) 45%, transparent);transition:transform .06s ease, background .2s}
+    .page-btn:hover{transform:translateY(-1px);background:color-mix(in oklab, var(--chip) 70%, transparent)}
+    .page-right{margin-left:auto;color:var(--muted);font-size:.86rem}
+    .chip-btn{border:1px solid var(--edge);background:transparent;border-radius:999px;padding:6px 10px;font-weight:700;cursor:pointer}
+    .chip-btn.active{background:var(--chip);border-color:var(--chipb)}
+    .searchbox{flex:1;border:1px solid var(--edge);background:transparent;color:inherit;border-radius:10px;padding:10px}
+
+    /* Skeleton */
+    .skeleton{background:linear-gradient(90deg, rgba(0,0,0,.04), rgba(0,0,0,.06), rgba(0,0,0,.04)); background-size:200% 100%; animation:sh 1.2s infinite}
+    @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div style="width:28px;height:28px;border-radius:6px;background:#0B5FFF;display:grid;place-items:center;color:#fff;font-weight:800">A</div>
+      <span>ARKF Credit Union</span>
+    </div>
+    <nav class="menu" id="sideNav" aria-label="Primary">
+      <a href="transactions.html" data-key="spending">💳 Spending</a>
+      <a href="dashboard.html"    data-key="overview">📊 Overview</a>
+      <a href="cards.html"        data-key="cards">💼 Cards</a>
+      <a href="investing.html"    data-key="investing">📈 Investing</a>
+      <a href="move-money.html"   data-key="move">💸 Move Money</a>
+      <a href="analytics.html"    data-key="analytics">📈 Analytics</a>
+      <a href="statements.html"   data-key="statements">📄 Statements</a>
+      <a href="business.html"     data-key="business">🏢 Business</a>
+      <a href="insurance.html"    data-key="insurance">🛡️ Insurance</a>
+      <a href="credit-score.html" data-key="credit">🏦 Credit Score</a>
+      <a href="settings.html"     data-key="settings">⚙ Settings</a>
+      <a href="tools.html"        data-key="tools">🧮 Tools</a>
+      <a href="member.html"       data-key="member">👤 Member</a>
+    </nav>
+  </aside>
+
+  <!-- Header -->
+  <header>
+    <div class="row">
+      <button class="hamburger toggle" id="openSide" aria-label="Open menu">☰</button>
+      <button class="toggle" id="themeToggle">🌓</button>
+      <span class="pill" id="todayChip">—</span>
+    </div>
+    <div class="row">
+      <a class="ghost" href="#all-pages" onclick="document.getElementById('pageSearch')?.focus()">All pages</a>
+      <a class="ghost" href="transactions.html">Spending</a>
+      <a class="ghost" href="member.html">Member</a>
+      <a class="ghost" href="move-money.html">Move Money</a>
+      <a class="ghost" href="tools.html">Tools</a>
+      <button class="ghost" id="logoutBtn">Sign out</button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main>
+    <section class="section">
+      <div class="kpis">
+        <div class="kpi"><div class="label">Net worth</div><div class="val" id="kpiNet">$—</div></div>
+        <div class="kpi"><div class="label">Spendable balance</div><div class="val" id="kpiSpend">$—</div></div>
+        <div class="kpi"><div class="label">Spending (30d)</div><div class="val" id="kpiOut">$—</div></div>
+        <div class="kpi"><div class="label">Income (30d)</div><div class="val" id="kpiIn">$—</div></div>
+      </div>
+
+      <div class="two">
+        <!-- Mortgage & HELOC -->
+        <div class="card">
+          <div class="card-body">
+            <h3>🏠 Mortgage & HELOC</h3>
+            <p class="sub">Track balances, rates, next payments, and amortization.</p>
+
+            <div class="list" id="mtgList">
+              <div class="rowline skeleton" style="height:56px"></div>
+              <div class="rowline skeleton" style="height:56px"></div>
+              <div class="rowline skeleton" style="height:56px"></div>
+            </div>
+
+            <div style="margin-top:10px">
+              <div class="row" style="justify-content:space-between;align-items:center">
+                <span class="sub">Amortization progress</span>
+                <span id="amortPct" class="sub">—</span>
+              </div>
+              <div class="progress" aria-label="Amortization progress">
+                <i id="amortBar" style="width:0%"></i>
+              </div>
+            </div>
+
+            <div style="margin-top:10px">
+              <canvas id="amortChart" width="700" height="120" aria-label="Amortization / balance trend"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Business Dashboard -->
+        <div class="card">
+          <div class="card-body">
+            <h3>💼 Business Dashboard</h3>
+            <p class="sub">Month-to-date performance and runway indicators.</p>
+
+            <div class="list">
+              <div class="rowline"><span>Revenue (MTD)</span><strong id="bizRevenue">$—</strong></div>
+              <div class="rowline"><span>Expenses (MTD)</span><strong id="bizExpenses">$—</strong></div>
+              <div class="rowline"><span>P&amp;L (MTD)</span><strong id="bizPnL">$—</strong></div>
+              <div class="rowline"><span>Unpaid invoices</span><strong id="bizAR">$—</strong></div>
+              <div class="rowline"><span>GST/HST set-aside (est.)</span><strong id="bizTax">$—</strong></div>
+            </div>
+
+            <div style="margin-top:10px">
+              <canvas id="revChart" width="700" height="120" aria-label="Revenue sparkline"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 👤 Your membership teaser -->
+      <div class="card">
+        <div class="card-body">
+          <h3>👤 Your membership</h3>
+          <p class="sub">Ownership share, dividends & disclosures (demo).</p>
+          <div class="row" style="gap:10px;flex-wrap:wrap">
+            <span class="pill">Member ID: <strong id="mbrId">M-100492</strong></span>
+            <span class="pill">Tier: <strong id="mbrTier">Gold</strong></span>
+            <span class="pill">Ownership: <strong id="mbrOwn">1.28%</strong></span>
+          </div>
+          <div class="row" style="justify-content:flex-end;margin-top:10px">
+            <a class="ghost" href="member.html">Open Member Dashboard →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🛡️ Insurance matrix -->
+      <div class="card">
+        <div class="card-body">
+          <h3>🛡️ Insurance matrix</h3>
+          <p class="sub">All active policies at a glance. <a class="ghost" href="insurance.html">Open Insurance</a></p>
+          <div class="row" style="gap:10px;margin:8px 0;flex-wrap:wrap">
+            <span class="pill">Total coverage: <strong id="insTotal">$—</strong></span>
+            <span class="pill">Monthly premiums: <strong id="insPrem">$—</strong></span>
+            <span class="pill">Next renewal: <strong id="insNext">—</strong></span>
+          </div>
+          <div style="overflow:auto">
+            <table id="insTbl">
+              <thead>
+                <tr>
+                  <th>Policy #</th><th>Type</th><th>Coverage</th><th>Premium</th><th>Deductible</th><th>Renews</th><th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="7"><div class="rowline skeleton" style="height:46px"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🔗 All pages launcher -->
+      <div class="card" id="all-pages">
+        <div class="card-body">
+          <h3>🔗 All pages</h3>
+          <p class="sub">Everything in one place. Filter by group or press <kbd>/</kbd> to search.</p>
+
+          <div class="row" style="gap:8px;flex-wrap:wrap;margin:8px 0 10px">
+            <button class="chip-btn active" data-group="">All</button>
+            <button class="chip-btn" data-group="Core">Core</button>
+            <button class="chip-btn" data-group="Applications">Applications</button>
+            <button class="chip-btn" data-group="Support">Support</button>
+            <button class="chip-btn" data-group="Info">Info</button>
+            <button class="chip-btn" data-group="Legal">Legal</button>
+            <button class="chip-btn" data-group="System">System</button>
+            <input id="pageSearch" class="searchbox" placeholder="Search pages…" aria-label="Search pages"/>
+            <span class="pill" id="pageCount">—</span>
+          </div>
+
+          <div id="pageGrid" role="list" aria-label="All app pages">
+            <!-- filled by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent activity -->
+      <div class="card">
+        <div class="card-body">
+          <h3>Recent activity</h3>
+          <div id="txList" class="list">
+            <div class="rowline skeleton" style="height:52px"></div>
+            <div class="rowline skeleton" style="height:52px"></div>
+            <div class="rowline skeleton" style="height:52px"></div>
+          </div>
+          <div class="row" style="justify-content:flex-end;margin-top:10px">
+            <a class="ghost" href="transactions.html">View all</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right column -->
+    <aside class="section">
+      <div class="card">
+        <div class="card-body">
+          <h3>Accounts</h3>
+          <ul id="acctList" class="sub" style="padding-left:18px;margin:8px 0"></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3>Spending trend (12d)</h3>
+          <canvas id="spendChart" width="600" height="120" aria-label="Spending trend"></canvas>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 🔒 Auth guard -->
+  <script src="auth-guard.js"></script>
+
+  <script>
+    const API = "https://arkf-backend-5bw2a4gdta-nn.a.run.app";
+    const token = localStorage.getItem('arkf_token');
+
+    // Helpers
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('arkf_theme') || 'light';
+    root.setAttribute('data-theme', savedTheme);
+    const $  = (s,r=document)=> r.querySelector(s);
+    const $$ = (s,r=document)=> [...r.querySelectorAll(s)];
+
+    $('#themeToggle').addEventListener('click', ()=>{
+      const t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', t);
+      localStorage.setItem('arkf_theme', t);
+    });
+    $('#openSide')?.addEventListener('click', ()=> $('#sidebar').classList.toggle('show'));
+
+    // Sidebar active marker
+    (function markActiveSidebar(){
+      const nav = document.getElementById('sideNav'); if(!nav) return;
+      const file = (location.pathname.split('/').pop() || 'dashboard.html').toLowerCase();
+      const map  = {
+        'transactions.html': 'spending',
+        'dashboard.html':    'overview',
+        'cards.html':        'cards',
+        'investing.html':    'investing',
+        'move-money.html':   'move',
+        'settings.html':     'settings',
+        'tools.html':        'tools',
+        'analytics.html':    'analytics',
+        'statements.html':   'statements',
+        'business.html':     'business',
+        'insurance.html':    'insurance',
+        'credit-score.html': 'credit',
+        'member.html':       'member',
+        '':                  'overview',
+        'index.html':        'overview'
+      };
+      const key = map[file] || map['index.html'];
+      nav.querySelectorAll('a').forEach(a => {
+        const isActive = a.dataset.key === key;
+        a.classList.toggle('active', isActive);
+        if(isActive) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      });
+    })();
+
+    // Header chip
+    $('#todayChip').textContent =
+      new Date().toLocaleDateString('en-CA',{weekday:'long', year:'numeric', month:'long', day:'numeric'});
+
+    function fmt(n){return Number(n||0).toLocaleString('en-CA',{style:'currency',currency:'CAD'})}
+    function iconFor(desc){
+      const d=(desc||'').toLowerCase();
+      if(/mortgage/.test(d)) return '🏠';
+      if(/heloc|home equity/.test(d) || /\bloc\b/.test(d)) return '🏠';
+      if(/business|stripe|square|invoice|payout/.test(d)) return '💼';
+      if(/visa|card|payment/.test(d)) return '💳';
+      if(/dividend|fund|tfsa|rrsp/.test(d)) return '📈';
+      if(/uber|ride/.test(d)) return '🚕';
+      if(/gas|petro|shell|esso/.test(d)) return '⛽';
+      if(/netflix|apple|roku|spotify|crave/.test(d)) return '📺';
+      if(/grocery|metro|loblaws|sobeys|no frills|food|wendy/.test(d)) return '🛒';
+      if(/fee|nsf|charge|interest/.test(d)) return '🏦';
+      return '🏷️';
+    }
+
+    // Demo fallbacks
+    function demoData(){
+      const accounts=[
+        { id:'CHK-001', balance:3250.11, type:'Chequing',     name:'Everyday Chequing', currency:'CAD' },
+        { id:'SAV-002', balance:18450.00, type:'Savings',      name:'High-Interest Savings', currency:'CAD' },
+        { id:'CC-003',  balance:-812.59,  type:'Credit Card',  name:'ARKF Visa Infinite', currency:'CAD', minDue:35, statementBalance:812.59, dueDate:'2025-11-07' },
+        { id:'INV-004', balance:12500.00, type:'Investment',   name:'Direct Investing', currency:'CAD' },
+        { id:'MTG-900', balance:-418250.00, type:'Mortgage', name:'Mortgage · 2.79% fixed', rate:2.79, pmt:1850.00, next:'2025-11-01', origYears:25, start:'2021-06-01' },
+        { id:'HELOC-901', balance:-18250.00, type:'HELOC', name:'Home Equity LOC', rate:7.20, minPmt:125.00, next:'2025-11-03', limit:150000 },
+        { id:'PLOC-902', balance:-5200.00, type:'Personal LOC', name:'Personal LOC', rate:10.75, minPmt:90.00, next:'2025-11-05', limit:15000 },
+        { id:'BCH-100', balance:21450.15, type:'Business Chequing', name:'ARKF Biz Chequing', currency:'CAD' },
+        { id:'BSV-101', balance:60500.00, type:'Business Savings',  name:'ARKF Biz Savings',  currency:'CAD' },
+        { id:'BCC-300', balance:-2312.88, type:'Business Credit',   name:'ARKF Biz Visa',     currency:'CAD', limit:15000 }
+      ];
+      const now = Date.now();
+      const tx = [
+        { accountId:'MTG-900', desc:'Mortgage payment', date:new Date(now-0*864e5).toISOString(), amount:-1850.00 },
+        { accountId:'HELOC-901', desc:'HELOC draw', date:new Date(now-0*864e5).toISOString(), amount:+1500.00 },
+        { accountId:'BCH-100', desc:'Stripe payout', date:new Date(now-0*864e5).toISOString(), amount:+1325.72 },
+        { accountId:'BCC-300', desc:'SaaS subscription', date:new Date(now-0*864e5).toISOString(), amount:-29.00 },
+        { accountId:'CHK-001', desc:'Metro Groceries', date:new Date(now-1*864e5).toISOString(), amount:-82.14 },
+        { accountId:'CC-003',  desc:'Netflix', date:new Date(now-2*864e5).toISOString(), amount:-16.99 },
+        { accountId:'INV-004', desc:'Dividend credit', date:new Date(now-3*864e5).toISOString(), amount:+9.22 },
+      ];
+      return {accounts, tx};
+    }
+
+    function demoInsurance(){
+      return {
+        policies:[
+          { id:'HOM-987654', type:'Home', coverage:650000, premium:112.50, ded:1000, renew:'2026-01-12', status:'Active' },
+          { id:'AUT-123456', type:'Auto', coverage:2000000, premium:86.90,  ded:500,  renew:'2025-12-02', status:'Active' },
+          { id:'LIF-777333', type:'Life', coverage:250000,  premium:42.00,  ded:0,    renew:'2030-05-01', status:'Active' },
+        ]
+      }
+    }
+
+    async function getData(){
+      try{
+        const headers = token ? { Authorization:'Bearer '+token } : {};
+        const [accRes, txRes] = await Promise.all([
+          fetch(`${API}/api/accounts`, { headers }),
+          fetch(`${API}/api/transactions?limit=200`, { headers })
+        ]);
+        const accounts = (await accRes.json())?.accounts ?? [];
+        const tx = (await txRes.json())?.transactions ?? [];
+        if(!accounts.length && !tx.length) throw new Error('empty');
+        return {accounts, tx};
+      }catch{
+        return demoData();
+      }
+    }
+
+    async function getInsurance(){
+      try{
+        const headers = token ? { Authorization:'Bearer '+token } : {};
+        const res = await fetch(`${API}/api/insurance`, { headers });
+        const json = await res.json();
+        if(!json?.policies?.length) throw new Error('empty');
+        return json;
+      }catch{
+        return demoInsurance();
+      }
+    }
+
+    function drawLineArea(canvasId, arr){
+      const el = document.getElementById(canvasId);
+      if(!el) return;
+      const ctx = el.getContext('2d');
+      const w=ctx.canvas.width, h=ctx.canvas.height, pad=12;
+      const max=Math.max(1,...arr);
+      ctx.clearRect(0,0,w,h);
+      ctx.beginPath();
+      arr.forEach((v,i)=> {
+        const x = pad + (i*(w-2*pad)/(arr.length-1));
+        const y = h-pad - (v/max)*(h-2*pad);
+        i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+      });
+      ctx.lineWidth=2;
+      ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--brand').trim()||'#0B5FFF';
+      ctx.stroke();
+      ctx.lineTo(w-pad,h-pad); ctx.lineTo(pad,h-pad); ctx.closePath();
+      ctx.globalAlpha=.1; ctx.fillStyle=ctx.strokeStyle; ctx.fill(); ctx.globalAlpha=1;
+    }
+
+    function amortizationProgress(startISO, years){
+      if(!startISO||!years) return 0;
+      const start = new Date(startISO);
+      const end = new Date(startISO); end.setFullYear(end.getFullYear()+years);
+      const now = new Date();
+      const pct = (now - start) / (end - start);
+      return Math.max(0, Math.min(1, pct));
+    }
+
+    function monthRange(){
+      const d=new Date(); const from = new Date(d.getFullYear(), d.getMonth(), 1);
+      const to = new Date(d.getFullYear(), d.getMonth()+1, 0, 23,59,59);
+      return {from, to};
+    }
+
+    function isMTD(dateStr){
+      const t=new Date(dateStr).getTime();
+      const {from,to} = monthRange();
+      return t>=from.getTime() && t<=to.getTime();
+    }
+
+    function spendSeries12d(tx){
+      const days = Array.from({length:12}, (_,i)=> { const d=new Date(); d.setDate(d.getDate()-(11-i)); return d.toISOString().slice(0,10); });
+      return days.map(d => tx.filter(t => t.amount<0 && (t.date||'').slice(0,10)===d).reduce((s,t)=>s+Math.abs(t.amount),0));
+    }
+
+    // ---- Boot all data + render UI ----
+    (async ()=>{
+      const [{accounts, tx}, insurance] = await Promise.all([getData(), getInsurance()]);
+
+      // Derived values
+      const cashLike = accounts.filter(a=>/chequ|saving/i.test(a.type||a.name)).reduce((s,a)=>s+(a.balance||0),0);
+      const invest   = accounts.filter(a=>/invest/i.test(a.type||'')).reduce((s,a)=>s+(a.balance||0),0);
+      const debts    = accounts.filter(a=>/credit|mortgage|loc|heloc|loan|business credit/i.test(a.type||'')).reduce((s,a)=>s+(a.balance||0),0);
+      const net      = cashLike + invest + debts;
+
+      // KPI spending/income 30d
+      const last30 = (tx||[]).filter(t => new Date(t.date) >= new Date(Date.now()-30*86400000));
+      const out30  = last30.filter(t=>t.amount<0).reduce((s,t)=>s+Math.abs(t.amount),0);
+      const in30   = last30.filter(t=>t.amount>0).reduce((s,t)=>s+t.amount,0);
+      const cheq   = accounts.find(a=>/chequ/i.test(a.type||a.name)) || accounts[0];
+
+      $('#kpiNet').textContent   = fmt(net);
+      $('#kpiSpend').textContent = fmt(cheq?.balance||0);
+      $('#kpiOut').textContent   = fmt(out30);
+      $('#kpiIn').textContent    = fmt(in30);
+
+      // Accounts list
+      $('#acctList').innerHTML = accounts.map(a=>`<li>${a.name} — <strong>${fmt(a.balance)}</strong></li>`).join('');
+
+      // Recent activity (7)
+      const rows = [...tx].sort((a,b)=> new Date(b.date)-new Date(a.date)).slice(0,7);
+      $('#txList').innerHTML = rows.map(t=>`
+        <div class="rowline">
+          <div class="row" style="gap:10px">
+            <span>${iconFor(t.desc||t.meta||'')}</span>
+            <div>
+              <div style="font-weight:700">${t.desc||'Transaction'}</div>
+              <div class="sub">${new Date(t.date).toLocaleString('en-CA')} · ${(accounts.find(a=>a.id===t.accountId)||{}).name||'—'}</div>
+            </div>
+          </div>
+          <strong class="${t.amount<0?'':'pos'}">${fmt(t.amount)}</strong>
+        </div>
+      `).join('');
+
+      // Mortgage, HELOC, PLOC
+      const mtg   = accounts.find(a=>/mortgage/i.test(a.type||'')) || {};
+      const heloc = accounts.find(a=>/heloc/i.test(a.type||'')) || {};
+      const ploc  = accounts.find(a=>/personal\s*loc|ploc/i.test(a.type||'')) || {};
+
+      const prepayRoom = Math.max(0, Math.abs(mtg.balance||0)*0.20);
+      const amortPct = amortizationProgress(mtg.start || '2021-06-01', mtg.origYears || 25);
+
+      $('#mtgList').innerHTML = `
+        <div class="rowline">
+          <div>
+            <div><strong>${mtg.name||'Mortgage'}</strong></div>
+            <div class="sub">Rate ${(mtg.rate!=null? mtg.rate.toFixed(2)+'%' : '—')} · Next ${ mtg.next ? new Date(mtg.next).toLocaleDateString('en-CA') : '—' }</div>
+          </div>
+          <div style="text-align:right">
+            <div><strong>${fmt(mtg.balance||0)}</strong></div>
+            <div class="sub">Payment ${ mtg.pmt ? fmt(mtg.pmt) : '—' }</div>
+          </div>
+        </div>
+
+        <div class="rowline">
+          <div>
+            <div><strong>${heloc.name||'HELOC'}</strong></div>
+            <div class="sub">Rate ${(heloc.rate!=null? heloc.rate.toFixed(2)+'%' : '—')} · Limit ${ heloc.limit? fmt(heloc.limit):'—' }</div>
+          </div>
+          <div style="text-align:right">
+            <div><strong>${fmt(heloc.balance||0)}</strong></div>
+            <div class="sub">Min payment ${ heloc.minPmt ? fmt(heloc.minPmt) : '—' }</div>
+          </div>
+        </div>
+
+        <div class="rowline">
+          <div>
+            <div><strong>${ploc.name||'Personal LOC'}</strong></div>
+            <div class="sub">Rate ${(ploc.rate!=null? ploc.rate.toFixed(2)+'%' : '—')} · Limit ${ ploc.limit? fmt(ploc.limit):'—' }</div>
+          </div>
+          <div style="text-align:right">
+            <div><strong>${fmt(ploc.balance||0)}</strong></div>
+            <div class="sub">Min payment ${ ploc.minPmt ? fmt(ploc.minPmt) : '—' }</div>
+          </div>
+        </div>
+
+        <div class="rowline">
+          <span>Prepayment room (est. 20% of principal)</span>
+          <strong>${fmt(prepayRoom)}</strong>
+        </div>
+      `;
+
+      $('#amortPct').textContent = Math.round(amortPct*100) + '%';
+      $('#amortBar').style.width = (amortPct*100) + '%';
+
+      // Amort/balance sparkline (demo)
+      const baseBal = Math.abs(mtg.balance||420000);
+      const seriesAmort = Array.from({length:12}, (_,i)=> Math.max(0, baseBal * (1 - 0.06*(i/11))));
+      drawLineArea('amortChart', seriesAmort);
+
+      // Business dashboard (MTD)
+      const isBiz = id => /BCH-100|BSV-101|BCC-300/.test(id||'');
+      const mtdBiz = (tx||[]).filter(t=> isMTD(t.date) && isBiz(t.accountId));
+      const revenue = mtdBiz.filter(t=> t.amount>0).reduce((s,t)=>s+(+t.amount||0),0);
+      const expenses = mtdBiz.filter(t=> t.amount<0).reduce((s,t)=>s+Math.abs(+t.amount||0),0);
+      const pnl = revenue - expenses;
+
+      // Unpaid invoices (demo)
+      const recentBiz = (tx||[]).filter(t=> isBiz(t.accountId) && new Date(t.date) >= new Date(Date.now()-45*86400000));
+      const payouts = recentBiz.filter(t=> /(stripe|square) payout/i.test(t.desc||'') && t.amount>0);
+      const avgPayout = payouts.length ? payouts.reduce((s,t)=>s+t.amount,0)/payouts.length : 650;
+      const AR = Math.max(0, Math.round(avgPayout * Math.min(4, Math.floor(Math.random()*5))));
+
+      // GST/HST set-aside (13% of 60% of revenue as a demo)
+      const taxableRev = revenue * 0.60;
+      const gstHst = taxableRev * 0.13;
+
+      $('#bizRevenue').textContent = fmt(revenue);
+      $('#bizExpenses').textContent= fmt(expenses);
+      $('#bizPnL').textContent     = (pnl>=0? '+' : '−') + fmt(Math.abs(pnl)).replace('$','$');
+      $('#bizAR').textContent      = fmt(AR);
+      $('#bizTax').textContent     = fmt(gstHst);
+
+      // Revenue sparkline (last 12 days)
+      const days = Array.from({length:12}, (_,i)=> { const d=new Date(); d.setDate(d.getDate()-(11-i)); return d.toISOString().slice(0,10); });
+      const revSeries = days.map(d => (tx||[]).filter(t => (t.amount>0) && isBiz(t.accountId) && (t.date||'').slice(0,10)===d).reduce((s,t)=>s+t.amount,0));
+      drawLineArea('revChart', revSeries);
+
+      // Spending trend (12d)
+      drawLineArea('spendChart', spendSeries12d(tx));
+
+      // 🛡️ Insurance matrix render
+      (function renderInsurance(){
+        const pol = (insurance.policies||[]).slice().sort((a,b)=> new Date(a.renew)-new Date(b.renew));
+        const tbody = document.querySelector('#insTbl tbody');
+        if(!pol.length){
+          tbody.innerHTML = `<tr><td colspan="7" class="sub">No policies found.</td></tr>`;
+          $('#insTotal').textContent = fmt(0);
+          $('#insPrem').textContent  = fmt(0);
+          $('#insNext').textContent  = '—';
+          return;
+        }
+        const totalCoverage = pol.reduce((s,p)=> s+(+p.coverage||0),0);
+        const monthlyPrem   = pol.reduce((s,p)=> s+(+p.premium||0),0);
+        const nextRenew     = pol[0]?.renew ? new Date(pol[0].renew).toLocaleDateString('en-CA') : '—';
+
+        $('#insTotal').textContent = fmt(totalCoverage);
+        $('#insPrem').textContent  = fmt(monthlyPrem) + '/mo';
+        $('#insNext').textContent  = nextRenew;
+
+        tbody.innerHTML = pol.map(p=>`
+          <tr>
+            <td>${p.id}</td>
+            <td>${p.type||'—'}</td>
+            <td>${fmt(p.coverage)}</td>
+            <td>${fmt(p.premium)}/mo</td>
+            <td>${fmt(p.ded||0)}</td>
+            <td>${p.renew ? new Date(p.renew).toLocaleDateString('en-CA') : '—'}</td>
+            <td>${p.status||'—'}</td>
+          </tr>
+        `).join('');
+      })();
+    })();
+
+    // ---- All-pages launcher (search + group filter) ----
+    const PAGES = [
+      // Core banking
+      {href:'dashboard.html',          label:'Overview',              icon:'📊', group:'Core'},
+      {href:'transactions.html',       label:'Spending',              icon:'💳', group:'Core'},
+      {href:'move-money.html',         label:'Move Money',            icon:'💸', group:'Core'},
+      {href:'cards.html',              label:'Cards',                 icon:'💼', group:'Core'},
+      {href:'investing.html',          label:'Investing',             icon:'📈', group:'Core'},
+      {href:'analytics.html',          label:'Analytics',             icon:'📈', group:'Core'},
+      {href:'business.html',           label:'Business',              icon:'🏢', group:'Core'},
+      {href:'insurance.html',          label:'Insurance',             icon:'🛡️', group:'Core'},
+      {href:'credit-score.html',       label:'Credit Score',          icon:'🏦', group:'Core'},
+      {href:'statements.html',         label:'Statements',            icon:'📄', group:'Core'},
+      {href:'tools.html',              label:'Tools',                 icon:'🧮', group:'Core'},
+      {href:'budgets.html',            label:'Budgets',               icon:'🧭', group:'Core'},
+      {href:'member.html',             label:'Member',                icon:'👤', group:'Core'},
+      {href:'settings.html',           label:'Settings',              icon:'⚙️', group:'Core'},
+
+      // Onboarding / applications
+      {href:'apply-account.html',      label:'Apply: Account',        icon:'📝', group:'Applications'},
+      {href:'apply-loan.html',         label:'Apply: Loan',           icon:'📝', group:'Applications'},
+      {href:'mortgage-preapproval.html',label:'Mortgage Preapproval', icon:'🏠', group:'Applications'},
+
+      // Service / support
+      {href:'messages.html',           label:'Messages',              icon:'💬', group:'Support'},
+      {href:'notifications.html',      label:'Notifications',         icon:'🔔', group:'Support'},
+      {href:'disputes.html',           label:'Disputes',              icon:'🚩', group:'Support'},
+      {href:'documents.html',          label:'Documents',             icon:'📁', group:'Support'},
+      {href:'scheduled.html',          label:'Scheduled Transfers',   icon:'⏰', group:'Support'},
+      {href:'beneficiaries.html',      label:'Beneficiaries',         icon:'👥', group:'Support'},
+      {href:'export.html',             label:'Export',                icon:'📤', group:'Support'},
+      {href:'profile.html',            label:'Profile',               icon:'🪪', group:'Support'},
+
+      // Info / marketing
+      {href:'index.html',              label:'Home',                  icon:'🏠', group:'Info'},
+      {href:'about.html',              label:'About',                 icon:'ℹ️', group:'Info'},
+      {href:'branches.html',           label:'Branches',              icon:'📍', group:'Info'},
+      {href:'rates-fees.html',         label:'Rates & Fees',          icon:'💱', group:'Info'},
+      {href:'referrals.html',          label:'Referrals',             icon:'🎁', group:'Info'},
+      {href:'faq.html',                label:'FAQ',                   icon:'❓', group:'Info'},
+
+      // Legal / compliance
+      {href:'privacy.html',            label:'Privacy',               icon:'🔒', group:'Legal'},
+      {href:'security.html',           label:'Security',              icon:'🛡️', group:'Legal'},
+      {href:'accessibility.html',      label:'Accessibility',         icon:'♿',  group:'Legal'},
+      {href:'terms.html',              label:'Terms',                 icon:'📜', group:'Legal'},
+      {href:'tax-forms.html',          label:'Tax Forms',             icon:'🧾', group:'Legal'},
+
+      // System
+      {href:'login.html',              label:'Login',                 icon:'🔑', group:'System'},
+      {href:'404.html',                label:'404',                   icon:'🚧', group:'System'},
+      {href:'500.html',                label:'500',                   icon:'🚧', group:'System'},
+      {href:'maintenance.html',        label:'Maintenance',           icon:'🧰', group:'System'}
+    ];
+
+    function pageBadge(p){
+      return `<a role="listitem" class="page-btn" href="${p.href}">
+                <span style="font-size:1.1rem">${p.icon||'🔗'}</span>
+                <span style="font-weight:800">${p.label}</span>
+                <span class="page-right">${p.group}</span>
+              </a>`;
+    }
+
+    let PAGE_GROUP_FILTER = '';
+    function renderAllPages(q=''){
+      const grid = document.getElementById('pageGrid');
+      if(!grid) return;
+      const term = (q||'').toLowerCase().trim();
+      const list = PAGES.filter(p =>
+        (!PAGE_GROUP_FILTER || p.group===PAGE_GROUP_FILTER) &&
+        (!term || p.label.toLowerCase().includes(term) || p.group.toLowerCase().includes(term) || p.href.toLowerCase().includes(term))
+      );
+      grid.innerHTML = list.map(pageBadge).join('') || `<div class="sub">No matches.</div>`;
+      const c = document.getElementById('pageCount');
+      if(c) c.textContent = `${list.length} / ${PAGES.length}`;
+    }
+
+    (function initAllPages(){
+      renderAllPages('');
+      const input = document.getElementById('pageSearch');
+      input?.addEventListener('input', e => renderAllPages(e.target.value));
+      // Group chips
+      $$('.chip-btn').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          $$('.chip-btn').forEach(b=>b.classList.remove('active'));
+          btn.classList.add('active');
+          PAGE_GROUP_FILTER = btn.dataset.group || '';
+          renderAllPages(input?.value||'');
+        });
+      });
+      // Keyboard: / focuses search
+      document.addEventListener('keydown', e=>{
+        if(e.key==='/' && document.activeElement.tagName!=='INPUT'){
+          e.preventDefault(); input?.focus();
+        }
+      });
+    })();
+
+    // Session/controls
+    document.getElementById('logoutBtn').addEventListener('click', ()=>{
+      localStorage.removeItem('arkf_token'); localStorage.removeItem('arkf_profile'); location.href='/';
+    });
+  </script>
+</body>
+</html>

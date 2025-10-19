@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ARKF Credit Union | Member</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0B5FFF" />
+  <link rel="stylesheet" href="app.css"/>
+
+  <style>
+    .container{max-width:1200px;margin:0 auto;padding:0 16px}
+    header{backdrop-filter:saturate(1.1) blur(6px)}
+    main{margin-left:240px;padding:24px}
+    @media (max-width:960px){main{margin-left:0}}
+
+    .card{background:var(--card);border:1px solid var(--edge);border-radius:16px;box-shadow:0 6px 28px rgba(0,0,0,.06)}
+    .card-body{padding:18px 18px 20px}
+
+    .hero{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .id-chip{display:flex;gap:10px;align-items:center;border:1px solid var(--edge);border-radius:999px;padding:8px 12px}
+    .big{font-size:2.1rem;font-weight:800;letter-spacing:-.01em}
+    .muted{color:var(--muted)}
+    .pill{border:1px solid var(--edge);border-radius:999px;padding:6px 10px;font-weight:700}
+    .cta{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
+    .cta:hover{filter:brightness(.96)}
+
+    .grid{display:grid;gap:16px}
+    .grid-2{grid-template-columns:1.6fr 1fr}
+    .grid-3{grid-template-columns:1fr 1fr 1fr}
+    @media (max-width:1100px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+    .widget{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:16px;box-shadow:0 6px 24px rgba(0,0,0,.05)}
+    .widget h4{margin:0 0 8px}
+    .kpi{display:flex;gap:12px;align-items:center}
+    .kpi .num{font-size:1.6rem;font-weight:800}
+
+    .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .legend .item{display:flex;gap:8px;align-items:center;border:1px solid var(--edge);border-radius:999px;padding:6px 10px}
+    .legend .swatch{width:12px;height:12px;border-radius:3px;background:var(--edge)}
+
+    canvas{width:100%;height:240px}
+    .spark{height:120px}
+
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px 12px;border-bottom:1px solid var(--edge);text-align:left}
+    th{font-size:.88rem;color:var(--muted);font-weight:700}
+
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 0}
+    .ghost-sm{border:1px solid var(--edge);background:transparent;border-radius:10px;padding:8px 10px;font-weight:700;cursor:pointer}
+    .ghost-sm:hover{background:color-mix(in oklab, var(--chip) 50%, transparent)}
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div style="width:28px;height:28px;border-radius:6px;background:#0B5FFF;display:grid;place-items:center;color:#fff;font-weight:800">A</div>
+      <span>ARKF Credit Union</span>
+    </div>
+    <nav class="menu" id="sideNav" aria-label="Primary">
+      <a href="transactions.html" data-key="spending">💳 Spending</a>
+      <a href="dashboard.html"    data-key="overview">📊 Overview</a>
+      <a href="cards.html"        data-key="cards">💼 Cards</a>
+      <a href="investing.html"    data-key="investing">📈 Investing</a>
+      <a href="move-money.html"   data-key="move">💸 Move Money</a>
+      <a href="statements.html"   data-key="statements">📄 Statements</a>
+      <a href="business.html"     data-key="business">🏢 Business</a>
+      <a href="settings.html"     data-key="settings">⚙ Settings</a>
+      <a href="tools.html"        data-key="tools">🧮 Tools</a>
+      <a href="member.html"       data-key="member">👤 Member</a>
+    </nav>
+  </aside>
+
+  <!-- Header -->
+  <header>
+    <div class="row container" style="justify-content:space-between;align-items:center;gap:12px">
+      <div class="row" style="gap:8px;align-items:center">
+        <button class="hamburger toggle" id="openSide" aria-label="Open menu">☰</button>
+        <button class="toggle" id="themeToggle" title="Toggle theme (T)">🌓</button>
+        <span class="chip" id="todayChip">—</span>
+      </div>
+      <div class="row" style="gap:10px;align-items:center">
+        <a class="ghost" href="dashboard.html">Dashboard</a>
+        <button class="ghost" id="logoutBtn">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main>
+    <div class="container grid grid-2">
+      <section class="card">
+        <div class="card-body">
+          <div class="hero">
+            <div>
+              <div class="muted">Member</div>
+              <div class="big" id="memberName">—</div>
+              <div class="toolbar">
+                <span class="id-chip"><strong id="memberId">—</strong><span class="muted"> · Since <span id="memberSince">—</span></span></span>
+                <span class="pill">Tier: <strong id="memberTier">—</strong></span>
+                <span class="pill">Status: <strong id="memberStatus">—</strong></span>
+              </div>
+            </div>
+            <div class="kpi">
+              <div>
+                <div class="muted">Ownership Share</div>
+                <div class="num big" id="ownPct">—</div>
+              </div>
+              <button class="cta" id="buyMore">Buy More Shares</button>
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-top:16px">
+            <div class="widget">
+              <h4>Ownership breakdown</h4>
+              <canvas id="donutOwnership" width="600" height="240" aria-label="Ownership donut"></canvas>
+              <div class="legend" id="ownLegend"></div>
+            </div>
+            <div class="widget">
+              <h4>Patronage dividends (last 6 yrs)</h4>
+              <canvas id="barDividends" width="600" height="240" aria-label="Dividends bar"></canvas>
+              <p class="muted" id="divNote" style="margin:8px 0 0"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="grid">
+        <div class="widget">
+          <h4>Capital & Liquidity Snapshot</h4>
+          <canvas id="stackedCapital" width="600" height="200" class="spark" aria-label="Capital stacked"></canvas>
+          <div class="legend" id="capLegend"></div>
+          <p class="muted" style="margin-top:8px">Target ratios vs. actuals (demo).</p>
+        </div>
+        <div class="widget">
+          <h4>Member perks</h4>
+          <ul class="muted" id="perks" style="padding-left:18px;margin:6px 0"></ul>
+        </div>
+      </aside>
+    </div>
+
+    <div class="container" style="margin-top:18px">
+      <section class="card">
+        <div class="card-body">
+          <div class="row" style="justify-content:space-between;align-items:center;gap:10px">
+            <h3 style="margin:0">Credit Union Matrices — Full Disclosure</h3>
+            <div class="row" style="gap:8px">
+              <button class="ghost-sm" id="exportDisclosure">Export CSV</button>
+              <button class="ghost-sm" id="printBtn">Print</button>
+            </div>
+          </div>
+
+          <div class="grid grid-3" style="margin-top:14px">
+            <div class="widget">
+              <h4>Assets / Liabilities Mix</h4>
+              <canvas id="barALM" width="600" height="200" class="spark" aria-label="ALM bar"></canvas>
+              <div class="legend" id="almLegend"></div>
+            </div>
+            <div class="widget">
+              <h4>Loan Portfolio (by type)</h4>
+              <canvas id="barLoans" width="600" height="200" class="spark" aria-label="Loan bar"></canvas>
+              <div class="legend" id="loanLegend"></div>
+            </div>
+            <div class="widget">
+              <h4>Delinquency Buckets</h4>
+              <canvas id="barDelinq" width="600" height="200" class="spark" aria-label="Delinquency bar"></canvas>
+              <div class="legend" id="delLegend"></div>
+            </div>
+          </div>
+
+          <div class="widget" style="margin-top:16px">
+            <h4>Risk & Liquidity Table</h4>
+            <table id="riskTable" aria-label="Risk & Liquidity metrics table">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Value</th>
+                  <th>Target</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // ========= Theme + header + sidebar
+    (function setupShell(){
+      const root = document.documentElement;
+      const $ = (s,r=document)=>r.querySelector(s);
+      root.setAttribute('data-theme', localStorage.getItem('arkf_theme') || 'light');
+
+      $('#themeToggle')?.addEventListener('click', function(){
+        const t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', t);
+        localStorage.setItem('arkf_theme', t);
+      });
+
+      $('#openSide')?.addEventListener('click', function(){
+        const sb = document.getElementById('sidebar');
+        if(sb) sb.classList.toggle('show');
+      });
+
+      const todayEl = document.getElementById('todayChip');
+      if (todayEl) {
+        todayEl.textContent = new Date().toLocaleDateString(
+          'en-CA',
+          {weekday:'long',year:'numeric',month:'long',day:'numeric'}
+        );
+      }
+
+      const logout = document.getElementById('logoutBtn');
+      if (logout) {
+        logout.addEventListener('click', function(){
+          localStorage.removeItem('arkf_token');
+          localStorage.removeItem('arkf_profile');
+          location.href = '/';
+        });
+      }
+
+      // Mark sidebar active
+      const sideNav = document.getElementById('sideNav');
+      if (sideNav) {
+        sideNav.querySelectorAll('a').forEach(function(a){
+          const isActive = a.dataset.key === 'member';
+          a.classList.toggle('active', isActive);
+          if (isActive) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+        });
+      }
+
+      // Print button
+      const printBtn = document.getElementById('printBtn');
+      if (printBtn) {
+        printBtn.addEventListener('click', function(){ window.print(); });
+      }
+    })();
+
+    // ========= DEMO DATA (no API calls)
+    const MEMBER = {
+      id: 'M-100492',
+      name: 'Mo. Farooqui',
+      since: '2023-04-12',
+      tier: 'Gold',
+      status: 'Active',
+      ownership: { member: 1.28, communityPool: 63.22, otherMembers: 35.50 },
+      dividends: [
+        {year:2020, amount:48.10},
+        {year:2021, amount:55.75},
+        {year:2022, amount:62.40},
+        {year:2023, amount:85.20},
+        {year:2024, amount:92.00},
+        {year:2025, amount:120.35}
+      ],
+      perks: ['0.50% cash back debit','Lower HELOC rate','Free e-transfers','Priority support']
+    };
+
+    const DISC = {
+      capital: { CET1: 12.6, Tier1: 14.1, Total: 16.8, targets: { CET1: 8.0, Tier1: 10.5, Total: 12.5 } },
+      liquidity: { LCR: 138, NSFR: 116, targets: { LCR: 100, NSFR: 100 } },
+      alm: {
+        assets: { Mortgages:45, Loans:22, Securities:18, Cash:10, Other:5 },
+        liabilities: { Deposits:70, Borrowings:18, Equity:10, Other:2 }
+      },
+      loans: { Mortgage:62, HELOC:12, Auto:9, SmallBiz:11, Personal:6 },
+      delinquency: { 'Current':94.8, '30-59d':3.1, '60-89d':1.2, '90+d':0.9 },
+      riskRows: [
+        { metric:'CET1 Ratio', value:'12.6%', target:'≥ 8.0%', status:'On Track' },
+        { metric:'Tier 1 Ratio', value:'14.1%', target:'≥ 10.5%', status:'On Track' },
+        { metric:'Total Capital Ratio', value:'16.8%', target:'≥ 12.5%', status:'On Track' },
+        { metric:'LCR', value:'138%', target:'≥ 100%', status:'On Track' },
+        { metric:'NSFR', value:'116%', target:'≥ 100%', status:'On Track' },
+        { metric:'NPL (90+ days)', value:'0.9%', target:'≤ 1.5%', status:'On Track' },
+        { metric:'Loan Loss Coverage', value:'155%', target:'≥ 120%', status:'On Track' }
+      ]
+    };
+
+    // ========= Tiny chart kit (no libs)
+    function pickColors(n){
+      var arr = [];
+      for (var i=0;i<n;i++){
+        arr.push('hsl(' + Math.round(i*360/n) + ' 70% 50%)');
+      }
+      return arr;
+    }
+
+    function getBrand(){
+      var v = getComputedStyle(document.documentElement).getPropertyValue('--brand');
+      return (v && v.trim()) || '#0B5FFF';
+    }
+
+    function drawDonut(canvas, values, labels, colors){
+      if(!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var w = canvas.width, h = canvas.height;
+      var r = Math.min(w,h)/2 - 12, cx = w/2, cy = h/2;
+      var total = values.reduce(function(s,v){return s + Math.max(0, v);}, 0) || 1;
+      var a = -Math.PI/2;
+      ctx.clearRect(0,0,w,h);
+      values.forEach(function(v, i){
+        var ang = (v/total)*Math.PI*2;
+        ctx.beginPath();
+        ctx.moveTo(cx,cy);
+        ctx.arc(cx,cy,r,a,a+ang);
+        ctx.closePath();
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.fill();
+        a += ang;
+      });
+      // hole
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath(); ctx.arc(cx,cy,r*0.6,0,Math.PI*2); ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+      // center label
+      ctx.fillStyle = 'currentColor';
+      ctx.textAlign = 'center';
+      ctx.font = '700 18px Inter,ui-sans-serif';
+      ctx.fillText('Ownership', cx, cy-6);
+      ctx.font = '800 22px Inter,ui-sans-serif';
+      ctx.fillText('Share', cx, cy+18);
+    }
+
+    function drawBars(canvas, series, labels){
+      if(!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var w = canvas.width, h = canvas.height, pad = 28, base = h - pad;
+      ctx.clearRect(0,0,w,h);
+      var all = [];
+      series.forEach(function(s){ all = all.concat(s.data); });
+      var max = Math.max.apply(null, [1].concat(all));
+      var bw = (w - pad*2) / (labels.length * (series.length + 0.4));
+
+      labels.forEach(function(lab, i){
+        var groupX = pad + i * (bw * (series.length + 0.4));
+        series.forEach(function(s, k){
+          var v = s.data[i] || 0;
+          var bh = (v / max) * (h - pad*2);
+          var x = groupX + k*bw;
+          var y = base - bh;
+          ctx.fillStyle = s.color;
+          ctx.fillRect(x, y, bw - 4, bh);
+        });
+        // x label
+        ctx.fillStyle = 'currentColor';
+        ctx.globalAlpha = 0.8;
+        ctx.font = '600 11px Inter,ui-sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(lab, groupX + (series.length * bw)/2, h - 8);
+        ctx.globalAlpha = 1;
+      });
+    }
+
+    function drawStacked(canvas, series, labels){
+      if(!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var w = canvas.width, h = canvas.height, pad = 28, base = h - pad;
+      ctx.clearRect(0,0,w,h);
+
+      var sums = labels.map(function(_,i){
+        return series.reduce(function(s, ser){ return s + (ser.data[i] || 0); }, 0);
+      });
+      var max = Math.max.apply(null, [1].concat(sums));
+      var bw = (w - pad*2) / (labels.length * 1.2);
+
+      labels.forEach(function(lab, i){
+        var x = pad + i * (bw * 1.2);
+        var y = base;
+        series.forEach(function(ser){
+          var v = ser.data[i] || 0;
+          var bh = (v / max) * (h - pad*2);
+          y -= bh;
+          ctx.fillStyle = ser.color;
+          ctx.fillRect(x, y, bw - 4, bh);
+        });
+        ctx.fillStyle = 'currentColor';
+        ctx.globalAlpha = 0.8;
+        ctx.font = '600 11px Inter,ui-sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(lab, x + (bw - 4)/2, h - 8);
+        ctx.globalAlpha = 1;
+      });
+    }
+
+    function renderLegend(el, items){
+      if(!el) return;
+      el.innerHTML = items.map(function(i){
+        var val = (i.value != null) ? ' — <strong>' + i.value + '</strong>' : '';
+        return '<span class="item"><span class="swatch" style="background:'+ i.color +'"></span><span>'+ i.name + val +'</span></span>';
+      }).join('');
+    }
+
+    function pct(n){ return (Number(n) || 0).toFixed(2) + '%'; }
+    function money(n){ return (Number(n) || 0).toLocaleString('en-CA', {style:'currency', currency:'CAD'}); }
+
+    // ========= Renderers
+    function renderMember(m){
+      var $ = function(s,r){return (r||document).querySelector(s);};
+      $('#memberName').textContent = m.name;
+      $('#memberId').textContent = m.id;
+      $('#memberSince').textContent = new Date(m.since).toLocaleDateString('en-CA');
+      $('#memberTier').textContent = m.tier;
+      $('#memberStatus').textContent = m.status;
+      $('#ownPct').textContent = pct(m.ownership.member);
+    }
+
+    function renderOwnership(m){
+      var parts = [
+        { name:'You', value: m.ownership.member },
+        { name:'Other Members', value: m.ownership.otherMembers },
+        { name:'Community Pool', value: m.ownership.communityPool }
+      ];
+      var labels = parts.map(function(p){return p.name;});
+      var values = parts.map(function(p){return p.value;});
+      var colors = pickColors(parts.length);
+      drawDonut(document.getElementById('donutOwnership'), values, labels, colors);
+      renderLegend(document.getElementById('ownLegend'),
+        parts.map(function(p,i){ return { name:p.name, color:colors[i], value:pct(p.value) }; })
+      );
+    }
+
+    function renderDividends(m){
+      var years = m.dividends.map(function(d){return d.year;});
+      var vals  = m.dividends.map(function(d){return Number(d.amount)||0;});
+      drawBars(document.getElementById('barDividends'), [{name:'Dividends', data:vals, color:getBrand()}], years);
+      var note = document.getElementById('divNote');
+      if (note) note.textContent = 'Total paid: ' + money(vals.reduce(function(s,v){return s+v;},0));
+    }
+
+    function renderCapital(d){
+      var cols = pickColors(3);
+      var canvas = document.getElementById('stackedCapital');
+      drawStacked(canvas, [
+        {name:'CET1',  data:[d.capital.CET1],  color:cols[0]},
+        {name:'Tier1', data:[d.capital.Tier1], color:cols[1]},
+        {name:'Total', data:[d.capital.Total], color:cols[2]}
+      ], ['Ratios']);
+      renderLegend(document.getElementById('capLegend'), [
+        {name:'CET1 (Target '+ d.capital.targets.CET1 +'%)',   color:cols[0], value:pct(d.capital.CET1)},
+        {name:'Tier 1 (Target '+ d.capital.targets.Tier1 +'%)',color:cols[1], value:pct(d.capital.Tier1)},
+        {name:'Total (Target '+ d.capital.targets.Total +'%)', color:cols[2], value:pct(d.capital.Total)}
+      ]);
+    }
+
+    function renderALM(d){
+      var aKeys = Object.keys(d.alm.assets);
+      var lKeys = Object.keys(d.alm.liabilities);
+      var colsA = pickColors(aKeys.length);
+      var colsL = pickColors(lKeys.length).reverse();
+
+      var series = [];
+      aKeys.forEach(function(k,i){ series.push({name:k, data:[d.alm.assets[k]], color:colsA[i]}); });
+      lKeys.forEach(function(k,i){ series.push({name:k, data:[d.alm.liabilities[k]], color:colsL[i]}); });
+
+      drawBars(document.getElementById('barALM'), series, ['% Mix']);
+      renderLegend(document.getElementById('almLegend'),
+        aKeys.map(function(k,i){return {name:'Asset · '+k, color:colsA[i], value:pct(d.alm.assets[k])};})
+          .concat(lKeys.map(function(k,i){return {name:'Liability · '+k, color:colsL[i], value:pct(d.alm.liabilities[k])};}))
+      );
+    }
+
+    function renderLoans(d){
+      var keys = Object.keys(d.loans);
+      var cols = pickColors(keys.length);
+      var series = keys.map(function(k,i){return {name:k, data:[d.loans[k]], color:cols[i]};});
+      drawBars(document.getElementById('barLoans'), series, ['% Portfolio']);
+      renderLegend(document.getElementById('loanLegend'), keys.map(function(k,i){return {name:k, color:cols[i], value:pct(d.loans[k])};}));
+    }
+
+    function renderDelinq(d){
+      var keys = Object.keys(d.delinquency);
+      var cols = pickColors(keys.length);
+      var series = keys.map(function(k,i){return {name:k, data:[d.delinquency[k]], color:cols[i]};});
+      drawBars(document.getElementById('barDelinq'), series, ['% Loans']);
+      renderLegend(document.getElementById('delLegend'), keys.map(function(k,i){return {name:k, color:cols[i], value:pct(d.delinquency[k])};}));
+    }
+
+    function renderRiskTable(d){
+      var tbody = document.querySelector('#riskTable tbody');
+      if(!tbody) return;
+      tbody.innerHTML = d.riskRows.map(function(r){
+        return '<tr>' +
+          '<td>'+ r.metric +'</td>' +
+          '<td><strong>'+ r.value +'</strong></td>' +
+          '<td>'+ r.target +'</td>' +
+          '<td>'+ r.status +'</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function exportDisclosureCSV(d){
+      var rows = [
+        ['Section','Metric','Value','Target'],
+        ['Capital','CET1', d.capital.CET1 + '%', d.capital.targets.CET1 + '%'],
+        ['Capital','Tier 1', d.capital.Tier1 + '%', d.capital.targets.Tier1 + '%'],
+        ['Capital','Total', d.capital.Total + '%', d.capital.targets.Total + '%'],
+        ['Liquidity','LCR', d.liquidity.LCR + '%', d.liquidity.targets.LCR + '%'],
+        ['Liquidity','NSFR', d.liquidity.NSFR + '%', d.liquidity.targets.NSFR + '%']
+      ];
+      Object.keys(d.alm.assets).forEach(function(k){ rows.push(['ALM Assets', k, d.alm.assets[k] + '%', '—']); });
+      Object.keys(d.alm.liabilities).forEach(function(k){ rows.push(['ALM Liabilities', k, d.alm.liabilities[k] + '%', '—']); });
+      Object.keys(d.loans).forEach(function(k){ rows.push(['Loans', k, d.loans[k] + '%', '—']); });
+      Object.keys(d.delinquency).forEach(function(k){ rows.push(['Delinquency', k, d.delinquency[k] + '%', '≤ targets']); });
+
+      var csv = rows.map(function(r){
+        return r.map(function(x){
+          var s = String(x);
+          return s.indexOf(',') >= 0 ? '"' + s.replace(/"/g, '""') + '"' : s;
+        }).join(',');
+      }).join('\n');
+
+      var blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'arkf_disclosures.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // ========= Wire up small actions
+    (function wireActions(){
+      var buyBtn = document.getElementById('buyMore');
+      if (buyBtn) {
+        buyBtn.addEventListener('click', function(){
+          alert('Demo: share purchase coming soon.');
+        });
+      }
+      var exportBtn = document.getElementById('exportDisclosure');
+      if (exportBtn) {
+        exportBtn.addEventListener('click', function(){ exportDisclosureCSV(DISC); });
+      }
+    })();
+
+    // ========= Boot
+    (function boot(){
+      renderMember(MEMBER);
+      renderOwnership(MEMBER);
+      renderDividends(MEMBER);
+      renderCapital(DISC);
+      renderALM(DISC);
+      renderLoans(DISC);
+      renderDelinq(DISC);
+      renderRiskTable(DISC);
+      var perksEl = document.getElementById('perks');
+      if (perksEl) {
+        perksEl.innerHTML = MEMBER.perks.map(function(p){ return '<li>' + p + '</li>'; }).join('');
+      }
+    })();
+  </script>
+</body>
+</html>

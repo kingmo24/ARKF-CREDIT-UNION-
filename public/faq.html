@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAQ — ARKF Credit Union</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#0B5FFF;--ink:#0e1b2b;--bg:linear-gradient(145deg,#f9fbff,#e6edff);--glass:rgba(255,255,255,.55);--glass-border:rgba(255,255,255,.25);}
+[data-theme=dark]{--ink:#e7f0ff;--bg:linear-gradient(145deg,#0f172a,#1e293b);--glass:rgba(20,30,50,.45);--glass-border:rgba(255,255,255,.08);}
+body{margin:0;font-family:Inter,system-ui;background:var(--bg);color:var(--ink);}
+.card{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:1rem;box-shadow:0 6px 18px rgba(0,0,0,.1);padding:2rem;max-width:720px;margin:2rem auto;}
+h1{text-align:center;color:var(--brand);}
+details{margin-top:1rem;border:1px solid var(--glass-border);border-radius:.6rem;padding:1rem;background:rgba(255,255,255,.3);}
+summary{font-weight:600;cursor:pointer;color:var(--brand);}
+.toggle{width:42px;height:26px;border-radius:999px;background:#e7eefb;border:1px solid #cbd5e1;position:absolute;top:1rem;right:1rem;cursor:pointer;}
+.toggle i{width:18px;height:18px;border-radius:50%;background:#0B5FFF;position:absolute;top:3px;left:3px;transition:.25s;}
+[data-theme=dark] .toggle i{left:21px;background:#57a1ff;}
+</style>
+</head>
+<body>
+<div class="toggle" id="darkToggle"><i></i></div>
+<div class="card">
+  <h1>Frequently Asked Questions</h1>
+  <details><summary>How do I open an account?</summary><p>Submit the application online via the ARKF portal. You’ll receive approval within 1–2 business days.</p></details>
+  <details><summary>Are deposits insured?</summary><p>Yes, all member deposits are insured under the Deposit Insurance Reserve Fund administered by the FSRA of Ontario.</p></details>
+  <details><summary>Can I apply for a mortgage digitally?</summary><p>Yes — our mortgage pre-approval page provides instant eligibility estimates.</p></details>
+  <section lang="fr"><h2>FAQ (FR)</h2><p>Les questions fréquentes sont disponibles sur demande en français selon la Loi sur les services en français de l’Ontario.</p></section>
+</div>
+<script>
+const t=document.getElementById('darkToggle');
+t.onclick=()=>{const r=document.documentElement,m=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=m;localStorage.setItem('arkf-theme',m);}
+const s=localStorage.getItem('arkf-theme');if(s)document.documentElement.dataset.theme=s;
+</script>
+</body>
+</html>

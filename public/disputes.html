@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transaction Dispute — ARKF Credit Union</title>
+<meta name="theme-color" content="#0B5FFF">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#0B5FFF;--ink:#0e1b2b;--bg:linear-gradient(145deg,#f9fbff,#e6edff);--glass:rgba(255,255,255,.55);--glass-border:rgba(255,255,255,.25);}
+[data-theme="dark"]{--ink:#e7f0ff;--bg:linear-gradient(145deg,#0f172a,#1e293b);--glass:rgba(20,30,50,.45);--glass-border:rgba(255,255,255,.08);}
+body{margin:0;font-family:Inter,system-ui;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;}
+.card{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:1rem;box-shadow:0 6px 18px rgba(0,0,0,.1);padding:2rem;max-width:520px;width:90%;}
+h1{text-align:center;color:var(--brand);}
+label{display:block;margin-top:.8rem;font-weight:600;}
+input,textarea{width:100%;padding:.6rem;border-radius:.6rem;border:1px solid var(--glass-border);}
+textarea{min-height:100px;resize:vertical;}
+button{width:100%;margin-top:1.2rem;padding:.7rem;border:none;border-radius:.7rem;background:var(--brand);color:#fff;font-weight:700;cursor:pointer;transition:.2s;}
+button:hover{transform:translateY(-2px);}
+.toggle{width:42px;height:26px;border-radius:999px;background:#e7eefb;border:1px solid #cbd5e1;position:absolute;top:1rem;right:1rem;cursor:pointer;}
+.toggle i{width:18px;height:18px;border-radius:50%;background:#0B5FFF;position:absolute;top:3px;left:3px;transition:.25s;}
+[data-theme="dark"] .toggle i{left:21px;background:#57a1ff;}
+.success{display:none;text-align:center;margin-top:1rem;background:rgba(23,178,106,.15);padding:.6rem;border-radius:.6rem;}
+</style>
+</head>
+<body>
+<div class="toggle" id="darkToggle"><i></i></div>
+<div class="card">
+  <h1>Report a Transaction Dispute</h1>
+  <form id="dispForm">
+    <label>Transaction ID</label><input required>
+    <label>Date</label><input type="date" required>
+    <label>Amount ($)</label><input type="number" required>
+    <label>Description</label><textarea placeholder="Describe the issue..." required></textarea>
+    <button type="submit">Submit Dispute</button>
+  </form>
+  <div class="success" id="done">✅ Your dispute has been submitted. We’ll review within 3 business days.</div>
+</div>
+<script>
+dispForm.addEventListener('submit',e=>{
+  e.preventDefault();done.style.display='block';e.target.reset();
+});
+const t=document.getElementById('darkToggle');
+t.addEventListener('click',()=>{const r=document.documentElement,m=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',m);localStorage.setItem('arkf-theme',m);});
+const s=localStorage.getItem('arkf-theme');if(s)document.documentElement.setAttribute('data-theme',s);
+</script>
+</body>
+</html>

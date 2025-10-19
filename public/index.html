@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ARKF Credit Union | Canada — Mortgages, Investing, Insurance & Compliance</title>
+<meta name="description" content="ARKF Credit Union (pending FSRA registration) — Canadian-focused, member-owned cooperative. Transparent finance across investment banking, investing, mortgages, insurance, cards and payday education. FINTRAC, PIPEDA, MBLAA, Interest Act aligned." />
+<meta name="theme-color" content="#0B5FFF" />
+
+<!-- Icons / OG -->
+<link rel="icon" href="https://media.licdn.com/dms/image/v2/D4E0BAQH98LDm0c9hbg/company-logo_200_200/B4EZnJDAzjHMAI-/0/1760014635227/arkf_credit_union_logo?e=1762992000&v=beta&t=e2OqRYwl9PPAjw6BabuwMQddPovbBp0kDJWMQ1g6gzE" />
+<link rel="apple-touch-icon" href="https://media.licdn.com/dms/image/v2/D4E0BAQH98LDm0c9hbg/company-logo_200_200/B4EZnJDAzjHMAI-/0/1760014635227/arkf_credit_union_logo?e=1762992000&v=beta&t=e2OqRYwl9PPAjw6BabuwMQddPovbBp0kDJWMQ1g6gzE" />
+<meta property="og:title" content="ARKF Credit Union — Canada" />
+<meta property="og:description" content="Member-owned. Canadian-focused. Transparent, compliant finance." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://media.licdn.com/dms/image/v2/D4E0BAQH98LDm0c9hbg/company-logo_200_200/B4EZnJDAzjHMAI-/0/1760014635227/arkf_credit_union_logo?e=1762992000&v=beta&t=e2OqRYwl9PPAjw6BabuwMQddPovbBp0kDJWMQ1g6gzE" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+/* ============================
+   ARKF Web 4.0 / 5.0 Theme
+   ============================ */
+:root{
+  --bg:#07090e; --ink:#e8f1ff; --muted:#b7c5da; --card:rgba(17,21,29,.65);
+  --edge:rgba(255,255,255,.12); --accent:#0B5FFF; --accent-2:#67a8ff; --accent-3:#8b5cf6;
+  --ok:#17B26A; --warn:#F79009; --bad:#D92D20; --blur:16px;
+}
+:root.light{
+  --bg:#f6f9ff; --ink:#0b1f3a; --muted:#4b5a72; --card:rgba(255,255,255,.88);
+  --edge:rgba(11,31,58,.16); --accent:#0B5FFF; --accent-2:#2563eb; --accent-3:#7c3aed;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);scroll-behavior:smooth;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+img{max-width:100%;height:auto}
+
+.container{max-width:1280px;margin-inline:auto;padding-inline:6%}
+.grid{display:grid;gap:18px}
+@media(min-width:768px){.grid-2{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:repeat(3,1fr)}.grid-4{grid-template-columns:repeat(4,1fr)}}
+
+.card{
+  background:var(--card); backdrop-filter:blur(var(--blur)); border:1px solid var(--edge);
+  border-radius:18px; padding:18px; box-shadow:0 10px 28px rgba(0,0,0,.25);
+  transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease; position:relative; overflow:hidden
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 44px rgba(11,95,255,.22); border-color:#2b84ff40}
+.card::after{content:""; position:absolute; inset:-120% -120% auto auto; width:240px; height:240px; background:radial-gradient(closest-side, rgba(255,255,255,.12), transparent 65%); transform:rotate(25deg); pointer-events:none}
+h1,h2,h3{margin:0 0 .65rem}
+h1{font-size:clamp(2rem,5.2vw,3.2rem);line-height:1.1}
+h2{font-size:clamp(1.4rem,3.2vw,2rem);line-height:1.15}
+p{margin:0 0 .9rem;color:var(--muted)}
+.badge{display:inline-block;border:1px solid var(--edge);border-radius:999px;padding:4px 10px;font-size:.8rem;color:#cfe2ff}
+.btn{display:inline-block;padding:.85rem 1.2rem;border-radius:999px;font-weight:800;letter-spacing:.02em}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 10px 24px rgba(11,95,255,.35)}
+.btn.ghost{border:1px solid var(--edge);color:var(--ink);background:transparent}
+
+/* Header */
+.header-fixed{
+  position:fixed;top:0;left:0;right:0;height:64px;z-index:1000;
+  background:rgba(7,9,14,.55);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--edge); display:flex;align-items:center;justify-content:space-between;padding-inline:6%;gap:12px;
+}
+.header-fixed.scrolled{box-shadow:0 10px 22px rgba(0,0,0,.28)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{width:30px;height:30px;border-radius:8px;object-fit:cover}
+.brand .name{font-weight:900;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-actions{display:flex;align-items:center;gap:10px}
+.header-actions .btn{padding:.65rem 1rem}
+.header-icon{border:1px solid var(--edge);background:transparent;color:var(--ink);border-radius:12px;padding:8px 10px;cursor:pointer}
+
+/* Hero */
+.hero{position:relative;min-height:92vh;display:grid;place-items:center;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.35) saturate(1.1)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:200px;background:linear-gradient(180deg,transparent,rgba(10,11,15,.95))}
+.hero .inner{position:relative;z-index:2;text-align:center;padding:0 6%}
+.hero h1{background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.6rem}
+.pills{margin-top:.6rem;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--edge);border-radius:999px;background:rgba(255,255,255,.06);color:#fff}
+
+/* Separators */
+.section-wave{position:absolute;top:-80px;left:0;width:100%;height:100px;opacity:.35}
+
+/* Marquee */
+.marquee{border:1px solid var(--edge);border-radius:16px;background:var(--card);backdrop-filter:blur(var(--blur));padding:10px;position:relative;overflow:hidden}
+.marquee .row{display:flex;gap:56px;align-items:center;will-change:transform;animation: slideX 22s linear infinite}
+.marquee .row.clone{position:absolute;left:100%;top:10px;animation: slideX 22s linear infinite}
+.marquee img{height:36px;width:auto;object-fit:contain;filter: grayscale(1) contrast(1.05) opacity(.9);transition: filter .2s ease, transform .2s ease}
+.marquee img:hover{ filter: grayscale(0) opacity(1); transform: translateY(-2px) }
+@keyframes slideX{ from{ transform: translateX(0) } to{ transform: translateX(-100%) } }
+
+/* Sections / helpers */
+section{padding:72px 0; position:relative}
+.section-head{text-align:center;margin-bottom:20px}
+.section-head h2{position:relative;display:inline-block}
+.section-head h2::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:linear-gradient(90deg,transparent,#67A8FF,transparent);filter:url(#soft-glow)}
+.rate-card .rate{font-size:2.2rem;font-weight:900;letter-spacing:.02em;color:#a9ceff}
+.table-note{font-size:.92rem;color:var(--muted)}
+.product-icon{width:40px;height:40px;border-radius:10px;border:1px solid var(--edge);display:grid;place-items:center;margin-bottom:8px}
+.kpi{display:flex;align-items:center;gap:10px}
+.kpi b{font-size:1.3rem}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badges .badge{font-weight:800}
+
+/* Modals */
+.modal-wrap{position:fixed;inset:0;display:none;z-index:1300}
+.modal-wrap.open{display:block}
+.modal-overlay{position:absolute;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+.modal-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:16px;backdrop-filter:blur(var(--blur));box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.modal-close{border:1px solid var(--edge);background:transparent;color:var(--ink);border-radius:10px;padding:6px 10px;cursor:pointer}
+
+/* Forms */
+input, select, textarea{width:100%;padding:12px;border-radius:10px;margin:6px 0;border:1px solid var(--edge);background:rgba(255,255,255,.06);color:var(--ink)}
+.row{display:grid;gap:8px}
+@media(min-width:640px){ .row.two{grid-template-columns:1fr 1fr} }
+
+/* Floating controls */
+.fab-col{position:fixed;right:16px;bottom:16px;z-index:1100;display:flex;flex-direction:column;gap:8px}
+.fab{border:1px solid var(--edge);background:rgba(255,255,255,.08);color:var(--ink);border-radius:12px;padding:10px 12px;font-weight:800;cursor:pointer}
+.fab:hover{background:rgba(255,255,255,.12)}
+.backtop{position:fixed;right:16px;bottom:80px;z-index:1100;display:none}
+.backtop.show{display:block}
+
+/* Footer */
+footer{padding:42px 0;border-top:1px solid var(--edge);text-align:center;color:var(--muted)}
+footer a{color:#cfe2ff}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){ .marquee .row{animation:none} .card,.btn{transition:none} }
+</style>
+</head>
+<body>
+
+<!-- SVG defs -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="arkf-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0B5FFF"/><stop offset="60%" stop-color="#67A8FF"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient>
+  </defs>
+</svg>
+<div aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:0;background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);background-size: 22px 22px; mask-image: linear-gradient(#000,transparent 80%);"></div>
+
+<!-- Header -->
+<header class="container header-fixed" role="banner" aria-label="ARKF header">
+  <div class="brand" aria-label="ARKF Credit Union">
+    <img alt="ARKF Credit Union logo" src="https://media.licdn.com/dms/image/v2/D4E0BAQH98LDm0c9hbg/company-logo_200_200/B4EZnJDAzjHMAI-/0/1760014635227/arkf_credit_union_logo?e=1762992000&v=beta&t=e2OqRYwl9PPAjw6BabuwMQddPovbBp0kDJWMQ1g6gzE" />
+    <span class="name">ARKF CREDIT UNION</span>
+  </div>
+  <div class="header-actions">
+    <button class="header-icon" id="openSearch" type="button" aria-label="Open search">🔎</button>
+    <button class="btn ghost" id="openSignup" type="button" aria-haspopup="dialog" aria-controls="signup-modal">Sign Up</button>
+    <a class="btn primary" href="login.html" aria-label="Client Login">Client Login</a>
+  </div>
+</header>
+
+<!-- HERO (Skyscrapers video) -->
+<section class="hero" id="top" aria-label="Hero">
+  <video id="heroVideo" autoplay muted playsinline loop preload="auto" poster="https://images.pexels.com/photos/3408353/pexels-photo-3408353.jpeg?auto=compress&cs=tinysrgb&w=1280">
+    <!-- Replacement MP4 -->
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-big-city-with-many-buildings-in-an-aerial-shot-49824-large.mp4" type="video/mp4">
+    <!-- Fallback (previous working Coverr hero) -->
+    <source src="https://cdn.coverr.co/videos/coverr-futuristic-fintech-dots-graph-3173/1080p.mp4" type="video/mp4">
+  </video>
+  <div class="inner container">
+    <h1>Empowering Canadians with transparent, compliant finance</h1>
+    <p>Member-owned. Canadian-focused. Clear disclosures across investment banking, investing, mortgages, insurance, cards and payday education. <strong>Pending FSRA registration</strong> under Ontario’s CUCPA, 2020. FINTRAC/PCMLTFA and PIPEDA aligned.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+      <a class="btn primary" href="apply-account.html">Open Account / Join Now</a>
+      <a class="btn ghost" href="login.html">Login to Dashboard</a>
+    </div>
+    <div class="pills" aria-label="Trust badges" style="margin-top:10px">
+      <span class="pill" title="We operate in Canada">🇨🇦 Canada-first</span>
+      <span class="pill" title="Privacy & AML controls">🔒 Privacy & AML</span>
+      <span class="pill" title="Real people, real help">💬 Human support</span>
+    </div>
+  </div>
+</section>
+
+<!-- RATES -->
+<section id="rates" class="container">
+  <svg class="section-wave" aria-hidden="true" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0,80 C220,20 380,140 600,80 820,20 980,140 1200,80 L1200,100 L0,100 Z" fill="url(#arkf-grad)"></path></svg>
+  <div class="section-head">
+    <h2>Live Rates — Illustrative Samples</h2>
+    <p class="table-note">Rates are placeholders for demo. Ask us for today’s personalized disclosure.</p>
+  </div>
+  <div class="grid grid-3">
+    <div class="card rate-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>Mortgage — 5yr Closed Fixed</h3><span class="badge" id="mortgageStamp">Updating…</span></div><div class="rate" id="mortgageRate">5.79%</div><small>Est. payment / $10,000 (25-yr amort.) ≈ <strong id="mortgagePmt">$63.20/mo</strong></small></div>
+    <div class="card rate-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>Mortgage — 3yr Closed Fixed</h3><span class="badge" id="mortgage3Stamp">Updating…</span></div><div class="rate" id="mortgage3Rate">5.89%</div><small>Est. payment / $10,000 (25-yr amort.) ≈ <strong id="mortgage3Pmt">$60.50/mo</strong></small></div>
+    <div class="card rate-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>GIC — 1yr Cashable</h3><span class="badge" id="gicStamp">Updating…</span></div><div class="rate" id="gicRate">4.45%</div><small>Interest annually • Principal protected • Availability varies</small></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="container" aria-label="Key Products">
+  <svg class="section-wave" aria-hidden="true" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0,80 C220,20 380,140 600,80 820,20 980,140 1200,80 L1200,100 L0,100 Z" fill="url(#arkf-grad)"></path></svg>
+  <div class="section-head"><h2>Products & Features</h2><p class="table-note">Transparent pricing. Clear disclosures. Member-first.</p></div>
+  <div class="grid grid-4">
+    <div class="card"><div class="product-icon" aria-hidden="true">💳</div><h3>Cards</h3><p>Real-time alerts, virtual cards, partner perks.</p></div>
+    <div class="card"><div class="product-icon" aria-hidden="true">🏠</div><h3>Mortgages</h3><p>Pre-approvals, fixed/variable, prepayments.</p></div>
+    <div class="card"><div class="product-icon" aria-hidden="true">📈</div><h3>Investing</h3><p>GICs, ETFs, goal-based planning.</p></div>
+    <div class="card"><div class="product-icon" aria-hidden="true">🧾</div><h3>Insurance</h3><p>Mortgage protection, term life, disability.</p></div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section id="membership" class="container">
+  <svg class="section-wave" aria-hidden="true" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0,80 C220,20 380,140 600,80 820,20 980,140 1200,80 L1200,100 L0,100 Z" fill="url(#arkf-grad)"></path></svg>
+  <div class="section-head"><h2>Membership Plans</h2><p class="table-note">Choose a plan that fits your goals. Switch anytime.</p></div>
+  <div class="grid grid-3">
+    <div class="card"><h3>Basic</h3><p>Everyday digital banking with no hidden fees.</p><ul><li>Free e-Transfers</li><li>Member portal</li><li>Standard rates</li></ul><div style="font-size:1.8rem;font-weight:900">$0<span style="font-size:.9rem">/mo</span></div><a class="btn ghost" href="#contact">Get Started</a></div>
+    <div class="card" style="border-color:#2b84ff"><h3>Premium</h3><p>Enhanced features for growing portfolios.</p><ul><li>Priority support</li><li>Preferred loan rates</li><li>Cash-back offers</li></ul><div style="font-size:1.8rem;font-weight:900">$15<span style="font-size:.9rem">/mo</span></div><a class="btn primary" href="#contact">Upgrade</a></div>
+    <div class="card"><h3>Institutional</h3><p>Enterprise & investment-banking access.</p><ul><li>Dedicated advisor</li><li>API integrations</li><li>Corporate analytics</li></ul><div style="font-size:1.8rem;font-weight:900">Custom</div><a class="btn ghost" href="#contact">Talk to Sales</a></div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section id="security" class="container" aria-label="Security & Compliance">
+  <svg class="section-wave" aria-hidden="true" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0,80 C220,20 380,140 600,80 820,20 980,140 1200,80 L1200,100 L0,100 Z" fill="url(#arkf-grad)"></path></svg>
+  <div class="section-head"><h2>Security & Compliance</h2><p class="table-note">Defense-in-depth. Clear Canadian disclosures.</p></div>
+  <div class="grid grid-3">
+    <div class="card"><h3>Data Protection</h3><ul><li>Encryption in transit & at rest</li><li>RBAC & audit trails</li><li>PIPEDA-aligned</li></ul></div>
+    <div class="card"><h3>Fraud & AML</h3><ul><li>FINTRAC program</li><li>Risk scoring & screening</li><li>2FA & device binding</li></ul></div>
+    <div class="card"><h3>Resilience</h3><ul><li>Canadian regions (where available)</li><li>Backups & DR</li><li>Third-party risk</li></ul></div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="container" aria-label="Financial Tools">
+  <svg class="section-wave" aria-hidden="true" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0,80 C220,20 380,140 600,80 820,20 980,140 1200,80 L1200,100 L0,100 Z" fill="url(#arkf-grad)"></path></svg>
+  <div class="section-head"><h2>Tools & Calculators</h2></div>
+  <div class="grid grid-3">
+    <div class="card" id="calc-mort" aria-label="Mortgage Payment Calculator">
+      <h3>Mortgage Payment</h3>
+      <input id="m-amt" type="number" inputmode="decimal" placeholder="Mortgage amount (CAD)" aria-label="Mortgage amount" />
+      <div class="row two"><input id="m-rate" type="number" inputmode="decimal" placeholder="Rate % (e.g., 5.79)" aria-label="Interest rate percent" /><input id="m-years" type="number" inputmode="numeric" placeholder="Years (e.g., 25)" aria-label="Amortization years" /></div>
+      <button class="btn primary" id="m-go" type="button">Calculate</button>
+      <p style="margin-top:8px">Est. Payment: <b id="m-out">—</b> <small class="table-note">per month</small></p>
+    </div>
+    <div class="card" id="calc-savings" aria-label="Savings Growth Calculator">
+      <h3>Savings Growth</h3>
+      <input id="s-start" type="number" inputmode="decimal" placeholder="Starting balance" aria-label="Starting balance" />
+      <input id="s-add" type="number" inputmode="decimal" placeholder="Monthly contribution" aria-label="Monthly contribution" />
+      <div class="row two"><input id="s-rate" type="number" inputmode="decimal" placeholder="Rate % (annual)" aria-label="Rate percent annual" /><input id="s-years" type="number" inputmode="numeric" placeholder="Years" aria-label="Years" /></div>
+      <button class="btn primary" id="s-go" type="button">Project</button>
+      <p style="margin-top:8px">Projected balance: <b id="s-out">—</b></p>
+    </div>
+    <div class="card" id="calc-afford" aria-label="Affordability Estimator">
+      <h3>Affordability (Rule of Thumb)</h3>
+      <input id="a-income" type="number" inputmode="decimal" placeholder="Gross monthly income" aria-label="Gross monthly income" />
+      <input id="a-debt" type="number" inputmode="decimal" placeholder="Monthly debts" aria-label="Monthly debts" />
+      <button class="btn primary" id="a-go" type="button">Estimate</button>
+      <p style="margin-top:8px">Max housing ≈ <b id="a-out">—</b> <small class="table-note">(GDS ~32%, TDS ~40%)</small></p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS + EMBEDDED ARCHITECT VIDEO -->
+<section id="testimonials" class="container" aria-label="Member Voices & Community Impact">
+  <svg class="section-wave" aria-hidden="true" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0,80 C220,20 380,140 600,80 820,20 980,140 1200,80 L1200,100 L0,100 Z" fill="url(#arkf-grad)"></path></svg>
+  <div class="section-head"><h2>Member Voices & Community Impact</h2></div>
+  <div class="grid grid-3">
+    <div class="card"><p>“Transparent, responsive, and community-minded. The tools helped me plan our first home purchase.”</p><p><strong>— J., Toronto</strong></p></div>
+    <div class="card"><p>“Clear disclosures and great support. I finally understand my GIC ladder.”</p><p><strong>— A., Ottawa</strong></p></div>
+    <div class="card"><p>“Fast pre-approval and no surprises. Impressive security practices.”</p><p><strong>— R., London</strong></p></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3 style="margin-bottom:.4rem">How we plan responsibly</h3>
+    <video autoplay muted playsinline loop preload="auto" style="width:100%;border-radius:12px"
+           poster="https://images.pexels.com/photos/3862373/pexels-photo-3862373.jpeg?auto=compress&cs=tinysrgb&w=1280">
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-young-architects-working-on-a-blueprint-36909-large.mp4" type="video/mp4">
+    </video>
+    <p class="table-note" style="margin-top:6px">Footage illustrates planning; not an endorsement.</p>
+  </div>
+  <div class="badges" style="justify-content:center;margin-top:14px">
+    <span class="badge kpi">👥 Members: <b id="statMembers">12,845</b></span>
+    <span class="badge kpi">💼 Projects funded: <b id="statProjects">68</b></span>
+    <span class="badge kpi">😊 Satisfaction: <b>97%</b></span>
+  </div>
+</section>
+
+<!-- PARTNER NETWORK -->
+<section id="partners" class="container" aria-label="Partner network" style="overflow:hidden">
+  <svg class="section-wave" aria-hidden="true" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0,80 C220,20 380,140 600,80 820,20 980,140 1200,80 L1200,100 L0,100 Z" fill="url(#arkf-grad)"></path></svg>
+  <div class="section-head">
+    <h2>Partner Network</h2>
+    <p class="table-note">Partners listed are for capabilities and integrations; not endorsements.</p>
+  </div>
+  <div class="marquee" aria-label="Partner logos">
+    <div class="row logos">
+      <img alt="Visa" title="Visa — card network integration" src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg">
+      <img alt="FINTRAC" title="FINTRAC — AML/ATF compliance program" src="https://upload.wikimedia.org/wikipedia/commons/c/c7/FINTRAC_Logo.png">
+      <img alt="Peoples Group" title="Peoples Group — banking partnership" src="https://upload.wikimedia.org/wikipedia/en/7/73/Peoples_Group_logo.png">
+      <img alt="Google Cloud" title="Google Cloud — infrastructure" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Google_Cloud_logo.svg/1280px-Google_Cloud_logo.svg.png">
+      <img alt="CDIC" title="CDIC — federal insurance (note: credit unions are provincially insured)" src="https://www.cdic.ca/wp-content/uploads/cdic_logo_full_color_en.png">
+      <img alt="Government of Canada wordmark" title="Government of Canada wordmark" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canada_wordmark.svg/2560px-Canada_wordmark.svg.png">
+    </div>
+    <div class="row logos clone" aria-hidden="true">
+      <img alt="" src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg">
+      <img alt="" src="https://upload.wikimedia.org/wikipedia/commons/c/c7/FINTRAC_Logo.png">
+      <img alt="" src="https://upload.wikimedia.org/wikipedia/en/7/73/Peoples_Group_logo.png">
+      <img alt="" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Google_Cloud_logo.svg/1280px-Google_Cloud_logo.svg.png">
+      <img alt="" src="https://www.cdic.ca/wp-content/uploads/cdic_logo_full_color_en.png">
+      <img alt="" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canada_wordmark.svg/2560px-Canada_wordmark.svg.png">
+    </div>
+  </div>
+</section>
+
+<!-- INVESTORS -->
+<section id="investors" class="container" aria-label="Investor relations & corporate structure">
+  <svg class="section-wave" aria-hidden="true" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0,80 C220,20 380,140 600,80 820,20 980,140 1200,80 L1200,100 L0,100 Z" fill="url(#arkf-grad)"></path></svg>
+  <div class="section-head"><h2>Investor Relations & Corporate Structure</h2></div>
+  <div class="grid grid-2">
+    <div class="card"><h3>Structure</h3><p><strong>ARKF Credit Union</strong> (pending FSRA) — operated by <em>Mo Raquib Farooqui Hedge Fund Law Corp</em>. Affiliated entities include Sound Marketing Canada Inc.</p></div>
+    <div class="card"><h3>Compliance Framework</h3><p>CUCPA, 2020 (Ontario) • MBLAA, 2006 • Interest Act (Canada) • PCMLTFA/FINTRAC • PIPEDA • Securities Acts • Insurance Act (Ontario) / LLQP.</p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="container">
+  <svg class="section-wave" aria-hidden="true" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0,80 C220,20 380,140 600,80 820,20 980,140 1200,80 L1200,100 L0,100 Z" fill="url(#arkf-grad)"></path></svg>
+  <div class="section-head"><h2>Contact ARKF Credit Union</h2></div>
+  <div class="grid grid-2">
+    <div class="card">
+      <form id="contactForm" aria-label="Contact form">
+        <label for="name">Full name</label><input id="name" name="name" required>
+        <label for="email">Email</label><input id="email" type="email" name="email" required>
+        <label for="phone">Phone</label><input id="phone" type="tel" name="phone" placeholder="+1 (555) 555-5555">
+        <label for="type">Inquiry type</label>
+        <select id="type" name="type" required>
+          <option value="">Select…</option>
+          <option>Investment Banking</option><option>Investing / GICs</option><option>Credit Cards</option><option>Car Loans</option><option>Mortgage</option><option>Member-to-Member Loan</option><option>Payday education</option><option>Other</option>
+        </select>
+        <label for="msg">Message</label><textarea id="msg" name="msg" rows="5" required></textarea>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+          <button class="btn primary" type="submit">Submit inquiry</button>
+          <a class="btn ghost" href="login.html">Client Login</a>
+        </div>
+        <p class="table-note" style="margin-top:8px">Submitting does not create a client relationship. Do not include SIN or sensitive data.</p>
+      </form>
+    </div>
+    <div class="card">
+      <h3>Head office</h3>
+      <p>Ontario, Canada</p>
+      <p>Email: info@arkfcreditunion.ca | Tel: (647) 200-3526</p>
+      <div class="badges" style="margin:8px 0">
+        <span class="badge">Hours: Mon–Fri 9–6 ET</span>
+        <span class="badge">Support: In-app chat</span>
+        <span class="badge">Languages: EN/FR</span>
+      </div>
+      <p class="table-note"><strong>Deposit insurance:</strong> In Ontario, insurable deposits at credit unions are covered by FSRA up to set limits when registered. <strong>Until FSRA registration is finalized, deposits are not CDIC-insured.</strong> Crypto is not insured by CDIC or provincial insurers.</p>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn ghost" href="#disclosure">View Disclosures</a>
+        <a class="btn ghost" href="apply-account.html">Open Account</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCLOSURES -->
+<section id="disclosure" class="container" aria-label="Legal disclosures">
+  <svg class="section-wave" aria-hidden="true" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0,80 C220,20 380,140 600,80 820,20 980,140 1200,80 L1200,100 L0,100 Z" fill="url(#arkf-grad)"></path></svg>
+  <div class="section-head"><h2>Full legal disclosure (Canada)</h2></div>
+  <div class="grid grid-2">
+    <div class="card"><h3>Acts & regulations</h3>
+      <ul>
+        <li><strong>CUCPA, 2020 (Ontario)</strong> — governance & member rights. <em>Pending FSRA registration.</em></li>
+        <li><strong>Payday Loans Act, 2008 (Ontario)</strong> — rate caps, APR advertising, cancellation rights.</li>
+        <li><strong>MBLAA, 2006 (Ontario)</strong> — mortgage conduct & disclosure.</li>
+        <li><strong>Interest Act (Canada)</strong> — interest & prepayment disclosure.</li>
+        <li><strong>PCMLTFA / FINTRAC</strong> — AML program & reporting.</li>
+        <li><strong>PIPEDA</strong> — privacy.</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Important notices</h3>
+      <ul>
+        <li>Information is general and not a commitment to lend or an offer to sell securities/insurance.</li>
+        <li>Eligibility, rates, and terms subject to underwriting, verification, and regulatory status.</li>
+        <li>Until FSRA registration is finalized, deposits are <strong>not CDIC-insured</strong>.</li>
+        <li><strong>Crypto is not insured</strong> by CDIC or provincial insurers.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="container">
+  <p>© 2025 ARKF Credit Union — Canada. All rights reserved. · <a href="#contact">Contact</a></p>
+  <div style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:10px">
+    <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="security.html">Security</a><a href="faq.html">FAQ</a><a href="branches.html">Branches</a><a href="about.html">About</a><a href="documents.html">Documents</a><a href="rates-fees.html">Rates & Fees</a>
+  </div>
+</footer>
+
+<!-- SEARCH MODAL -->
+<div id="search-modal" class="modal-wrap" role="dialog" aria-modal="true" aria-labelledby="search-title" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="search-title" style="margin:0">Search ARKF</h3>
+      <button class="modal-close" id="closeSearch" aria-label="Close search" type="button">✕</button>
+    </div>
+    <form onsubmit="event.preventDefault();" aria-label="Site search">
+      <input id="searchInput" placeholder="Try: rates, GIC, mortgage pre-approval, fees" aria-label="Search query" autofocus>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <button class="btn primary" type="submit">Search</button>
+        <button class="btn ghost" type="button" id="clearSearch">Clear</button>
+      </div>
+    </form>
+  </div>
+  <div class="modal-overlay" id="searchOverlay" tabindex="-1"></div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div id="signup-modal" class="modal-wrap" role="dialog" aria-modal="true" aria-labelledby="signup-title" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="signup-title" style="margin:0">Create your ARKF account</h3>
+      <button class="modal-close" id="closeSignup" aria-label="Close sign up" type="button">✕</button>
+    </div>
+    <form id="signupForm" novalidate>
+      <div class="row two">
+        <label class="sr" for="first" aria-hidden="true" style="position:absolute;left:-9999px">First name</label>
+        <input id="first" name="first" placeholder="First name" required aria-label="First name">
+        <label class="sr" for="last" aria-hidden="true" style="position:absolute;left:-9999px">Last name</label>
+        <input id="last" name="last" placeholder="Last name" required aria-label="Last name">
+      </div>
+      <label class="sr" for="email2" aria-hidden="true" style="position:absolute;left:-9999px">Email address</label>
+      <input id="email2" type="email" name="email" placeholder="Email address" required aria-label="Email address">
+      <div style="position:relative">
+        <label class="sr" for="pw" aria-hidden="true" style="position:absolute;left:-9999px">Password</label>
+        <input type="password" name="password" id="pw" placeholder="Password (min 8 chars)" required aria-label="Password" minlength="8" autocomplete="new-password">
+        <button class="header-icon" type="button" id="pwToggle" aria-label="Show or hide password" style="position:absolute;right:6px;top:6px">👁</button>
+      </div>
+      <div class="badge" aria-hidden="true" style="display:block;margin-top:6px"><span id="pwStrength">Strength: —</span></div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:6px">
+        <input type="checkbox" id="tos" required aria-label="Agree to terms">
+        <span>I agree to the <a href="#disclosure">Terms, Privacy & Disclosures</a></span>
+      </label>
+      <button class="btn primary" type="submit" id="signupSubmit" disabled>Create Account</button>
+      <p class="table-note" style="margin-top:8px">By creating an account you consent to electronic communications. You can change this later in settings.</p>
+    </form>
+  </div>
+  <div class="modal-overlay" id="signupOverlay" tabindex="-1"></div>
+</div>
+
+<!-- Floating controls -->
+<div class="fab-col" aria-label="Toggles">
+  <button id="toggleTheme" class="fab" aria-label="Toggle theme" type="button">🌗 Theme</button>
+  <button id="langEN" class="fab" aria-label="English" type="button">EN</button>
+  <button id="langFR" class="fab" aria-label="Français" type="button">FR</button>
+</div>
+<button id="backTop" class="fab backtop" aria-label="Back to top" type="button">⬆ Top</button>
+
+<script>
+/* Helpers */
+const $ = (sel, root=document)=>root.querySelector(sel);
+const $$ = (sel, root=document)=>[...root.querySelectorAll(sel)];
+const fmtCAD = n => Number(n||0).toLocaleString('en-CA',{style:'currency',currency:'CAD'});
+
+/* Header shadow + back to top */
+(() => {
+  const header = document.querySelector('.header-fixed');
+  const back = $('#backTop');
+  const onScroll = () => { const y = window.scrollY; header && header.classList.toggle('scrolled', y>8); back && back.classList.toggle('show', y>600); };
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+  back && back.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+})();
+
+/* Parallax hero */
+const heroVideo = $('#heroVideo');
+document.addEventListener('scroll', ()=>{ const y = Math.min(120, window.scrollY*0.15); if(heroVideo) heroVideo.style.transform = `translateY(${y}px) scale(1.03)`; }, {passive:true});
+
+/* Theme switch */
+$('#toggleTheme')?.addEventListener('click', ()=>{ const light = document.documentElement.classList.toggle('light'); localStorage.setItem('arkf-theme', light ? 'light' : 'dark'); });
+(() => { const saved = localStorage.getItem('arkf-theme'); if(saved === 'light') document.documentElement.classList.add('light'); })();
+
+/* Language demo */
+const dict = { fr:{ heroHeadline:"Autonomiser les Canadiens avec une finance transparente et conforme", heroSub:"Axé sur les membres. Axé sur le Canada. Divulgations claires pour la banque d’investissement, l’investissement, les hypothèques, l’assurance, les cartes et l’éducation sur les prêts sur salaire. <strong>En attente de l’inscription FSRA</strong> (CUCPA, 2020). Conforme FINTRAC/LCFAT et LPRPDE." } };
+$('#langEN')?.addEventListener('click',()=>location.reload());
+$('#langFR')?.addEventListener('click',()=>{ const h1=$('.hero h1'); const p=$('.hero p'); if(h1) h1.innerHTML = dict.fr.heroHeadline; if(p) p.innerHTML = dict.fr.heroSub; localStorage.setItem('arkf-lang','fr'); });
+(()=>{ const saved = localStorage.getItem('arkf-lang'); if(saved==='fr') $('#langFR')?.click(); })();
+
+/* Reveal */
+const io = new IntersectionObserver((entries)=>entries.forEach(e=>{ if(e.isIntersecting){ e.target.style.opacity=1; e.target.style.transform='none'; io.unobserve(e.target);} }), {threshold:.12});
+$$('section .card, .section-head, .marquee').forEach(el=>{ el.style.opacity=0; el.style.transform='translateY(28px)'; el.style.transition='opacity .6s ease, transform .6s ease'; io.observe(el); });
+
+/* Calculators */
+function pmtPerMonth(amount, annualRate, years=25){ const r=(annualRate/100)/12, n=years*12; if(r===0) return amount/n; const f=Math.pow(1+r,n); return amount*(r*f)/(f-1); }
+$('#m-go')?.addEventListener('click', ()=>{ const A=Number($('#m-amt').value||0), r=Number($('#m-rate').value||0), y=Number($('#m-years').value||25); $('#m-out').textContent = (A>0&&r>=0&&y>0)? fmtCAD(pmtPerMonth(A,r,y).toFixed(2)) : '—'; });
+$('#s-go')?.addEventListener('click', ()=>{ const P=Number($('#s-start').value||0), C=Number($('#s-add').value||0), R=(Number($('#s-rate').value||0)/100)/12, N=(Number($('#s-years').value||0))*12; let FV=P*Math.pow(1+R,N) + (C>0? C*((Math.pow(1+R,N)-1)/R) : 0); if(!isFinite(FV)) FV=0; $('#s-out').textContent = fmtCAD(FV.toFixed(2)); });
+$('#a-go')?.addEventListener('click', ()=>{ const inc=Number($('#a-income').value||0), debt=Number($('#a-debt').value||0); if(inc>0){ const gds=inc*0.32, tds=inc*0.40 - debt; const max = Math.max(0, Math.min(gds, tds)); $('#a-out').textContent = fmtCAD(max.toFixed(2)); } else { $('#a-out').textContent='—'; } });
+
+/* Rates (animated) */
+function stamp(el){ el.textContent = 'Updated: '+ new Date().toLocaleString('en-CA',{hour:'2-digit',minute:'2-digit',month:'short',day:'2-digit'}); }
+function animateNumber(el, target, suffix='%'){ const start=parseFloat(el.textContent)||target, delta=target-start, t0=performance.now(), dur=900; function tick(t){ const k=Math.min(1,(t-t0)/dur); el.textContent=(start+delta*k).toFixed(2)+(suffix||''); if(k<1) requestAnimationFrame(tick);} requestAnimationFrame(tick); }
+(function initRates(){ const r1=5.79+(Math.random()*0.20-0.10), r2=5.89+(Math.random()*0.20-0.10), g=4.45+(Math.random()*0.15-0.08); animateNumber($('#mortgageRate'), r1); animateNumber($('#mortgage3Rate'), r2); animateNumber($('#gicRate'), g); $('#mortgagePmt').textContent=fmtCAD(pmtPerMonth(10000,r1,25).toFixed(2))+'/mo'; $('#mortgage3Pmt').textContent=fmtCAD(pmtPerMonth(10000,r2,25).toFixed(2))+'/mo'; stamp($('#mortgageStamp')); stamp($('#mortgage3Stamp')); stamp($('#gicStamp')); setTimeout(initRates, 16000); })();
+
+/* Stats */
+let members=12845, projects=68; setInterval(()=>{ members+=Math.floor(Math.random()*3); projects+=Math.random()<0.3?1:0; $('#statMembers').textContent=members.toLocaleString('en-CA'); $('#statProjects').textContent=String(projects); }, 6000);
+
+/* Contact (mock) */
+$('#contactForm') && ($('#contactForm').onsubmit = (e)=>{ e.preventDefault(); alert('Thanks — your inquiry has been submitted. We’ll follow up shortly.'); e.target.reset(); });
+
+/* Search modal */
+(() => {
+  const wrap=$('#search-modal'), openBtn=$('#openSearch'), closeBtn=$('#closeSearch'), overlay=$('#searchOverlay'), input=$('#searchInput'), clearBtn=$('#clearSearch');
+  if(!wrap) return;
+  function open(){ wrap.classList.add('open'); wrap.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; setTimeout(()=>input?.focus(),10); }
+  function close(){ wrap.classList.remove('open'); wrap.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+  openBtn?.addEventListener('click', open);
+  closeBtn?.addEventListener('click', close);
+  overlay?.addEventListener('click', close);
+  clearBtn?.addEventListener('click', ()=>{ input.value=''; input.focus(); });
+  window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') close(); }, {passive:false});
+})();
+
+/* Signup modal — ensure header button works */
+(() => {
+  const wrap=$('#signup-modal'), card=wrap?.querySelector('.modal-card'), openBtn=$('#openSignup'), closeBtn=$('#closeSignup'), overlay=$('#signupOverlay'), form=$('#signupForm'), pw=$('#pw'), pwStrength=$('#pwStrength'), pwToggle=$('#pwToggle'), tos=$('#tos'), submit=$('#signupSubmit');
+  if(!wrap) return;
+  const focusablesSel='input,button,[href],[tabindex]:not([tabindex="-1"])'; let lastFocus=null;
+  function open(){ lastFocus=document.activeElement; wrap.classList.add('open'); wrap.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; (card.querySelector('input')||closeBtn)?.focus(); }
+  function close(){ wrap.classList.remove('open'); wrap.setAttribute('aria-hidden','true'); document.body.style.overflow=''; lastFocus && lastFocus.focus(); }
+  function onKey(e){ if(e.key==='Escape'){ close(); return; } if(e.key==='Tab' && wrap.classList.contains('open')){ const f=[...card.querySelectorAll(focusablesSel)]; if(!f.length) return; const i=f.indexOf(document.activeElement); if(e.shiftKey && (i<=0||i===-1)){ e.preventDefault(); f[f.length-1].focus(); } else if(!e.shiftKey && (i===f.length-1)){ e.preventDefault(); f[0].focus(); } } }
+  openBtn?.addEventListener('click', (e)=>{ e.preventDefault(); open(); });  // <-- wired
+  closeBtn?.addEventListener('click', close);
+  overlay?.addEventListener('click', close);
+  window.addEventListener('keydown', onKey, {passive:false});
+  function enableCheck(){ submit.disabled = !(form.checkValidity() && tos.checked); }
+  form?.addEventListener('input', enableCheck); tos?.addEventListener('change', enableCheck);
+  function score(p){ let s=0; if(p.length>=8)s++; if(/[A-Z]/.test(p))s++; if(/[a-z]/.test(p))s++; if(/[0-9]/.test(p))s++; if(/[^A-Za-z0-9]/.test(p))s++; return Math.min(5,s); }
+  pw?.addEventListener('input', ()=>{ const sc=score(pw.value); const labels=['Weak','Fair','Okay','Good','Strong','Excellent']; pwStrength.textContent='Strength: '+labels[sc]; });
+  pwToggle?.addEventListener('click', ()=>{ pw.setAttribute('type', pw.getAttribute('type')==='password'?'text':'password'); });
+  form?.addEventListener('submit', (e)=>{ e.preventDefault(); if(!form.checkValidity() || !tos.checked){ enableCheck(); return; } alert('Account created! Please check your email to verify your address.'); close(); form.reset(); pwStrength.textContent='Strength: —'; submit.disabled=true; });
+})();
+</script>
+</body>
+</html>

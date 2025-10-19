@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mortgage Pre-Approval — ARKF Credit Union</title>
+<meta name="theme-color" content="#0B5FFF">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#0B5FFF;--ink:#0e1b2b;--bg:linear-gradient(145deg,#f9fbff,#e6edff);--glass:rgba(255,255,255,.55);--glass-border:rgba(255,255,255,.25);}
+[data-theme="dark"]{--ink:#e7f0ff;--bg:linear-gradient(145deg,#0f172a,#1e293b);--glass:rgba(20,30,50,.45);--glass-border:rgba(255,255,255,.08);}
+body{margin:0;font-family:Inter,system-ui;background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;min-height:100vh;}
+.card{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:1rem;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:2rem;max-width:520px;width:90%;}
+h1{text-align:center;color:var(--brand);}
+label{display:block;margin-top:.8rem;font-weight:600;}
+input{width:100%;padding:.6rem;border-radius:.6rem;border:1px solid var(--glass-border);}
+button{width:100%;margin-top:1.2rem;padding:.7rem;border:none;border-radius:.7rem;background:var(--brand);color:#fff;font-weight:700;cursor:pointer;transition:.2s;}
+button:hover{transform:translateY(-2px);}
+.calc{margin-top:1.2rem;background:rgba(11,95,255,.1);padding:.7rem;border-radius:.6rem;}
+.toggle{width:42px;height:26px;border-radius:999px;background:#e7eefb;border:1px solid #cbd5e1;position:absolute;top:1rem;right:1rem;cursor:pointer;}
+.toggle i{width:18px;height:18px;border-radius:50%;background:#0B5FFF;position:absolute;top:3px;left:3px;transition:.25s;}
+[data-theme="dark"] .toggle i{left:21px;background:#57a1ff;}
+</style>
+</head>
+<body>
+<div class="toggle" id="darkToggle"><i></i></div>
+<div class="card">
+  <h1>Mortgage Pre-Approval</h1>
+  <form id="mortForm">
+    <label>Property Price ($)</label><input id="price" type="number" required>
+    <label>Down Payment ($)</label><input id="down" type="number" required>
+    <label>Interest Rate (%)</label><input id="rate" type="number" step="0.1" required>
+    <label>Term (Years)</label><input id="years" type="number" required>
+    <button type="button" onclick="calcMortgage()">Estimate Payment</button>
+    <div class="calc" id="mortResult">Monthly Payment: —</div>
+    <button type="submit">Submit for Pre-Approval</button>
+  </form>
+</div>
+<script>
+function calcMortgage(){
+  const P=parseFloat(price.value)-parseFloat(down.value||0);
+  const r=parseFloat(rate.value)/100/12,n=parseInt(years.value)*12;
+  if(!P||!r||!n){alert('Fill all fields');return;}
+  const pay=(P*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+  mortResult.textContent='Monthly Payment: $'+pay.toFixed(2);
+}
+mortForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  alert('Pre-Approval Submitted!');
+  e.target.reset();mortResult.textContent='Monthly Payment: —';
+});
+const t=document.getElementById('darkToggle');
+t.addEventListener('click',()=>{const r=document.documentElement,m=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',m);localStorage.setItem('arkf-theme',m);});
+const s=localStorage.getItem('arkf-theme');if(s)document.documentElement.setAttribute('data-theme',s);
+</script>
+</body>
+</html>

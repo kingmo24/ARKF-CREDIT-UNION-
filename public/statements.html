@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ARKF Credit Union | Statements</title>
+  <link rel="stylesheet" href="app.css">
+  <style>
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .sheet{max-width:900px;margin:16px auto;background:#fff;color:#222;border:1px solid #ddd;border-radius:10px;padding:24px}
+    .sheet h2{margin:0 0 4px}
+    .tbl{width:100%;border-collapse:collapse;margin-top:12px}
+    .tbl th,.tbl td{border-bottom:1px solid #eee;padding:8px 6px;text-align:left}
+    .tbl th{text-transform:uppercase;font-size:.78rem;color:#666}
+    .right{text-align:right}
+    .headerline{display:flex;justify-content:space-between;align-items:center}
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div style="width:28px;height:28px;border-radius:6px;background:#0B5FFF;display:grid;place-items:center;color:#fff;font-weight:800">A</div>
+      <span>ARKF Credit Union</span>
+    </div>
+    <nav class="menu" aria-label="Primary">
+      <a href="transactions.html">💳 Spending</a>
+      <a href="dashboard.html">📊 Overview</a>
+      <a href="tools.html">🧮 Tools</a>
+      <a href="statements.html" class="active">📄 Statements</a>
+      <a href="business.html">🏢 Business</a>
+      <a href="analytics.html">📈 Analytics</a>
+    </nav>
+  </aside>
+  <header>
+    <div class="row">
+      <button class="toggle" id="themeToggle">🌓</button>
+      <span class="chip" id="todayChip">—</span>
+    </div>
+    <div class="row">
+      <button class="ghost" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+  <main>
+    <section>
+      <div class="card">
+        <div class="card-body">
+          <div class="grid">
+            <label>Account
+              <select id="acct" class="select"></select>
+            </label>
+            <label>Month
+              <input type="month" id="month" class="select">
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet" id="sheet">
+        <div class="headerline">
+          <div>
+            <h2 id="sTitle">Statement</h2>
+            <div class="tx-meta" id="sRange">—</div>
+          </div>
+          <div style="text-align:right">
+            <strong id="sName">—</strong><br>
+            <span class="tx-meta" id="sNum">—</span>
+          </div>
+        </div>
+
+        <div class="grid" style="margin-top:10px">
+          <div>
+            <div class="tx-meta">Opening balance</div>
+            <div id="openBal">—</div>
+          </div>
+          <div>
+            <div class="tx-meta">Closing balance</div>
+            <div id="closeBal">—</div>
+          </div>
+        </div>
+
+        <table class="tbl" id="tbl">
+          <thead><tr><th>Date</th><th>Description</th><th class="right">Amount</th></tr></thead>
+          <tbody></tbody>
+        </table>
+
+        <div class="grid" style="margin-top:10px">
+          <div>Spending total: <strong id="totOut">—</strong></div>
+          <div>Income total: <strong id="totIn">—</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Optional auth guard (safe to keep; page still works without API) -->
+  <script src="auth-guard.js"></script>
+  <script>
+    // Utilities (inline – no app.js needed)
+    const root=document.documentElement;
+    const savedTheme=localStorage.getItem('arkf_theme')||'light';
+    root.setAttribute('data-theme',savedTheme);
+    document.getElementById('themeToggle').onclick=()=>{
+      const t=root.getAttribute('data-theme')==='dark'?'light':'dark';
+      root.setAttribute('data-theme',t); localStorage.setItem('arkf_theme',t);
+    };
+    document.getElementById('todayChip').textContent =
+      new Date().toLocaleDateString('en-CA',{weekday:'long', year:'numeric', month:'long', day:'numeric'});
+    const fmt=n=>Number(n||0).toLocaleString('en-CA',{style:'currency',currency:'CAD'});
+    const API="https://arkf-backend-5bw2a4gdta-nn.a.run.app";
+    const token=localStorage.getItem('arkf_token');
+    const headers=token?{Authorization:'Bearer '+token}:{};
+    const $=(s,r=document)=>r.querySelector(s);
+
+    function demo(){
+      return {
+        accounts:[
+          { id:'CHK-001', balance:3250.11, name:'Everyday Chequing', type:'Chequing' },
+          { id:'CC-003',  balance:-812.59, name:'ARKF Visa Infinite', type:'Credit Card' },
+        ],
+        tx: Array.from({length:180}, (_,i)=>{
+          const d = new Date(); d.setDate(d.getDate()-i);
+          return { accountId: i%2 ? 'CHK-001':'CC-003', date:d.toISOString(),
+            desc: i%3? 'Purchase' : 'e-Transfer from',
+            amount: i%3? -(Math.random()*90+5).toFixed(2)*1 : +(Math.random()*350+20).toFixed(2) };
+        })
+      }
+    }
+
+    async function getData(){
+      try{
+        const [a,t] = await Promise.all([
+          fetch(`${API}/api/accounts`, { headers }),
+          fetch(`${API}/api/transactions?limit=3000`, { headers }),
+        ]);
+        const accounts=(await a.json())?.accounts??[];
+        const tx=(await t.json())?.transactions??[];
+        if(!accounts.length && !tx.length) throw 0;
+        return {accounts, tx};
+      }catch{ return demo(); }
+    }
+
+    function renderSheet(acct, tx, ym){
+      const y=+ym.split('-')[0], m=+ym.split('-')[1]-1;
+      const from=new Date(y,m,1), to=new Date(y,m+1,0,23,59,59);
+      const inRange=tx.filter(t=>t.accountId===acct.id && new Date(t.date)>=from && new Date(t.date)<=to)
+                      .sort((a,b)=>new Date(a.date)-new Date(b.date));
+
+      // naive opening/closing based on closing = current, opening = closing - delta(month)
+      const closing=Number(acct.balance||0);
+      let delta=0; inRange.forEach(t=> delta+=Number(t.amount||0));
+      const opening = closing - delta;
+
+      $('#sTitle').textContent = `${acct.name} — ${from.toLocaleDateString('en-CA',{month:'long',year:'numeric'})}`;
+      $('#sRange').textContent = `${from.toLocaleDateString('en-CA')} to ${to.toLocaleDateString('en-CA')}`;
+      $('#sName').textContent = acct.name; $('#sNum').textContent = acct.id;
+      $('#openBal').textContent = fmt(opening); $('#closeBal').textContent = fmt(closing);
+
+      const tbody = $('#tbl tbody'); tbody.innerHTML='';
+      let out=0, inn=0;
+      inRange.forEach(t=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML=`<td>${new Date(t.date).toLocaleDateString('en-CA')}</td>
+                      <td>${t.desc||'Transaction'}</td>
+                      <td class="right">${fmt(t.amount)}</td>`;
+        tbody.appendChild(tr);
+        if(t.amount<0) out+=Math.abs(t.amount); else inn+=t.amount;
+      });
+      $('#totOut').textContent=fmt(out); $('#totIn').textContent=fmt(inn);
+    }
+
+    (async ()=>{
+      const {accounts, tx} = await getData();
+      const sel = $('#acct'); sel.innerHTML = accounts.map(a=>`<option value="${a.id}">${a.name} — ${a.type}</option>`).join('');
+      const month = $('#month'); const d=new Date(); month.value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+      function go(){ const a=accounts.find(x=>x.id===sel.value)||accounts[0]; renderSheet(a, tx, month.value); }
+      sel.addEventListener('change', go); month.addEventListener('change', go);
+      go();
+    })();
+  </script>
+</body>
+</html>
